@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><link rel="canonical" href="https://sirbaluu.github.io/super-daily/super-rare/"><link rel="icon" href="../icons/icon-192.png"><meta name="theme-color" content="#0b0e1a"><meta property="og:title" content="Super Rare: tägliche Quiz-Modi · Super Daily Games"><meta property="og:description" content="Nenne die seltenste richtige Antwort, empfange das Signal, reise durchs All oder spiel endlos – Anime, Games und Schule, auf Deutsch und Englisch. Kostenlos, ohne Anmeldung."><meta property="og:url" content="https://sirbaluu.github.io/super-daily/super-rare/"><meta property="og:image" content="https://sirbaluu.github.io/super-daily/img/covers/superrare.webp"><meta property="og:type" content="website"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Super Rare: tägliche Quiz-Modi · Super Daily Games</title>
+<meta name="description" content="Nenne die seltenste richtige Antwort, empfange das Signal, reise durchs All oder spiel endlos – Anime, Games und Schule, auf Deutsch und Englisch. Kostenlos, ohne Anmeldung.">
+<style>
+:root{--bg:#0B0E1A;--panel:#141A2E;--panel2:#1B2340;--ink:#F3F5FF;--muted:#9AA3C7;--line:#2A3358;--acc:#FFD54A;--c1:#9AA3B5;--c2:#4ADE80;--c3:#38BDF8;--c4:#C084FC;--c5:#FBBF24;--bad:#FB7185;
+--sys:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI Variable","Segoe UI",Inter,system-ui,sans-serif}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#F4F6FF;--panel:#FFFFFF;--panel2:#EEF1FF;--ink:#141A2E;--muted:#5B6488;--line:#D9DEF5}}
+:root[data-theme="light"]{--bg:#F4F6FF;--panel:#FFFFFF;--panel2:#EEF1FF;--ink:#141A2E;--muted:#5B6488;--line:#D9DEF5}
+*{box-sizing:border-box;margin:0}
+body{background:radial-gradient(1200px 600px at 50% -10%,color-mix(in srgb,var(--c4) 22%,transparent),transparent),var(--bg);color:var(--ink);font-family:var(--sys);min-height:100vh;-webkit-font-smoothing:antialiased}
+button{font-family:var(--sys)}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.25rem;letter-spacing:-.02em;background:none;border:0;color:inherit;cursor:pointer;padding:0}
+.logo i{width:30px;height:30px;border-radius:9px;background:conic-gradient(from 210deg,var(--c2),var(--c3),var(--c4),var(--c5),var(--c2));box-shadow:0 0 18px color-mix(in srgb,var(--c4) 60%,transparent)}
+.chips{display:flex;gap:8px}.chip{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.85rem;font-weight:600;color:var(--muted)}.chip b{color:var(--ink)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:0 30px 80px -40px rgba(0,0,0,.6)}
+h1{font-size:clamp(2rem,6.5vw,3.2rem);line-height:1;letter-spacing:-.04em;margin:4px 0 10px}
+h1 span{background:linear-gradient(90deg,var(--c3),var(--c4),var(--c5));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:1.05rem;margin:22px 0 10px;color:var(--muted);font-weight:700}
+.lead{color:var(--muted);font-size:1.02rem;line-height:1.5}
+.modes{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.mode{position:relative;text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:18px;padding:16px;cursor:pointer;color:var(--ink);transition:transform .15s,border-color .15s}
+.mode:hover{transform:translateY(-2px);border-color:var(--c4)}
+.mode b{display:block;font-size:1.1rem;margin:6px 0 4px}.mode small{color:var(--muted);line-height:1.4;display:block}
+.mode .tag{font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.mode .st{position:absolute;top:14px;right:14px;font-size:.75rem;font-weight:700;color:var(--c2)}
+.topics{display:flex;flex-wrap:wrap;gap:8px}
+.top-c{border:1px solid var(--line);background:var(--panel2);color:var(--muted);border-radius:999px;padding:8px 13px;font-weight:700;font-size:.9rem;cursor:pointer}
+.top-c.on{color:var(--ink);border-color:var(--c4);box-shadow:0 0 0 2px color-mix(in srgb,var(--c4) 40%,transparent)}
+.tiers{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:18px 0}
+.tier{border-radius:14px;padding:10px 6px;text-align:center;background:var(--panel2);border:1px solid var(--line)}.tier b{display:block;font-size:1.2rem}.tier small{font-size:.72rem;color:var(--muted)}
+.t1{color:var(--c1)}.t2{color:var(--c2)}.t3{color:var(--c3)}.t4{color:var(--c4)}.t5{color:var(--c5)}.t0{color:var(--bad)}
+.btn{appearance:none;border:0;border-radius:16px;padding:15px 22px;font:700 1.05rem var(--sys);cursor:pointer;background:linear-gradient(180deg,#FFE27A,var(--acc));color:#2A1E00;box-shadow:0 6px 0 #B8901A,0 14px 30px -10px rgba(255,213,74,.6);transition:transform .08s,box-shadow .08s;width:100%}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #B8901A}
+.btn.ghost{background:var(--panel2);color:var(--ink);box-shadow:0 4px 0 var(--line)}
+.top{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.dots{display:flex;gap:6px;flex:1}.dots i{flex:1;height:8px;border-radius:8px;background:var(--line)}
+.dots i.d1{background:var(--c1)}.dots i.d2{background:var(--c2)}.dots i.d3{background:var(--c3)}.dots i.d4{background:var(--c4)}.dots i.d5{background:var(--c5)}.dots i.d0{background:var(--bad)}.dots i.cur{background:var(--ink);opacity:.7}
+.ring{width:64px;height:64px;position:relative;flex:none}.ring svg{transform:rotate(-90deg)}.ring circle{fill:none;stroke-width:7}.ring .bg{stroke:var(--line)}.ring .fg{stroke:var(--c3);stroke-linecap:round;transition:stroke-dashoffset .25s linear}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:1.3rem;font-variant-numeric:tabular-nums}.ring.low .fg{stroke:var(--bad)}
+.cat{font-size:.8rem;font-weight:800;color:var(--c4);text-transform:uppercase;letter-spacing:.08em}
+.q{font-size:clamp(1.35rem,4.5vw,1.9rem);font-weight:750;letter-spacing:-.02em;line-height:1.2;margin:8px 0 16px}
+.inp{display:flex;gap:10px}
+input{flex:1;min-width:0;background:var(--panel2);border:2px solid var(--line);border-radius:16px;padding:15px 16px;font:600 1.1rem var(--sys);color:var(--ink);outline:none}input:focus{border-color:var(--c3)}
+.inp .btn{width:auto}
+.shake{animation:shake .35s}@keyframes shake{25%{transform:translateX(-8px)}50%{transform:translateX(8px)}75%{transform:translateX(-4px)}}
+.tried{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;min-height:30px}.tried span{background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad);border-radius:999px;padding:4px 10px;font-size:.85rem;text-decoration:line-through}
+.hint{color:var(--muted);font-size:.85rem;margin-top:10px}
+.clues{display:grid;gap:8px;margin-bottom:16px}.clue{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:10px 14px;opacity:.5}.clue.on{opacity:1;border-color:color-mix(in srgb,var(--c3) 60%,var(--line));animation:flip .45s cubic-bezier(.2,1.4,.4,1)}
+.clue small{display:block;color:var(--c3);font-weight:700;font-size:.75rem;letter-spacing:.04em;text-transform:uppercase}.clue span{font-weight:600}
+.reveal{text-align:center;padding:6px 0}
+.loot{width:170px;height:200px;margin:6px auto 16px;border-radius:22px;display:grid;place-items:center;align-content:center;gap:6px;background:var(--panel2);border:2px solid currentColor;box-shadow:0 0 50px -10px currentColor,inset 0 0 40px -20px currentColor;animation:flip .6s cubic-bezier(.2,1.4,.4,1)}
+@keyframes flip{from{transform:rotateY(90deg) scale(.7);opacity:0}}
+.loot b{font-size:2.6rem}.loot small{font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:.8rem}
+.answer{font-size:1.35rem;font-weight:750}.more{color:var(--muted);font-size:.92rem;margin:10px 0 18px;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(42px,1fr));gap:8px;margin:18px 0}
+.grid div{aspect-ratio:1;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:.95rem;color:#0B0E1A}
+.g1{background:var(--c1)}.g2{background:var(--c2)}.g3{background:var(--c3)}.g4{background:var(--c4)}.g5{background:var(--c5)}.g0{background:var(--line);color:var(--muted)!important}
+.big{font-size:3.6rem;font-weight:850;letter-spacing:-.04em;text-align:center}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.small{color:var(--muted);font-size:.85rem;text-align:center;margin-top:14px;line-height:1.5}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;border:2px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:16px;padding:14px 16px;font-weight:650;font-size:1.05rem;cursor:pointer;transition:transform .1s}
+.opt:hover{transform:translateX(3px)}.opt.ok{border-color:var(--c2);background:color-mix(in srgb,var(--c2) 18%,var(--panel2))}.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 16%,var(--panel2))}
+.track{position:relative;height:56px;margin:4px 0 14px;border-radius:16px;background:linear-gradient(90deg,var(--panel2),color-mix(in srgb,var(--c4) 20%,var(--panel2)));overflow:hidden}
+.track i{position:absolute;top:0;bottom:0;width:2px;background:var(--line)}
+.ship{position:absolute;top:50%;transform:translate(-50%,-50%);font-size:1.7rem;transition:left .6s cubic-bezier(.2,.8,.2,1)}
+.hull{display:flex;gap:6px;align-items:center;font-weight:700;color:var(--muted);font-size:.9rem}.hull span{width:22px;height:10px;border-radius:4px;background:var(--c2)}.hull span.off{background:var(--line)}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.day{border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:14px;padding:10px;font-weight:700;cursor:pointer}.day small{display:block;color:var(--muted);font-weight:600;font-size:.75rem;margin-top:2px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);opacity:0;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:600;transition:.25s;z-index:9}.toast.on{opacity:1;transform:translateX(-50%)}
+@media (max-width:480px){.card{padding:18px}.tiers{gap:5px}.tier small{font-size:.62rem}.inp{flex-direction:column}.inp .btn{width:100%}.big{font-size:3rem}}
+
+/* ---------- Animationen v5 ---------- */
+@keyframes in{from{opacity:0;transform:translateY(16px) scale(.98)}}
+@keyframes pop{0%{transform:scale(.4) rotate(-8deg);opacity:0}60%{transform:scale(1.12) rotate(2deg);opacity:1}100%{transform:none}}
+@keyframes glow{50%{box-shadow:0 0 80px -6px currentColor}}
+@keyframes okp{40%{transform:scale(1.04)}}
+@keyframes nog{20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}}
+@keyframes floaty{50%{transform:translateY(-6px)}}
+@keyframes sheen{from{background-position:-200% 0}to{background-position:200% 0}}
+@keyframes cardin{from{opacity:0;transform:translateY(22px)}}
+@keyframes ripple{to{transform:scale(3);opacity:0}}
+@keyframes bgdrift{50%{transform:translate(4%,3%) scale(1.08)}}
+#app.swap>*{animation:in .5s cubic-bezier(.2,.8,.2,1) both}
+#app.swap>*:nth-child(2){animation-delay:.05s}#app.swap>*:nth-child(3){animation-delay:.1s}#app.swap>*:nth-child(4){animation-delay:.15s}#app.swap>*:nth-child(5){animation-delay:.2s}#app.swap>*:nth-child(6){animation-delay:.25s}#app.swap>*:nth-child(n+7){animation-delay:.3s}
+#app .mode{animation:in .45s cubic-bezier(.2,.8,.2,1) both}#app .mode:nth-child(2){animation-delay:.06s}#app .mode:nth-child(3){animation-delay:.12s}#app .mode:nth-child(4){animation-delay:.18s}#app .mode:nth-child(5){animation-delay:.24s}
+.mode{transition:transform .2s,box-shadow .2s}.mode:hover{transform:translateY(-3px);box-shadow:0 12px 30px -12px var(--c4)}
+#app .opt{animation:in .4s cubic-bezier(.2,.8,.2,1) both}#app .opt:nth-of-type(2){animation-delay:.06s}#app .opt:nth-of-type(3){animation-delay:.12s}#app .opt:nth-of-type(4){animation-delay:.18s}
+.opt.ok{animation:okp .45s both!important}.opt.no{animation:nog .4s both!important}
+.loot{animation:pop .7s cubic-bezier(.2,.9,.3,1.3) both,glow 2.4s ease-in-out .7s infinite}
+.loot.t4,.loot.t5{background-image:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.18) 50%,transparent 70%);background-size:200% 100%;animation:pop .7s cubic-bezier(.2,.9,.3,1.3) both,glow 2.4s ease-in-out .7s infinite,sheen 2.2s linear .7s infinite}
+.big{animation:pop .6s cubic-bezier(.2,.9,.3,1.3) both}
+.ship{animation:floaty 2s ease-in-out infinite}
+.btn,.opt,.chip,button{position:relative;overflow:hidden}
+.btn:active,.chip:active{transform:scale(.96)}
+.rip{position:absolute;border-radius:50%;background:currentColor;opacity:.25;width:40px;height:40px;margin:-20px 0 0 -20px;pointer-events:none;animation:ripple .55s ease-out forwards}
+.dots i{transition:background .4s,transform .3s}.dots i.cur{animation:okp 1.2s ease-in-out infinite}
+#sec{transition:color .3s}
+#sec.low{color:var(--bad);animation:okp .5s infinite}
+canvas.cf{position:fixed;inset:0;pointer-events:none;z-index:50}
+body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(40% 35% at 20% 20%,color-mix(in srgb,var(--c4) 16%,transparent),transparent 70%),radial-gradient(35% 30% at 80% 70%,color-mix(in srgb,var(--c3) 12%,transparent),transparent 70%);animation:bgdrift 18s ease-in-out infinite}
+
+/* ---------- v6: eigenes Aussehen je Modus ---------- */
+body{transition:background .6s}
+body[data-mode="rare"]{--c4:#C084FC;--acc:#FFD54A}
+body[data-mode="signal"]{--c4:#22D3EE;--c3:#22D3EE;--acc:#5EEAD4;--accD:#0F766E}
+body[data-mode="reise"]{--c4:#818CF8;--c3:#A5B4FC;--acc:#A5B4FC}
+body[data-mode="blitz"]{--c4:#FACC15;--c3:#FB923C;--acc:#FACC15}
+body[data-mode="endlos"]{--c4:#FB7185;--c3:#F472B6;--acc:#FDBA74}
+body[data-mode="signal"] .btn,body[data-mode="reise"] .btn{background:linear-gradient(180deg,#99F6E4,var(--acc));box-shadow:0 6px 0 #0F766E,0 14px 30px -10px color-mix(in srgb,var(--acc) 60%,transparent)}
+body[data-mode="reise"] .btn{background:linear-gradient(180deg,#C7D2FE,#A5B4FC);box-shadow:0 6px 0 #4F46E5,0 14px 30px -10px rgba(129,140,248,.6)}
+body[data-mode="endlos"] .btn{background:linear-gradient(180deg,#FED7AA,#FDBA74);box-shadow:0 6px 0 #C2410C,0 14px 30px -10px rgba(253,186,116,.6)}
+.btn.ghost{background:var(--panel2)!important;color:var(--ink)!important;box-shadow:0 4px 0 var(--line)!important}
+/* Signal: Funk-Look mit Scanlines und Pegel */
+body[data-mode="signal"] #app{background:linear-gradient(rgba(34,211,238,.05) 1px,transparent 1px) 0 0/100% 4px,var(--panel);border-color:color-mix(in srgb,#22D3EE 40%,var(--line))}
+body[data-mode="signal"] #app::after{content:"";position:absolute;left:0;right:0;height:60px;top:-60px;background:linear-gradient(transparent,rgba(34,211,238,.08),transparent);animation:scan 4s linear infinite;pointer-events:none}
+#app{position:relative;overflow:hidden}
+@keyframes scan{to{top:110%}}
+.bars{display:flex;gap:3px;align-items:flex-end;height:22px}.bars i{width:6px;border-radius:2px;background:var(--line);transition:background .3s}.bars i.on{background:#22D3EE;animation:barup .5s both}
+@keyframes barup{from{transform:scaleY(.2)}}
+.clue.on span.tw{border-right:2px solid #22D3EE;animation:caret .8s step-end infinite}@keyframes caret{50%{border-color:transparent}}
+.freq{font-family:ui-monospace,Consolas,monospace;font-size:.8rem;color:#22D3EE;letter-spacing:.1em}
+/* Reise: Sternenfeld, das vorbeizieht */
+body[data-mode="reise"] .track{background:radial-gradient(1.5px 1.5px at 20% 30%,#fff,transparent),radial-gradient(1px 1px at 60% 70%,#fff,transparent),radial-gradient(1.5px 1.5px at 80% 20%,#c7d2fe,transparent),radial-gradient(1px 1px at 40% 80%,#fff,transparent),linear-gradient(90deg,#0b1030,#1e1b4b);background-size:120px 56px,90px 56px,150px 56px,70px 56px,100% 100%;animation:stars 6s linear infinite;height:72px}
+@keyframes stars{to{background-position:-120px 0,-90px 0,-150px 0,-70px 0,0 0}}
+.track .ship{font-size:2rem;filter:drop-shadow(0 0 10px #818CF8)}
+.track .ship::after{content:"";position:absolute;right:100%;top:50%;width:40px;height:4px;margin-top:-2px;border-radius:2px;background:linear-gradient(90deg,transparent,#FDBA74);animation:flame .2s infinite alternate}
+@keyframes flame{to{width:28px;opacity:.6}}
+.hull span{transition:background .3s,transform .3s}.hull span.hit{animation:hit .6s}@keyframes hit{30%{transform:scale(1.6);background:var(--bad)}}
+.shake-all{animation:nog .45s}
+/* Blitz: Kombo */
+.combo{font-weight:900;font-size:1.05rem;color:#FACC15;text-shadow:0 0 14px rgba(250,204,21,.6)}.combo.up{animation:pop .4s both}
+body[data-mode="blitz"] .flashY{position:fixed;inset:0;background:#FACC15;opacity:0;pointer-events:none;animation:fl .35s;z-index:40}@keyframes fl{20%{opacity:.18}}
+/* Endlos: Herzen */
+.hearts{display:flex;gap:6px;font-size:1.35rem;color:#FB7185}.hearts i{font-style:normal;transition:opacity .3s}.hearts i.off{opacity:.18;filter:grayscale(1)}.hearts i.lost{animation:hit .7s}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-weight:800}
+/* Menü: Modus-Karten mit eigener Farbe */
+.mode{overflow:hidden}.mode::before{content:"";position:absolute;inset:auto -30% -60% auto;width:140px;height:140px;border-radius:50%;background:var(--mc,var(--c4));opacity:.14;transition:transform .4s}.mode:hover::before{transform:scale(1.4)}
+.mode[data-m="rare"]{--mc:#FBBF24}.mode[data-m="signal"]{--mc:#22D3EE}.mode[data-m="reise"]{--mc:#818CF8}.mode[data-m="blitz"]{--mc:#FACC15}.mode[data-m="endlos"]{--mc:#FB7185}.mode[data-m="archiv"]{--mc:#9AA3B5}
+.mode .ic{font-size:1.5rem;display:block;margin-bottom:2px}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}.lang button{border:0;background:none;color:var(--muted);font:700 .78rem var(--sys);padding:6px 10px;cursor:pointer}.lang button.on{background:var(--ink);color:var(--bg)}
+.mode:focus-visible,.btn:focus-visible,.opt:focus-visible{outline:3px solid var(--c3);outline-offset:2px}
+@media (max-width:480px){.chips .chip#day,#stl{display:none}header{gap:8px}.logo{white-space:nowrap;font-size:1.1rem}.chips{gap:5px}.chip{padding:6px 9px}}
+.logo{white-space:nowrap}
+.opt .kb{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:var(--line);color:var(--muted);font-size:.75rem;margin-right:8px}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head><body>
+
+<div class="wrap">
+  <header><button class="logo" id="home" aria-label="Menü"><i></i>Super Rare</button><div class="chips"><span class="chip" id="day"></span><span class="chip"><span id="stl">Serie</span> <b id="streak">0</b></span><button class="chip" id="snd" aria-label="Ton" style="cursor:pointer">♪</button><div class="lang"><button data-l="de">DE</button><button data-l="en">EN</button></div></div></header>
+  <main id="app" class="card"></main>
+  <p class="small" id="foot"></p>
+</div>
+<div class="toast" id="toast"></div>
+<script src="data.js"></script>
+<script>
+// Super Rare v6 – Modi nach Vorbild: Rare (medrare.io), Signal und Reise (Krillion), Blitz, Endlos (neu), Archiv. Deutsch und Englisch.
+const TOP = window.SR_TOPICS, RARE = window.SR_RARE, DED = window.SR_DED, EN = window.SR_EN || {};
+const $ = s => document.querySelector(s), app = $('#app');
+const store = { get(k, d){ try { const v = JSON.parse(localStorage.getItem('superrare2:'+k)); return v ?? d; } catch(e){ return d; } }, set(k, v){ try { localStorage.setItem('superrare2:'+k, JSON.stringify(v)); } catch(e){} } };
+const dk = d => d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const TODAY = dk(new Date());
+let L = store.get('lang', (() => { try { const l = (JSON.parse(localStorage.getItem('dle-arena:v3') || '{}').lang) || navigator.language || 'de'; return String(l).startsWith('de') ? 'de' : 'en'; } catch(e){ return 'de'; } })());
+const T = {
+ de:{ tag:'Super Daily · täglich neu', lead:'Wähle ein Thema und einen Modus. Rare und Signal sind für alle gleich und wechseln um Mitternacht.', topic:'Thema', mode:'Modus', streak:'Serie', today:'✓ heute',
+  rareTag:'Täglich · wie MedRare', rareD:'Nenne die seltenste richtige Antwort. Je unbekannter, desto mehr Punkte.',
+  sigTag:'Täglich · wie Krillion', sigD:'Errate das Gesuchte mit möglichst wenigen Hinweisen – 3 Versuche.',
+  reiTag:'Endlos · wie Krillion', reiD:'Jede richtige Antwort bringt dein Schiff weiter. Fehler kosten Hülle.', stations:'Stationen',
+  blzTag:'60 Sekunden', blzD:'So viele richtige Antworten wie möglich. Serien geben Kombo-Bonus.',
+  endTag:'Neu · Endlos', endD:'Rare ohne Ende: 20 Sekunden pro Frage, 3 Leben, sammle Seltenheitspunkte.',
+  arcTag:'Ohne Wertung', arcD:'Rare und Signal der letzten 14 Tage nachspielen.', record:'Rekord',
+  anime:'Anime & Games', schule:'Schule', alle:'Alles', none:'Für dieses Thema gibt es noch keine Fragen.', few:'Für dieses Thema gibt es zu wenige Fragen.',
+  rareH:'Nenne die <span>seltenste</span> richtige Antwort.', sigH:'Empfange das <span>Signal</span>.',
+  rareL:n=>`${n} Runden, je 30 Sekunden. Falsche Antworten kosten nur Zeit. Je unbekannter deine richtige Antwort, desto mehr Punkte.`,
+  sigL:n=>`${n} Signale. Pro Signal 3 Hinweise vom schweren zum leichten und 3 Versuche – je früher, desto mehr Punkte.`,
+  start:'Start', cont:'Weiterspielen', round:'Runde', ph:'Deine Antwort …', check:'Prüfen', known:'Die bekannteste Antwort bringt nur 10 Punkte.',
+  tiers:['Daneben','Gewöhnlich','Ungewöhnlich','Selten','Episch','Legendär'], timeup:'Zeit abgelaufen', rarest:'Seltenste Antworten', nextR:'Nächste Runde', result:'Ergebnis',
+  who:'Wer oder was ist gesucht?', hint:'Hinweis', pts:'Punkte', lost:'Signal verloren', nextS:'Nächstes Signal', of:'von', points:'Punkten', share:'Teilen', menu:'Menü',
+  tomorrow:'Morgen gibt es neue Runden.', unrated:'Archiv-Runden zählen nicht für die Serie.', copied:'In die Zwischenablage kopiert', noshare:'Teilen nicht möglich',
+  hull:'Hülle', station:'Station', sector:'Neuer Sektor erreicht!', reached:'Stationen erreicht', newTrip:'Neue Reise',
+  correct:'richtig', inSec:'richtige Antworten in 60 Sekunden', again:'Nochmal', combo:'Kombo',
+  lives:'Leben', endOver:'Endlos beendet', solved:'gelöst', newBest:'Neuer Rekord!',
+  past:'Vergangene <span>Tage</span>', pastL:'Nachspielen ohne Wertung – zählt nicht für die Serie.', archive:'Archiv',
+  mcQ:x=>`Was davon ist: ${x}?`, foot:'Ein Spiel von Super Daily. Seltenheit = geschätzt aus der Bekanntheit der Antwort, nicht aus Spielerdaten. Ein Tippfehler wird toleriert; Antworten auf Deutsch oder Englisch.' },
+ en:{ tag:'Super Daily · new every day', lead:'Pick a topic and a mode. Rare and Signal are the same for everyone and change at midnight.', topic:'Topic', mode:'Mode', streak:'Streak', today:'✓ today',
+  rareTag:'Daily · like MedRare', rareD:'Name the rarest correct answer. The more obscure, the more points.',
+  sigTag:'Daily · like Krillion', sigD:'Guess the answer with as few clues as possible – 3 attempts.',
+  reiTag:'Endless · like Krillion', reiD:'Every correct answer moves your ship forward. Mistakes damage the hull.', stations:'stations',
+  blzTag:'60 seconds', blzD:'As many correct answers as you can. Streaks give a combo bonus.',
+  endTag:'New · Endless', endD:'Rare without end: 20 seconds per question, 3 lives, collect rarity points.',
+  arcTag:'Unscored', arcD:'Replay Rare and Signal from the last 14 days.', record:'Best',
+  anime:'Anime & Games', schule:'School', alle:'Everything', none:'There are no questions for this topic yet.', few:'Not enough questions for this topic.',
+  rareH:'Name the <span>rarest</span> correct answer.', sigH:'Receive the <span>signal</span>.',
+  rareL:n=>`${n} rounds, 30 seconds each. Wrong answers only cost time. The more obscure your correct answer, the more points.`,
+  sigL:n=>`${n} signals. Each has 3 clues from hard to easy and 3 attempts – the earlier you get it, the more points.`,
+  start:'Start', cont:'Continue', round:'Round', ph:'Your answer …', check:'Check', known:'The best-known answer is only worth 10 points.',
+  tiers:['Missed','Common','Uncommon','Rare','Epic','Legendary'], timeup:'Time’s up', rarest:'Rarest answers', nextR:'Next round', result:'Results',
+  who:'Who or what is it?', hint:'Clue', pts:'points', lost:'Signal lost', nextS:'Next signal', of:'out of', points:'points', share:'Share', menu:'Menu',
+  tomorrow:'New rounds tomorrow.', unrated:'Archive rounds don’t count for your streak.', copied:'Copied to clipboard', noshare:'Sharing not available',
+  hull:'Hull', station:'Station', sector:'New sector reached!', reached:'stations reached', newTrip:'New journey',
+  correct:'correct', inSec:'correct answers in 60 seconds', again:'Play again', combo:'Combo',
+  lives:'Lives', endOver:'Endless over', solved:'solved', newBest:'New best!',
+  past:'Past <span>days</span>', pastL:'Replay without scoring – doesn’t count for your streak.', archive:'Archive',
+  mcQ:x=>`Which of these is ${x}?`, foot:'A Super Daily game. Rarity is estimated from how well-known an answer is, not from player data. One typo is allowed; answer in English or German.' }
+};
+const t = k => T[L][k];
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ß/g,'ss').replace(/[^a-z0-9]/g,'');
+const lev = (a,b) => { const d = Array.from({length:a.length+1},(_,i)=>[i]); for (let j=1;j<=b.length;j++) d[0][j]=j; for (let i=1;i<=a.length;i++) for (let j=1;j<=b.length;j++) d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1)); return d[a.length][b.length]; };
+const first = a => a.split('|')[0];
+const alts = a => EN[first(a)] ? a + '|' + EN[first(a)] : a;                        // deutsche + englische Schreibweisen
+const hit = (a, k) => alts(a).split('|').some(y => { const n = norm(y); return n === k || (n.length >= 6 && lev(n, k) <= 1); });
+const show = a => L === 'en' && EN[first(a)] ? first(EN[first(a)]) : first(a);     // Anzeige in der gewählten Sprache
+const qOf = c => L === 'en' && c.qe ? c.qe : c.q;
+const hOf = c => L === 'en' && c.he ? c.he : c.h;
+const esc = s => String(s).replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+function rng(seed){ let h = 2166136261; for (const ch of seed) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); return () => { h += 0x6D2B79F5; let x = h; x = Math.imul(x ^ x >>> 15, x | 1); x ^= x + Math.imul(x ^ x >>> 7, x | 61); return ((x ^ x >>> 14) >>> 0) / 4294967296; }; }
+const shuffle = (A, r = Math.random) => A.map(x => [r(), x]).sort((a,b) => a[0]-b[0]).map(x => x[1]);
+const TP = [0,10,25,50,75,100];
+const tierOf = (rank, n) => { const f = rank / n; return f < .2 ? 1 : f < .4 ? 2 : f < .6 ? 3 : f < .8 ? 4 : 5; };
+let TOPIC = store.get('topic', 'anime');
+const inTopic = x => TOPIC === 'alle' || x.t === TOPIC || TOP[x.t].g === TOPIC;
+const tName = k => L === 'en' && TOP[k].ne ? TOP[k].ne : TOP[k].n;
+const topicName = () => ['anime','schule','alle'].includes(TOPIC) ? t(TOPIC) : tName(TOPIC);
+const fmt = (d, o) => new Date(d + 'T12:00').toLocaleDateString(L === 'de' ? 'de-AT' : 'en-GB', o);
+const sec = (n) => `<div class="ring" id="ring"><svg viewBox="0 0 64 64" width="64" height="64"><circle class="bg" cx="32" cy="32" r="27"/><circle class="fg" id="fg" cx="32" cy="32" r="27" stroke-dasharray="169.6" stroke-dashoffset="0"/></svg><b id="sec">${n}</b></div>`;
+let timer = null;
+function countdown(total, onEnd, start = total){ clearInterval(timer); let left = start; const paint = () => { const s = $('#sec'); if (s){ s.textContent = left; $('#fg').style.strokeDashoffset = 169.6*(1-left/total); $('#ring').classList.toggle('low', left <= 5); } }; paint(); timer = setInterval(() => { left--; paint(); if (left <= 5 && left > 0) beep(1200,.03,'square',.025); if (left <= 0){ clearInterval(timer); onEnd(); } }, 1000); return () => left; }
+function toast(m){ const e=$('#toast'); e.textContent=m; e.classList.add('on'); clearTimeout(toast.t); toast.t=setTimeout(()=>e.classList.remove('on'),1800); }
+function bumpStreak(){ const s = store.get('streak',{n:0,last:null}); if (s.last === TODAY) return; const y = new Date(Date.now()-864e5); s.n = s.last === dk(y) ? s.n+1 : 1; s.last = TODAY; store.set('streak', s); $('#streak').textContent = s.n; }
+const setMode = m => { document.body.dataset.mode = m; };
+/* Ton: kurze Signale, abschaltbar */
+let AC = null, SND = store.get('sound', true);
+function beep(f, d = .08, type = 'sine', v = .07){ if (!SND) return; try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); const o = AC.createOscillator(), g = AC.createGain(); o.type = type; o.frequency.value = f; g.gain.value = v; g.gain.exponentialRampToValueAtTime(.0001, AC.currentTime + d); o.connect(g).connect(AC.destination); o.start(); o.stop(AC.currentTime + d); } catch(e){} }
+const sOK = () => { beep(660,.08); setTimeout(() => beep(990,.1), 80); }, sBad = () => beep(160,.15,'square',.045), sUp = k => [0,1,2,3].slice(0,k).forEach((_,i) => setTimeout(() => beep(520 + i*130, .09, 'triangle', .06), i*110));
+
+function chrome(){
+  document.documentElement.lang = L;
+  $('#day').textContent = new Date().toLocaleDateString(L === 'de' ? 'de-AT' : 'en-GB', {day:'numeric',month:'short'});
+  $('#stl').textContent = t('streak'); $('#streak').textContent = store.get('streak',{n:0}).n;
+  $('#foot').textContent = t('foot');
+  document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.l === L));
+  $('#snd').textContent = SND ? '♪' : '–';
+}
+document.querySelectorAll('.lang button').forEach(b => b.onclick = () => { L = b.dataset.l; store.set('lang', L); chrome(); clearInterval(timer); menu(); });
+$('#snd').onclick = () => { SND = !SND; store.set('sound', SND); chrome(); beep(800,.05); };
+$('#home').onclick = () => { clearInterval(timer); menu(); };
+
+/* ---------- Menü ---------- */
+function menu(){
+  setMode('menu');
+  const done = m => store.get(`${m}:${TOPIC}:${TODAY}`, {}).done, best = k => store.get(k, 0);
+  const tops = [['anime',t('anime')],['schule',t('schule')],['alle',t('alle')], ...Object.keys(TOP).map(k => [k, tName(k)])];
+  const card = (m, ic, tag, cls, name, d, extra = '') => `<button class="mode" data-m="${m}"><span class="ic">${ic}</span><span class="tag ${cls}">${tag}</span><b>${name}</b><small>${d}${extra}</small>${done(m)?`<span class="st">${t('today')}</span>`:''}</button>`;
+  app.innerHTML = `<p class="cat">${t('tag')}</p><h1>Super <span>Rare</span></h1>
+  <p class="lead">${t('lead')}</p>
+  <h2>${t('topic')}</h2><div class="topics">${tops.map(([k,n]) => `<button class="top-c ${k===TOPIC?'on':''}" data-t="${k}">${n}</button>`).join('')}</div>
+  <h2>${t('mode')}</h2><div class="modes">
+   ${card('rare','◆',t('rareTag'),'t5','Rare',t('rareD'))}
+   ${card('signal','∿',t('sigTag'),'t3','Signal',t('sigD'))}
+   ${card('reise','➤',t('reiTag'),'t4',L==='de'?'Reise':'Journey',t('reiD'),` ${t('record')}: ${best('reise:'+TOPIC)} ${t('stations')}`)}
+   ${card('blitz','ϟ',t('blzTag'),'t2',L==='de'?'Blitz':'Blitz',t('blzD'),` ${t('record')}: ${best('blitz:'+TOPIC)}`)}
+   ${card('endlos','∞',t('endTag'),'t0',L==='de'?'Endlos':'Endless',t('endD'),` ${t('record')}: ${best('endlos:'+TOPIC)}`)}
+   ${card('archiv','◷',t('arcTag'),'t1',t('archive'),t('arcD'))}
+  </div>`;
+  app.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { TOPIC = b.dataset.t; store.set('topic', TOPIC); beep(700,.04); menu(); });
+  app.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { beep(520,.05); ({ rare: () => startDaily('rare', TODAY), signal: () => startDaily('signal', TODAY), reise, blitz, endlos, archiv })[b.dataset.m](); });
+}
+
+/* ---------- Tagesmodi: Rare und Signal ---------- */
+let G = null;
+function startDaily(mode, date){
+  const r = rng(`sr:${mode}:${TOPIC}:${date}`);
+  const pool = (mode === 'rare' ? RARE : DED).filter(inTopic);
+  if (!pool.length) return toast(t('none'));
+  const rounds = shuffle(pool, r).slice(0, mode === 'rare' ? 7 : 5);
+  const key = `${mode}:${TOPIC}:${date}`, ranked = date === TODAY;
+  const saved = ranked ? store.get(key, null) : null;
+  G = { mode, date, key, ranked, rounds, st: saved || { i: 0, res: [], done: false } };
+  setMode(mode);
+  if (G.st.done) return dailyResult();
+  dailyIntro();
+}
+const saveG = () => { if (G.ranked) store.set(G.key, G.st); };
+function dots(){ return `<div class="dots">${G.rounds.map((_,i)=>{ const r=G.st.res[i]; return `<i class="${r ? 'd'+r.t : i===G.st.i ? 'cur' : ''}"></i>`; }).join('')}</div>`; }
+function dailyIntro(){
+  const rare = G.mode === 'rare';
+  app.innerHTML = `<p class="cat">${rare ? 'Rare' : 'Signal'} · ${topicName()} · ${G.ranked ? (L==='de'?'heute':'today') : t('archive') + ' ' + fmt(G.date)}</p>
+  <h1>${rare ? t('rareH') : t('sigH')}</h1>
+  <p class="lead">${rare ? t('rareL')(G.rounds.length) : t('sigL')(G.rounds.length)}</p>
+  ${rare ? `<div class="tiers">${[1,2,3,4,5].map(k=>`<div class="tier t${k}"><b>${TP[k]}</b><small>${t('tiers')[k]}</small></div>`).join('')}</div>`
+         : `<div class="tiers" style="grid-template-columns:repeat(3,1fr)">${[[5,100],[3,60],[1,30]].map(([k,p],i)=>`<div class="tier t${k}"><b>${p}</b><small>${t('hint')} ${i+1}</small></div>`).join('')}</div>`}
+  <button class="btn" id="go">${G.st.i ? t('cont') : t('start')}</button>`;
+  $('#go').onclick = nextDaily;
+}
+function nextDaily(){ if (G.st.i >= G.rounds.length) return dailyResult(); (G.mode === 'rare' ? rareRound : signalRound)(G.rounds[G.st.i]); }
+function typeIn(form, input){ const f = $(form); f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake'); $(input).value = ''; sBad(); if (navigator.vibrate) navigator.vibrate(40); }
+function rareRound(c){
+  const tried = [];
+  app.innerHTML = `<div class="top">${dots()}${sec(30)}</div><p class="cat">${tName(c.t)} · ${t('round')} ${G.st.i+1}/${G.rounds.length}</p><p class="q">${qOf(c)}</p>
+  <form class="inp" id="f"><input id="in" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${t('ph')}" aria-label="${t('ph')}"><button class="btn">${t('check')}</button></form>
+  <div class="tried" id="tried"></div><p class="hint">${t('known')}</p>`;
+  $('#in').focus(); countdown(30, () => rareDone(c, null));
+  $('#f').onsubmit = e => { e.preventDefault(); const v = $('#in').value.trim(); if (!v) return; const k = norm(v);
+    const idx = c.a.findIndex(x => hit(x, k)); if (idx >= 0) return rareDone(c, idx);
+    tried.push(v); $('#tried').innerHTML = tried.map(x=>`<span>${esc(x)}</span>`).join(''); typeIn('#f', '#in'); };
+}
+function lootHTML(tier, label, pts, answer, more, btn){
+  return `<div class="reveal"><div class="loot t${tier}"><small>${label}</small><b>+${pts}</b></div><p class="answer">${answer}</p><p class="more">${more}</p><button class="btn" id="next">${btn}</button></div>`;
+}
+function rareDone(c, idx){
+  clearInterval(timer); const tier = idx == null ? 0 : tierOf(idx, c.a.length), pts = TP[tier];
+  G.st.res[G.st.i] = { t: tier, p: pts }; G.st.i++; saveG();
+  app.innerHTML = `<div class="top">${dots()}</div>` + lootHTML(tier, t('tiers')[tier], pts, idx == null ? t('timeup') : esc(show(c.a[idx])), `${t('rarest')}: ${c.a.slice(-3).map(show).reverse().map(esc).join(' · ')}`, G.st.i < G.rounds.length ? t('nextR') : t('result'));
+  tier ? (sOK(), setTimeout(() => sUp(Math.min(tier, 4)), 250)) : sBad();
+  $('#next').onclick = nextDaily; $('#next').focus();
+}
+function signalRound(c){
+  let n = 0; const tried = [], H = hOf(c);
+  const draw = (typed) => {
+    app.innerHTML = `<div class="top"><div class="bars">${[0,1,2,3,4].map(i=>`<i class="${i < 5 - n*2 ? 'on' : ''}" style="height:${6+i*4}px;animation-delay:${i*.06}s"></i>`).join('')}</div><span class="freq">${(88 + G.st.i*3.7).toFixed(1)} MHz</span><span style="margin-left:auto"></span>${sec($('#sec') ? $('#sec').textContent : 45)}</div>
+    <p class="cat">${tName(c.t)} · Signal ${G.st.i+1}/${G.rounds.length}</p><p class="q">${t('who')}</p>
+    <div class="clues">${H.map((h,i)=>`<div class="clue ${i<=n?'on':''}"><small>${t('hint')} ${i+1} · ${[100,60,30][i]} ${t('pts')}</small><span class="${i===n?'tw':''}" data-full="${esc(h)}">${i<n ? esc(h) : i===n ? '' : '???'}</span></div>`).join('')}</div>
+    <form class="inp" id="f"><input id="in" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${t('ph')}" aria-label="${t('ph')}"><button class="btn">${t('check')}</button></form>
+    <div class="tried">${tried.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`;
+    // Hinweis wird wie ein Funkspruch Buchstabe für Buchstabe empfangen
+    const tw = app.querySelector('.tw'), full = H[n]; let k = 0;
+    const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (RM || typed) tw.textContent = full; else (function step(){ if (!tw.isConnected) return; tw.textContent = full.slice(0, ++k); if (k % 3 === 0) beep(1800 + Math.random()*400, .015, 'square', .012); if (k < full.length) setTimeout(step, 22); else tw.classList.remove('tw'); })();
+    $('#in').focus();
+    $('#f').onsubmit = e => { e.preventDefault(); const v = $('#in').value.trim(); if (!v) return;
+      if (hit(c.a, norm(v))) return signalDone(c, n); tried.push(v); sBad(); if (n >= 2) return signalDone(c, null); n++; draw(); };
+  };
+  draw(); countdown(45, () => signalDone(c, null));
+}
+function signalDone(c, n){
+  clearInterval(timer); const tier = n == null ? 0 : [5,3,1][n], pts = n == null ? 0 : [100,60,30][n];
+  G.st.res[G.st.i] = { t: tier, p: pts }; G.st.i++; saveG();
+  app.innerHTML = `<div class="top">${dots()}</div>` + lootHTML(tier, n == null ? t('lost') : `${t('hint')} ${n+1}`, pts, esc(show(c.a)), hOf(c).map(esc).join(' · '), G.st.i < G.rounds.length ? t('nextS') : t('result'));
+  tier ? sOK() : sBad();
+  $('#next').onclick = nextDaily; $('#next').focus();
+}
+function dailyResult(){
+  const total = G.st.res.reduce((s,r)=>s+r.p,0), max = G.rounds.length*100;
+  if (!G.st.done){ G.st.done = true; saveG(); if (G.ranked) bumpStreak(); }
+  app.innerHTML = `<p class="cat" style="text-align:center">${G.mode === 'rare' ? 'Rare' : 'Signal'} · ${topicName()}${G.ranked ? '' : ' · ' + t('archive')}</p><p class="big">${total}</p><p class="lead" style="text-align:center">${t('of')} ${max} ${t('points')}</p>
+  <div class="grid">${G.st.res.map((r,i)=>`<div class="g${r.t}" style="animation:pop .5s ${.3+i*.08}s both">${r.p}</div>`).join('')}</div>
+  <div class="row"><button class="btn" id="share">${t('share')}</button><button class="btn ghost" id="back">${t('menu')}</button></div>
+  <p class="small">${G.ranked ? t('tomorrow') : t('unrated')}</p>`;
+  if (total >= max * .6) setTimeout(() => window.srConfetti && srConfetti(120), 600);
+  $('#share').onclick = async () => { const sq = ['⬛','⬜','🟩','🟦','🟪','🟨']; const txt = `Super Rare · ${G.mode === 'rare' ? 'Rare' : 'Signal'} · ${topicName()} · ${G.date}\n${G.st.res.map(r=>sq[r.t]).join('')} ${total}/${max}`;
+    try { if (navigator.share) await navigator.share({text:txt}); else { await navigator.clipboard.writeText(txt); toast(t('copied')); } } catch(e){ toast(t('noshare')); } };
+  $('#back').onclick = menu;
+}
+
+/* ---------- Auswahlfragen (Reise, Blitz) aus den Rare-Listen ---------- */
+function mcQuestion(){
+  const pool = RARE.filter(inTopic); if (!pool.length) return null;
+  for (let tries = 0; tries < 8; tries++){
+    const c = pool[Math.random()*pool.length|0], right = c.a[Math.random()*c.a.length|0];
+    const own = new Set(c.a.flatMap(x => alts(x).split('|').map(norm)));
+    const clean = L2 => L2.filter(x => !alts(x).split('|').some(y => own.has(norm(y))));
+    let others = clean(RARE.filter(o => o !== c && o.t === c.t).flatMap(o => o.a));
+    if (others.length < 4) others = others.concat(clean(RARE.filter(o => o !== c && TOP[o.t].g === TOP[c.t].g && o.t !== c.t).flatMap(o => o.a)));
+    const wrong = shuffle([...new Set(others.map(show))]).slice(0, 3);
+    if (wrong.length < 2) continue;
+    return { c, right: show(right), opts: shuffle([show(right), ...wrong]) };
+  }
+  return null;
+}
+function mcHTML(m, head){
+  const q = L === 'en' && m.c.qe ? m.c.qe.replace(/^Name (one of )?/, '').replace(/\.$/, '') : m.c.q.replace(/^Nenne (eine?n?|ein|einen der) /, '').replace(/\.$/, '');
+  const qq = L === 'en' ? t('mcQ')(/^(a|an|one) /.test(q) ? q : 'one of ' + q) : t('mcQ')(q.charAt(0).toUpperCase() + q.slice(1));
+  return `${head}<p class="cat">${tName(m.c.t)}</p><p class="q">${qq}</p>
+  <div class="opts">${m.opts.map((o,i) => `<button class="opt" data-o="${esc(o)}"><span class="kb">${i+1}</span> ${esc(o)}</button>`).join('')}</div>`;
+}
+function answerMC(m, cb){ const bs = [...app.querySelectorAll('.opt')]; const pick = b => { if (b.disabled) return; const ok = b.dataset.o === m.right;
+  bs.forEach(x => { x.disabled = true; if (x.dataset.o === m.right) x.classList.add('ok'); }); if (!ok) b.classList.add('no'); ok ? sOK() : sBad(); setTimeout(() => cb(ok), ok ? 450 : 900); };
+  bs.forEach(b => b.onclick = () => pick(b)); document.onkeydown = e => { const n = +e.key; if (n >= 1 && n <= bs.length) pick(bs[n-1]); }; }
+
+/* ---------- Reise ---------- */
+const shipSVG = `<svg viewBox="0 0 40 24" width="40" height="24" aria-hidden="true"><path d="M2 12 L14 4 H30 L38 12 L30 20 H14 Z" fill="#E0E7FF"/><path d="M14 4 L22 12 L14 20 Z" fill="#818CF8"/><circle cx="29" cy="12" r="3.4" fill="#22D3EE"/></svg>`;
+function reise(){
+  setMode('reise');
+  if (!mcQuestion()) return (toast(t('few')), menu());
+  let station = 0, hull = 3, hitNow = false; const key = 'reise:' + TOPIC;
+  const step = () => {
+    const m = mcQuestion(), pos = 6 + (station % 10) * 9;
+    const head = `<div class="top"><div class="hull">${t('hull')} ${[0,1,2].map(i => `<span class="${i < hull ? '' : 'off'} ${hitNow && i === hull ? 'hit' : ''}"></span>`).join('')}</div><span class="pill" style="margin-left:auto">${t('station')} ${station}</span></div>
+    <div class="track">${Array.from({length:10},(_,i)=>`<i style="left:${6+i*9}%;opacity:.25"></i>`).join('')}<span class="ship" style="left:${pos}%">${shipSVG}</span></div>`;
+    app.innerHTML = mcHTML(m, head); hitNow = false;
+    answerMC(m, ok => { if (ok) { station++; if (station % 10 === 0){ toast(t('sector')); window.srConfetti && srConfetti(60); } } else { hull--; hitNow = true; app.classList.add('shake-all'); setTimeout(() => app.classList.remove('shake-all'), 450); }
+      if (hull <= 0) return end(); step(); });
+  };
+  const end = () => { document.onkeydown = null; const old = store.get(key, 0), rec = Math.max(old, station); store.set(key, rec);
+    app.innerHTML = `<p class="cat" style="text-align:center">${L==='de'?'Reise':'Journey'} · ${topicName()}</p><p class="big">${station}</p><p class="lead" style="text-align:center">${t('reached')} · ${t('record')} ${rec}</p>
+    ${station > old && station > 0 ? `<p class="small" style="color:var(--acc);font-weight:800">${t('newBest')}</p>` : ''}
+    <div class="row" style="margin-top:18px"><button class="btn" id="again">${t('newTrip')}</button><button class="btn ghost" id="back">${t('menu')}</button></div>`;
+    if (station > old && station > 0) setTimeout(() => window.srConfetti && srConfetti(100), 400);
+    $('#again').onclick = reise; $('#back').onclick = menu; };
+  step();
+}
+
+/* ---------- Blitz mit Kombo ---------- */
+function blitz(){
+  setMode('blitz');
+  if (!mcQuestion()) return (toast(t('few')), menu());
+  let score = 0, combo = 0, over = false, left = () => 60; const key = 'blitz:' + TOPIC;
+  const step = () => { if (over) return; const m = mcQuestion();
+    app.innerHTML = mcHTML(m, `<div class="top"><span class="pill">${score} ${t('correct')}</span>${combo >= 3 ? `<span class="combo up">${t('combo')} ×${Math.min(1 + Math.floor(combo/3), 4)}</span>` : ''}<span style="margin-left:auto"></span>${sec(left())}</div>`);
+    answerMC(m, ok => { if (over) return; if (ok){ combo++; score += Math.min(1 + Math.floor((combo-1)/3), 4); const f = document.createElement('div'); f.className = 'flashY'; document.body.appendChild(f); setTimeout(() => f.remove(), 400); } else combo = 0; step(); }); };
+  left = countdown(60, () => { over = true; document.onkeydown = null; const old = store.get(key, 0), rec = Math.max(old, score); store.set(key, rec);
+    app.innerHTML = `<p class="cat" style="text-align:center">Blitz · ${topicName()}</p><p class="big">${score}</p><p class="lead" style="text-align:center">${t('inSec')} · ${t('record')} ${rec}</p>
+    ${score > old && score > 0 ? `<p class="small" style="color:var(--acc);font-weight:800">${t('newBest')}</p>` : ''}
+    <div class="row" style="margin-top:18px"><button class="btn" id="again">${t('again')}</button><button class="btn ghost" id="back">${t('menu')}</button></div>`;
+    if (score > old && score > 0) setTimeout(() => window.srConfetti && srConfetti(100), 400);
+    $('#again').onclick = blitz; $('#back').onclick = menu; });
+  step();
+}
+
+/* ---------- Endlos: Rare ohne Ende, 3 Leben ---------- */
+function endlos(){
+  setMode('endlos');
+  const pool = RARE.filter(inTopic); if (!pool.length) return (toast(t('none')), menu());
+  let deck = shuffle(pool), i = 0, lives = 3, score = 0, solved = 0, n = 0, lost = false; const key = 'endlos:' + TOPIC;
+  const hearts = () => `<div class="hearts">${[0,1,2].map(k => `<i class="${k < lives ? '' : 'off'} ${lost && k === lives ? 'lost' : ''}">♥</i>`).join('')}</div>`;
+  const round = () => {
+    if (i >= deck.length){ deck = shuffle(pool); i = 0; }
+    const c = deck[i++], tried = []; n++;
+    app.innerHTML = `<div class="top">${hearts()}<span class="pill" style="margin-left:auto">${score} ${t('pts')}</span>${sec(20)}</div><p class="cat">${tName(c.t)} · ∞ ${n}</p><p class="q">${qOf(c)}</p>
+    <form class="inp" id="f"><input id="in" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${t('ph')}" aria-label="${t('ph')}"><button class="btn">${t('check')}</button></form><div class="tried" id="tried"></div>`;
+    lost = false; $('#in').focus(); countdown(20, () => reveal(c, null));
+    $('#f').onsubmit = e => { e.preventDefault(); const v = $('#in').value.trim(); if (!v) return; const idx = c.a.findIndex(x => hit(x, norm(v))); if (idx >= 0) return reveal(c, idx);
+      tried.push(v); $('#tried').innerHTML = tried.map(x=>`<span>${esc(x)}</span>`).join(''); typeIn('#f', '#in'); };
+  };
+  const reveal = (c, idx) => {
+    clearInterval(timer); const tier = idx == null ? 0 : tierOf(idx, c.a.length), pts = TP[tier];
+    if (idx == null){ lives--; lost = true; } else { score += pts; solved++; }
+    app.innerHTML = `<div class="top">${hearts()}<span class="pill" style="margin-left:auto">${score} ${t('pts')}</span></div>` + lootHTML(tier, t('tiers')[tier], pts, idx == null ? t('timeup') : esc(show(c.a[idx])), `${t('rarest')}: ${c.a.slice(-3).map(show).reverse().map(esc).join(' · ')}`, lives > 0 ? t('nextR') : t('result'));
+    tier ? (sOK(), setTimeout(() => sUp(Math.min(tier, 4)), 250)) : sBad();
+    $('#next').onclick = () => lives > 0 ? round() : end(); $('#next').focus();
+  };
+  const end = () => { const old = store.get(key, 0), rec = Math.max(old, score); store.set(key, rec);
+    app.innerHTML = `<p class="cat" style="text-align:center">${t('endOver')} · ${topicName()}</p><p class="big">${score}</p><p class="lead" style="text-align:center">${solved}/${n} ${t('solved')} · ${t('record')} ${rec}</p>
+    ${score > old && score > 0 ? `<p class="small" style="color:var(--acc);font-weight:800">${t('newBest')}</p>` : ''}
+    <div class="row" style="margin-top:18px"><button class="btn" id="again">${t('again')}</button><button class="btn ghost" id="back">${t('menu')}</button></div>`;
+    if (score > old && score > 0) setTimeout(() => window.srConfetti && srConfetti(120), 400);
+    $('#again').onclick = endlos; $('#back').onclick = menu; };
+  round();
+}
+
+/* ---------- Archiv ---------- */
+function archiv(){
+  setMode('archiv');
+  const days = Array.from({length:14},(_,i)=>{ const d = new Date(); d.setDate(d.getDate()-i-1); return dk(d); });
+  const row = m => days.map(d=>`<button class="day" data-a="${m}" data-d="${d}">${fmt(d,{day:'numeric',month:'short'})}<small>${m === 'rare' ? 'Rare' : 'Signal'}</small></button>`).join('');
+  app.innerHTML = `<p class="cat">${t('archive')} · ${topicName()}</p><h1>${t('past')}</h1><p class="lead">${t('pastL')}</p>
+  <h2>Rare</h2><div class="days">${row('rare')}</div><h2>Signal</h2><div class="days">${row('signal')}</div>
+  <button class="btn ghost" id="back" style="margin-top:18px">${t('menu')}</button>`;
+  app.querySelectorAll('[data-a]').forEach(b => b.onclick = () => startDaily(b.dataset.a, b.dataset.d));
+  $('#back').onclick = menu;
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.dataset.mode !== 'menu'){ clearInterval(timer); document.onkeydown = null; menu(); } });
+chrome(); menu();
+
+/* ---------- Animationen v5: Übergänge, Zähler, Konfetti, Ripple ---------- */
+(() => {
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches, A = document.getElementById('app');
+  const count = el => { const m = el.textContent.match(/^([^\d-]*)(\d+)(.*)$/); if (!m || +m[2] < 2) return; const to = +m[2], t0 = performance.now(); (function f(n){ const k = Math.min(1,(n-t0)/800); el.textContent = m[1] + Math.round(to*(1-Math.pow(1-k,3))) + m[3]; if (k<1) requestAnimationFrame(f); })(t0); };
+  window.srConfetti = n => { if (RM) return; const c = document.createElement('canvas'); c.className = 'cf'; c.width = innerWidth; c.height = innerHeight; document.body.appendChild(c); const x = c.getContext('2d'), col = ['#7c5cff','#2bd4a4','#ffcc4d','#ff6b8a','#5ab0ff'], P = Array.from({length:n||100}, () => ({x:innerWidth/2,y:innerHeight*.35,vx:(Math.random()-.5)*15,vy:-Math.random()*13-4,r:Math.random()*6+3,c:col[Math.random()*5|0],a:Math.random()*6})); let f = 0; (function tk(){ x.clearRect(0,0,c.width,c.height); P.forEach(p => { p.vy += .35; p.x += p.vx; p.y += p.vy; p.a += .2; x.save(); x.translate(p.x,p.y); x.rotate(p.a); x.fillStyle = p.c; x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2); x.restore(); }); if (++f < 110) requestAnimationFrame(tk); else c.remove(); })(); };
+  let last = null;
+  new MutationObserver(() => {
+    if (A.firstElementChild === last) return; last = A.firstElementChild;
+    A.classList.remove('swap'); void A.offsetWidth; A.classList.add('swap');
+    if (RM) return;
+    A.querySelectorAll('.loot b, .big').forEach(count);
+    const lt = A.querySelector('.loot'); if (lt && /\bt[45]\b/.test(lt.className)) setTimeout(() => srConfetti(lt.classList.contains('t5') ? 130 : 60), 350);
+    if (lt && navigator.vibrate) navigator.vibrate(lt.classList.contains('t5') ? [30,50,30,50,60] : 25);
+  }).observe(A, { childList: true });
+  // Timer-Warnung
+  setInterval(() => { const s = document.getElementById('sec'); if (s) s.classList.toggle('low', +s.textContent <= 5); }, 250);
+  // Ripple bei jedem Klick auf Knöpfe
+  document.addEventListener('pointerdown', e => { if (RM) return; const b = e.target.closest('.btn,.opt,.chip,button'); if (!b) return; const r = b.getBoundingClientRect(), d = document.createElement('span'); d.className = 'rip'; d.style.left = (e.clientX - r.left) + 'px'; d.style.top = (e.clientY - r.top) + 'px'; b.appendChild(d); setTimeout(() => d.remove(), 600); });
+})();
+</script>
+
+<a href="../" style="position:fixed;left:12px;bottom:12px;z-index:60;font:600 13px system-ui,sans-serif;color:#9AA3C7;text-decoration:none;background:rgba(0,0,0,.35);padding:6px 10px;border-radius:999px">← Super Daily</a>
+</body></html>

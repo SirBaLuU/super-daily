@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><link rel="canonical" href="https://sirbaluu.github.io/super-daily/rare-med/"><link rel="icon" href="../icons/icon-192.png"><meta name="theme-color" content="#0b0e1a"><meta property="og:title" content="Rare Med: tägliche Patientenfälle · Super Daily Games"><meta property="og:description" content="7 Patientenfälle pro Tag: je seltener deine richtige Antwort, desto tiefer sticht die Nadel. Mit Endlos-Modus, Deutsch und Englisch. Kostenlos, ohne Anmeldung."><meta property="og:url" content="https://sirbaluu.github.io/super-daily/rare-med/"><meta property="og:image" content="https://sirbaluu.github.io/super-daily/img/covers/raremed.webp"><meta property="og:type" content="website"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rare Med: tägliche Patientenfälle · Super Daily Games</title>
+<meta name="description" content="7 Patientenfälle pro Tag: je seltener deine richtige Antwort, desto tiefer sticht die Nadel. Mit Endlos-Modus, Deutsch und Englisch. Kostenlos, ohne Anmeldung.">
+<style>
+:root{--bg:#0A1B1E;--bg2:#0F2629;--panel:#122E32;--ink:#E8F4F1;--muted:#89A7A5;--line:#24474B;--acc:#4FD1B8;--accD:#2A8F7C;--bad:#F2727F;--gold:#F5C25B;
+--skin:#F1C9A8;--muscle:#D9605F;--organ:#B4365A;--cell:#7C8CF5;--dna:#4FD1B8;
+--disp:"Space Grotesk",-apple-system,"Segoe UI",system-ui,sans-serif;--mono:"Space Mono",ui-monospace,Consolas,monospace}
+:root[data-theme="light"]{--bg:#E9F4F1;--bg2:#DDEDEA;--panel:#FFFFFF;--ink:#0D2A2E;--muted:#4D6B6B;--line:#C2DBD6;--acc:#0E9F86;--accD:#0B7563}
+*{box-sizing:border-box;margin:0}
+html,body{background:var(--bg);color:var(--ink);font-family:var(--disp);-webkit-font-smoothing:antialiased}
+body{min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden}
+button{font-family:inherit;color:inherit}
+.kbd{font-family:var(--mono);font-size:.68rem;padding:2px 6px;border-radius:4px;background:rgba(0,0,0,.25);letter-spacing:.05em}
+header{display:flex;align-items:center;gap:10px;padding:12px 18px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 85%,#000);position:sticky;top:0;z-index:5}
+.logo{display:flex;align-items:center;gap:9px;font-weight:700;font-size:1.35rem;letter-spacing:.02em;background:none;border:0;cursor:pointer;padding:0;text-transform:uppercase}
+.logo b{color:var(--acc)}
+.logo svg{width:26px;height:26px;transition:transform .4s}.logo:hover svg{transform:rotate(90deg)}
+.hico{margin-left:auto;display:flex;gap:4px;align-items:center}
+.ib{width:38px;height:38px;border-radius:10px;border:0;background:none;display:grid;place-items:center;cursor:pointer;color:var(--muted);transition:background .2s,color .2s,transform .15s}
+.ib:hover{background:var(--panel);color:var(--ink)}.ib:active{transform:scale(.9)}
+.ib svg{width:20px;height:20px}
+.lang{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;margin-left:4px}.lang button{border:0;background:none;font:700 .75rem var(--mono);padding:7px 8px;cursor:pointer;color:var(--muted)}.lang button.on{background:var(--acc);color:#05201B}
+main{flex:1;display:flex;flex-direction:column;position:relative}
+.screen{animation:enter .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes enter{from{opacity:0;transform:translateY(14px)}}
+.st>*{animation:enter .5s cubic-bezier(.2,.8,.2,1) both}.st>*:nth-child(2){animation-delay:.06s}.st>*:nth-child(3){animation-delay:.12s}.st>*:nth-child(4){animation-delay:.18s}.st>*:nth-child(5){animation-delay:.24s}.st>*:nth-child(6){animation-delay:.3s}
+.hero{text-align:center;padding:clamp(36px,9vh,90px) 16px 18px;display:grid;gap:16px;justify-items:center}
+.hero h1{font-size:clamp(2.2rem,7vw,3.6rem);letter-spacing:.01em;line-height:1;text-transform:uppercase}
+.hero h1 b{color:var(--acc)}
+.meta{font-family:var(--mono);font-size:.78rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;text-transform:uppercase;letter-spacing:.06em}.meta b{color:var(--ink)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:8px;padding:14px 20px;font:700 1.05rem var(--disp);text-transform:uppercase;letter-spacing:.03em;cursor:pointer;background:var(--acc);color:#05201B;box-shadow:0 5px 0 var(--accD);transition:transform .08s,box-shadow .08s,filter .2s}
+.btn:hover{filter:brightness(1.08)}.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--accD)}
+.btn.out{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn.out:active{transform:translateY(2px)}
+.tgl{display:flex;align-items:center;gap:8px;font:700 .72rem var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em;cursor:pointer;background:none;border:0}
+.tgl i{width:32px;height:18px;border-radius:9px;background:var(--line);position:relative;transition:background .2s}.tgl i::after{content:"";position:absolute;top:3px;left:3px;width:12px;height:12px;border-radius:50%;background:var(--ink);transition:transform .2s}
+.tgl.on i{background:var(--acc)}.tgl.on i::after{transform:translateX(14px)}
+.scene{position:relative;margin-top:auto;height:calc(var(--sky) + clamp(190px,30vh,290px));overflow:hidden;--sky:96px}
+.scene svg.tis{position:absolute;left:0;right:0;bottom:0;top:var(--sky);width:100%;height:calc(100% - var(--sky))}
+.needle{position:absolute;left:50%;top:-14px;width:26px;transform:translateX(-50%);transition:top 1.3s cubic-bezier(.3,.9,.2,1);z-index:2;filter:drop-shadow(0 4px 6px rgba(0,0,0,.4))}
+.needle.bob{animation:bob 2.6s ease-in-out infinite}@keyframes bob{50%{transform:translate(-50%,8px)}}
+.depthTag{position:absolute;left:14px;font:700 .95rem var(--mono);background:#071315;color:#fff;padding:5px 9px;border-radius:4px;transition:top 1.3s cubic-bezier(.3,.9,.2,1),opacity .3s;z-index:2;text-transform:uppercase}
+.pulse{animation:pulse 1.8s ease-in-out infinite}@keyframes pulse{50%{opacity:.55}}
+.drift{animation:drift 9s ease-in-out infinite}@keyframes drift{50%{transform:translateX(14px)}}
+.drift2{animation:drift 12s ease-in-out infinite reverse}
+.archive{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;padding:14px 16px;background:color-mix(in srgb,var(--bg) 70%,#000);position:relative;z-index:3}
+.archive span{font:700 .7rem var(--mono);color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-right:4px}
+.ad{border:1px solid var(--line);background:var(--bg2);border-radius:6px;padding:6px 10px;cursor:pointer;font:700 .78rem var(--disp);text-transform:uppercase;transition:transform .15s,border-color .2s}.ad small{display:block;font:400 .65rem var(--mono);color:var(--muted)}
+.ad:hover{transform:translateY(-2px);border-color:var(--acc)}.ad.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}.ad.done::after{content:"✓";color:var(--acc);margin-left:4px}
+footer{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;padding:10px 16px 16px;font-size:.72rem;color:var(--muted);background:color-mix(in srgb,var(--bg) 70%,#000)}
+.round{max-width:720px;width:100%;margin:0 auto;padding:18px 16px 0;display:grid;gap:14px}
+.rtop{display:flex;align-items:center;gap:12px;font:700 .78rem var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.pips{display:flex;gap:5px;flex:1}.pips i{flex:1;height:6px;border-radius:3px;background:var(--line);transition:background .4s}.pips i.cur{background:var(--ink);animation:pulse 1.2s infinite}
+.timebar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}.timebar i{display:block;height:100%;background:var(--acc);transform-origin:left;transition:transform 1s linear,background .3s}.timebar.low i{background:var(--bad)}
+.secs{font:700 1.3rem var(--mono);min-width:3ch;text-align:right;color:var(--ink)}.secs.low{color:var(--bad);animation:pulse .5s infinite}
+.chart{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;position:relative;overflow:hidden}
+.chart::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--acc)}
+.chip{display:inline-block;font:700 .68rem var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--acc);margin-bottom:6px}
+.vign{font-size:1rem;line-height:1.55;color:var(--muted)}
+.q{font-size:clamp(1.35rem,4.4vw,1.85rem);font-weight:700;line-height:1.2;letter-spacing:-.01em}
+.inp{display:flex;gap:10px}
+.inp input{flex:1;min-width:0;background:var(--bg2);border:2px solid var(--line);border-radius:8px;padding:14px 16px;font:500 1.1rem var(--disp);color:var(--ink);outline:none;transition:border-color .2s}.inp input:focus{border-color:var(--acc)}
+.shake{animation:shake .35s}@keyframes shake{25%{transform:translateX(-8px)}50%{transform:translateX(8px)}75%{transform:translateX(-4px)}}
+.tried{display:flex;flex-wrap:wrap;gap:6px;min-height:26px}.tried span{font:700 .78rem var(--mono);color:var(--bad);background:color-mix(in srgb,var(--bad) 15%,transparent);padding:3px 8px;border-radius:4px;text-decoration:line-through;animation:enter .3s both}
+.hint{font:.72rem var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.reveal{text-align:center;display:grid;gap:6px;justify-items:center}
+.layerName{font:700 clamp(1.8rem,6vw,2.6rem) var(--disp);text-transform:uppercase;letter-spacing:.04em}
+.pts{font:700 1.2rem var(--mono)}
+.ans{font-size:1.4rem;font-weight:700}
+.src{font:.75rem var(--mono);color:var(--muted)}
+.more{color:var(--muted);font-size:.9rem}
+.res{max-width:720px;width:100%;margin:0 auto;padding:22px 16px 30px;display:grid;gap:14px;text-align:center}
+.total{font:700 clamp(3.4rem,13vw,5rem) var(--disp);line-height:1;color:var(--acc)}
+.bars{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;height:150px;align-items:start;padding:8px;background:linear-gradient(var(--skin) 0 20%,var(--muscle) 20% 40%,var(--organ) 40% 60%,var(--cell) 60% 80%,var(--dna) 80%);border-radius:10px;opacity:.95}
+.bars div{position:relative;height:100%}
+.bars div i{position:absolute;left:50%;top:0;width:6px;transform:translateX(-50%);background:#0B1F22;border-radius:3px;height:0;transition:height 1s cubic-bezier(.3,.9,.2,1)}
+.bars div i::after{content:"";position:absolute;bottom:-7px;left:-5px;border:8px solid transparent;border-top-color:#0B1F22}
+.bars div b{position:absolute;bottom:-26px;left:0;right:0;font:700 .75rem var(--mono);color:var(--ink)}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.modal{position:fixed;inset:0;background:rgba(2,10,12,.7);display:grid;place-items:center;z-index:20;padding:16px;animation:fade .2s both}@keyframes fade{from{opacity:0}}
+.mbox{background:var(--bg);border:2px solid var(--ink);border-radius:6px;max-width:560px;width:100%;max-height:88vh;overflow:auto;padding:20px 22px;animation:enter .3s both}
+.mbox h2{font-size:1.5rem;text-transform:uppercase;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.mbox p{color:var(--muted);line-height:1.5;margin:8px 0}
+.tier{display:grid;grid-template-columns:30px 110px 50px 1fr;gap:10px;align-items:center;padding:6px 0;animation:enter .4s both}
+.tier i{width:28px;height:28px;border-radius:4px}.tier b{text-transform:uppercase}.tier em{font:700 .95rem var(--mono);font-style:normal;color:var(--acc)}.tier small{color:var(--muted);font-size:.82rem}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center;margin:10px 0}.stats b{display:block;font:700 1.8rem var(--mono);color:var(--acc)}.stats small{color:var(--muted);font-size:.75rem;text-transform:uppercase}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(40px);opacity:0;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:6px;font-weight:700;transition:.25s;z-index:30;pointer-events:none}.toast.on{opacity:1;transform:translateX(-50%)}
+.flash{position:fixed;inset:0;pointer-events:none;z-index:15;animation:flash .6s both}@keyframes flash{from{opacity:.55}to{opacity:0}}
+canvas.cf{position:fixed;inset:0;pointer-events:none;z-index:25}
+
+.btn.gold{background:var(--gold);color:#2A1E00;box-shadow:0 5px 0 #B8861E}.btn.gold:active{box-shadow:0 1px 0 #B8861E}
+.bestline{font:700 .72rem var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.08em}.bestline b{color:var(--gold)}
+.hearts{display:flex;gap:6px;align-items:center;flex:1}.hearts i{font-style:normal;color:var(--bad);font-size:1.3rem;transition:transform .3s,opacity .3s}.hearts i.off{opacity:.2;filter:grayscale(1)}
+.hearts i.lost{animation:heartlost .7s both}@keyframes heartlost{0%{transform:scale(1.6);opacity:1;filter:none}100%{transform:scale(1);opacity:.2}}
+.escore{margin-left:auto;font:700 1.1rem var(--mono);color:var(--gold)}
+body.inf{--acc:var(--gold);--accD:#B8861E}
+body.inf header{box-shadow:inset 0 -2px 0 var(--gold)}
+.newbest{font:700 1.2rem var(--disp);color:var(--gold);text-transform:uppercase;animation:pulse 1s infinite}
+/* v3 Feinschliff: Leuchtkante am Fall, Eingabe-Glühen, Puls am Start */
+.chart{animation:chartin .6s cubic-bezier(.2,.8,.2,1) both}@keyframes chartin{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.inp input:focus{box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 25%,transparent)}
+#go{animation:gopulse 2.4s ease-in-out 1s infinite}@keyframes gopulse{50%{box-shadow:0 5px 0 var(--accD),0 0 0 10px color-mix(in srgb,var(--acc) 0%,transparent),0 0 30px color-mix(in srgb,var(--acc) 45%,transparent)}}
+.hero h1 b{display:inline-block;animation:numpop .8s cubic-bezier(.2,.9,.3,1.4) .2s both}@keyframes numpop{from{transform:scale(.3) rotate(-10deg);opacity:0}}
+.layerName{animation:numpop .7s cubic-bezier(.2,.9,.3,1.4) .9s both}
+@media (max-width:560px){.hero{padding-top:40px}.inp{flex-direction:column}.btn{padding:13px 16px;font-size:.95rem}.tier{grid-template-columns:26px 80px 36px 1fr;gap:8px}.logo{font-size:1.1rem}.ib{width:32px}header{padding:10px 12px;gap:6px}.hico{gap:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head><body>
+
+<header>
+  <button class="logo" id="home" aria-label="Start"><svg viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="24" height="24" rx="6" fill="var(--acc)"/><path d="M13 6v14M6 13h14" stroke="#05201B" stroke-width="3.4" stroke-linecap="round"/></svg>Rare<b>Med</b></button>
+  <div class="hico">
+    <button class="ib" id="bHelp" aria-label="Anleitung"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 9a3 3 0 1 1 4 2.8c-.7.3-1 .8-1 1.5V14M12 18v.01"/></svg></button>
+    <button class="ib" id="bStats" aria-label="Statistik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 20v-5M12 20V9M18 20V4"/></svg></button>
+    <button class="ib" id="bSound" aria-label="Ton"></button>
+    <button class="ib" id="bTheme" aria-label="Hell/Dunkel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+    <div class="lang"><button data-l="de">DE</button><button data-l="en">EN</button></div>
+  </div>
+</header>
+<main id="main"></main>
+<div class="toast" id="toast"></div>
+<script src="med-data.js"></script>
+<script>
+// Rare Med – eigenes Super-Daily-Spiel nach dem Prinzip "seltenste richtige Antwort = tiefste Schicht".
+// Eigene Fälle, eigene Grafik, DE/EN. Seltenheit: echte Antworten der Spieler dieses Spiels (Datenbank), sonst Schätzung.
+const CASES = window.RM_CASES, $ = s => document.querySelector(s), M = $('#main');
+const store = { get(k, d){ try { const v = JSON.parse(localStorage.getItem('raremed2:'+k)); return v ?? d; } catch(e){ return d; } }, set(k, v){ try { localStorage.setItem('raremed2:'+k, JSON.stringify(v)); } catch(e){} } };
+let L = store.get('lang', (() => { try { const l = (JSON.parse(localStorage.getItem('dle-arena:v3') || '{}').lang) || navigator.language || 'de'; return String(l).startsWith('de') ? 'de' : 'en'; } catch(e){ return 'de'; } })());
+const OPT = Object.assign({ ext:false, sound:true, theme:'dark' }, store.get('opt', {}));
+const T = {
+ de:{rounds:'Visite', streak:'Serie', players:'Spieler heute', next:'Neu in', start:'Visite starten', how:'Anleitung', ext:'Mehr Zeit', archive:'Archiv', today:'Heute', patient:'Patient/in', ph:'Deine Antwort …', check:'Prüfen', pass:'Esc 2× = passen', nextP:'Nächster Fall', results:'Ergebnis', miss:'Daneben', timeout:'Zeit abgelaufen', passed:'Gepasst', rarer:'Seltenere Antworten', est:'Seltenheit geschätzt', live:'der Spieler', share:'Teilen', again:'Archiv', copied:'Kopiert!', noshare:'Teilen nicht möglich', tomorrow:'Um Mitternacht kommen 7 neue Fälle.', unrated:'Archiv-Runden zählen nicht für die Serie.', of:'von 700', played:'Gespielt', best:'Bestwert', avg:'Schnitt', sick:'Krankenstand', close:'Schließen',
+   h1:'So wird gespielt', p1:'Nenne etwas, das passt. Je weniger Spieler dieselbe Antwort geben, desto tiefer sticht die Nadel. Bis genug Spieler geantwortet haben, wird die Seltenheit geschätzt.', p2:'30 Sekunden pro Fall (45 mit „Mehr Zeit“). Falsche Versuche kosten nur Zeit. Antworten auf Deutsch oder Englisch, ein Tippfehler ist erlaubt.', p3:'7 Tage am Stück bringen einen Krankenstand (höchstens 2): Verpasst du einen Tag, wird er statt deiner Serie verbraucht. Vergangene Visiten bleiben im Archiv – ohne Wertung.', keys:'Enter: Start, Prüfen, Weiter · Esc zweimal: passen', foot1:'Lernspiel, keine medizinische Beratung', endless:'Endlos', endlessT:'Endlose Visite', lives:'Leben', best:'Rekord', newBest:'Neuer Rekord!', cases:'Fälle', again2:'Nochmal', menu:'Start', endlessInfo:'Fälle ohne Ende. 3 Leben – jeder Fehlversuch bis Zeitablauf, jedes Passen kostet eines.', over:'Visite beendet', foot2:'Ein Spiel von Super Daily'},
+ en:{rounds:'Rounds', streak:'Streak', players:'Players today', next:'Next in', start:'Start rounds', how:'How to play', ext:'Extended time', archive:'Archive', today:'Today', patient:'Patient', ph:'Your answer …', check:'Check', pass:'Esc twice = pass', nextP:'Next patient', results:'Results', miss:'Missed', timeout:'Time’s up', passed:'Passed', rarer:'Rarer answers', est:'rarity estimated', live:'of players', share:'Share', again:'Archive', copied:'Copied!', noshare:'Sharing not available', tomorrow:'7 new patients at midnight.', unrated:'Archive rounds don’t count for your streak.', of:'of 700', played:'Played', best:'Best', avg:'Average', sick:'Sick days', close:'Close',
+   h1:'How to play', p1:'Name something that fits. The fewer players give the same answer, the deeper the needle goes. Until enough players have answered, rarity is estimated.', p2:'30 seconds per patient (45 with “Extended time”). Wrong guesses only cost time. Answer in English or German, one typo is allowed.', p3:'Seven days in a row earn a sick day (two at most): miss a day and it is used instead of your streak. Past rounds stay in the archive, unscored.', keys:'Enter: start, check, next · Esc twice: pass', foot1:'Learning game, not medical advice', endless:'Endless', endlessT:'Endless rounds', lives:'Lives', best:'Best', newBest:'New best!', cases:'Patients', again2:'Play again', menu:'Home', endlessInfo:'Patients without end. 3 lives – every timeout or pass costs one.', over:'Rounds over', foot2:'A Super Daily game'}
+};
+const t = k => T[L][k];
+const LAY = [ {n:{de:'Haut',en:'Skin'},p:10,c:'var(--skin)'}, {n:{de:'Muskel',en:'Muscle'},p:25,c:'var(--muscle)'}, {n:{de:'Organ',en:'Organ'},p:50,c:'var(--organ)'}, {n:{de:'Zelle',en:'Cell'},p:75,c:'var(--cell)'}, {n:{de:'DNA',en:'DNA'},p:100,c:'var(--dna)'} ];
+const CUT = [.40,.65,.83,.95,1.0001], SHARE = ['40 %','25 %','18 %','12 %','5 %'];
+const tierOfPos = pos => CUT.findIndex(c => pos < c);
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ß/g,'ss').replace(/[^a-z0-9]/g,'');
+const lev = (a,b) => { const d = Array.from({length:a.length+1},(_,i)=>[i]); for (let j=1;j<=b.length;j++) d[0][j]=j; for (let i=1;i<=a.length;i++) for (let j=1;j<=b.length;j++) d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1)); return d[a.length][b.length]; };
+const match = (ans, k) => ans.join('|').split('|').some(y => { const n = norm(y); return n === k || (n.length >= 6 && lev(n, k) <= 1); });
+const nameOf = ans => (L === 'de' ? ans[0] : ans[1]).split('|')[0];
+const esc = s => String(s).replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+const dk = d => d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const TODAY = dk(new Date()), START = '2026-11-24';
+const numOf = date => Math.round((new Date(date+'T12:00') - new Date(START+'T12:00')) / 864e5) + 1;
+function rng(seed){ let h = 2166136261; for (const ch of seed) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); return () => { h += 0x6D2B79F5; let x = h; x = Math.imul(x ^ x >>> 15, x | 1); x ^= x + Math.imul(x ^ x >>> 7, x | 61); return ((x ^ x >>> 14) >>> 0) / 4294967296; }; }
+const dayCases = date => { const r = rng('raremed:'+date), pool = date < '2026-11-25' ? CASES.slice(0,20) : CASES; return pool.map((c,i) => [r(), i]).sort((a,b) => a[0]-b[0]).slice(0,7).map(x => x[1]); };
+function toast(m){ const e=$('#toast'); e.textContent=m; e.classList.add('on'); clearTimeout(toast.t); toast.t=setTimeout(()=>e.classList.remove('on'),1800); }
+
+/* Ton */
+let AC = null;
+function beep(f, d = .08, type = 'sine', v = .08){ if (!OPT.sound) return; try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); const o = AC.createOscillator(), g = AC.createGain(); o.type = type; o.frequency.value = f; g.gain.value = v; g.gain.exponentialRampToValueAtTime(.0001, AC.currentTime + d); o.connect(g).connect(AC.destination); o.start(); o.stop(AC.currentTime + d); } catch(e){} }
+const sfx = { ok: () => { beep(660,.09); setTimeout(()=>beep(880,.12),90); }, bad: () => beep(170,.14,'square',.05), tick: () => beep(1200,.03,'square',.03), deep: tr => [0,1,2,3,4].slice(0,tr+1).forEach((k,i) => setTimeout(() => beep(520 - i*70, .1, 'triangle', .07), i*170)) };
+
+/* Echte Spielerdaten (Artifact-Datenbank) */
+const NET = { db:null, uid:null, all:null };
+(async () => { try { if (!window.claude || !window.claude.use) return; const [db, user] = await Promise.all([claude.use('db'), claude.use('user')]); if (!db || !user) return; NET.db = db; NET.uid = await user.id(); await loadAll(); if (VIEW === 'home') home(); } catch(e){} })();
+async function loadAll(){ if (!NET.db) return; try { const s = await NET.db.collection('answers').get(); NET.all = s.docs.map(d => d.data() || {}); } catch(e){} }
+async function submit(date, ci, ai){ if (!NET.db || !NET.uid || date !== TODAY) return; try { const ref = NET.db.collection('answers').doc(NET.uid); const s = await ref.get(); const d = (s.exists && s.data()) || {}, keep = {}, min = dk(new Date(Date.now()-3*864e5)); Object.keys(d).filter(k => /^\d{4}-/.test(k) && k >= min).forEach(k => keep[k] = d[k]); keep[date] = Object.assign({}, keep[date] || {}, { [ci]: ai }); await ref.set(keep); } catch(e){} }
+const playersToday = () => NET.all ? NET.all.filter(d => d[TODAY]).length : null;
+function liveDist(date, ci){ if (!NET.all) return null; const cnt = {}; let n = 0; for (const d of NET.all){ const v = d[date] && d[date][ci]; if (v == null || v < 0) continue; n++; cnt[v] = (cnt[v]||0) + 1; } return n >= 10 ? { cnt, n } : null; }
+function score(date, ci, ai){
+  if (ai == null || ai < 0) return { t:-1, pts:0, src:'' };
+  const A = CASES[ci].a, live = liveDist(date, ci);
+  let pos, src;
+  if (live){ const own = live.cnt[ai] || 0; let before = 0; for (const k in live.cnt) if (live.cnt[k] > own) before += live.cnt[k]; pos = before / live.n; src = `${Math.round(own / live.n * 1000) / 10} % ${t('live')} (${live.n})`; }
+  else { const w = A.map((_,i) => 1/(i+1)), W = w.reduce((a,b)=>a+b,0); pos = w.slice(0, ai).reduce((a,b)=>a+b,0) / W; src = t('est'); }
+  const tr = tierOfPos(pos); return { t: tr, pts: LAY[tr].p, src };
+}
+
+/* Serie mit Krankenstand */
+function streakInfo(){ return store.get('streak', { n:0, last:null, sick:0, best:0 }); }
+function bumpStreak(){
+  const s = streakInfo(); if (s.last === TODAY) return s;
+  const gap = s.last ? Math.round((new Date(TODAY+'T12:00') - new Date(s.last+'T12:00')) / 864e5) : 99, missed = gap - 1;
+  if (gap === 1) s.n++; else if (missed >= 1 && missed <= s.sick){ s.sick -= missed; s.n++; toast(t('sick') + ' −' + missed); } else s.n = 1;
+  if (s.n % 7 === 0) s.sick = Math.min(2, s.sick + 1);
+  s.best = Math.max(s.best || 0, s.n); s.last = TODAY; store.set('streak', s); return s;
+}
+
+/* Gewebe-Szene (eigene Vektorgrafik) */
+function sceneSVG(){
+  const W = 1200, bands = [[0,46,'#F1C9A8','#E7B693'],[46,98,'#D9605F','#C44E4E'],[98,150,'#B4365A','#9A2C4C'],[150,200,'#7C8CF5','#6474E0'],[200,260,'#3FBFA8','#2E9C88']];
+  const wave = (y, a, ph) => Array.from({length:25}, (_,i) => `${i*50},${(y + Math.sin(i*.9+ph)*a).toFixed(1)}`).join(' L');
+  let s = `<svg class="tis" viewBox="0 0 ${W} 260" preserveAspectRatio="none" aria-hidden="true"><defs>${bands.map((b,i)=>`<linearGradient id="g${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${b[2]}"/><stop offset="1" stop-color="${b[3]}"/></linearGradient>`).join('')}</defs>`;
+  bands.forEach((b,i) => { s += `<path d="M0,${b[0]+6} L${wave(b[0]+6, i?5:7, i)} L${W},260 L0,260Z" fill="url(#g${i})"/>`; });
+  for (let i = 0; i < 9; i++){ const x = 70 + i*135; s += `<path d="M${x},2 q4,22 -2,48" stroke="#5B3A2A" stroke-width="3" fill="none"/><circle cx="${x-2}" cy="50" r="4" fill="#5B3A2A"/>`; }
+  s += `<path class="pulse" d="M0,118 C200,104 400,132 600,116 S1000,104 1200,120" stroke="#FF8A8A" stroke-width="6" fill="none" opacity=".8"/><path class="pulse" style="animation-delay:.9s" d="M0,132 C220,146 420,120 640,134 S1000,146 1200,130" stroke="#6C7BFF" stroke-width="5" fill="none" opacity=".75"/>`;
+  s += `<g class="drift">${Array.from({length:10},(_,i)=>`<circle cx="${60+i*118}" cy="${172+(i%3)*8}" r="${9+(i%2)*3}" fill="#9AA6FF" stroke="#4E5BD8" stroke-width="2"/><circle cx="${60+i*118}" cy="${172+(i%3)*8}" r="3.5" fill="#4E5BD8"/>`).join('')}</g>`;
+  s += `<g class="drift2" stroke-width="3" fill="none">${Array.from({length:6},(_,i)=>{const x=40+i*200; return `<path d="M${x},215 C${x+25},205 ${x+25},245 ${x+50},235 S${x+75},205 ${x+100},215" stroke="#E8FFF9"/><path d="M${x},235 C${x+25},245 ${x+25},205 ${x+50},215 S${x+75},245 ${x+100},235" stroke="#0F5F53"/>`;}).join('')}</g></svg>`;
+  return s + `<svg class="needle bob" id="nd" viewBox="0 0 26 120" aria-hidden="true"><rect x="3" y="0" width="20" height="12" rx="2" fill="var(--acc)"/><rect x="9" y="12" width="8" height="10" fill="#C9D6D4"/><path d="M11 22h4v86l-2 10-2-10z" fill="#DCE6E4"/><path d="M13 22v94" stroke="#93A5A2" stroke-width="1"/></svg><span class="depthTag" id="dt" style="opacity:0"></span>`;
+}
+const BAND_Y = [24, 72, 124, 175, 230];
+function plunge(tr){
+  const sc = $('.scene'), nd = $('#nd'), dt = $('#dt'); if (!sc || !nd) return;
+  const SKY = 96, H = sc.clientHeight - SKY; nd.classList.remove('bob');
+  if (tr < 0){ nd.style.top = '-130px'; return; }
+  const yTip = SKY + BAND_Y[tr] / 260 * H;
+  nd.style.top = (yTip - nd.clientHeight * .97) + 'px';
+  dt.style.opacity = 1; dt.style.top = Math.max(4, yTip - 16) + 'px'; dt.textContent = `${LAY[tr].n[L]} ${LAY[tr].p}`;
+}
+
+/* Bildschirme */
+let VIEW = 'home', G = null, timer = null, escAt = 0;
+const fmtDay = d => new Date(d+'T12:00').toLocaleDateString(L==='de'?'de-AT':'en-GB',{day:'numeric',month:'short'});
+function home(){
+  document.body.classList.remove('inf'); VIEW = 'home'; clearInterval(timer);
+  const s = streakInfo(), pt = playersToday(), st = store.get('day:'+TODAY, null);
+  const days = Array.from({length:5}, (_,i) => { const d = new Date(); d.setDate(d.getDate()-i); return dk(d); }).filter(d => d >= START);
+  M.innerHTML = `<section class="hero st screen">
+    <h1>${t('rounds')} <b>#${numOf(TODAY)}</b></h1>
+    <div class="meta"><span>${new Date().toLocaleDateString(L==='de'?'de-AT':'en-GB',{weekday:'short',day:'numeric',month:'short'})}</span><span>${t('streak')} <b>${s.n}</b></span>${pt != null ? `<span>${t('players')} <b>${pt}</b></span>` : ''}<span>${t('next')} <b id="cd">--:--:--</b></span></div>
+    <div class="cta"><button class="btn" id="go">${st && st.done ? t('results') : t('start')} <span class="kbd">ENTER</span></button><button class="btn gold" id="inf">${t('endless')} <span class="kbd">∞</span></button><button class="btn out" id="how">${t('how')}</button></div>
+    <p class="bestline">${t('endlessT')} · ${t('best')} <b>${store.get('endless:best',0)}</b></p>
+    <button class="tgl ${OPT.ext?'on':''}" id="ext"><i></i>${t('ext')}</button>
+  </section>
+  <section class="scene">${sceneSVG()}</section>
+  <nav class="archive"><span>${t('archive')}</span>${days.map(d => `<button class="ad ${d===TODAY?'on':''} ${store.get('day:'+d,{}).done?'done':''}" data-d="${d}">${d===TODAY?t('today'):fmtDay(d)}<small>#${numOf(d)}</small></button>`).join('')}${numOf(TODAY) > 5 ? `<button class="ad" id="more">…</button>` : ''}</nav>
+  <footer><span>${t('foot1')}</span><span>${t('foot2')}</span><span>${t('keys')}</span></footer>`;
+  $('#go').onclick = () => start(TODAY); $('#how').onclick = help; $('#inf').onclick = endless;
+  $('#ext').onclick = e => { OPT.ext = !OPT.ext; store.set('opt', OPT); e.currentTarget.classList.toggle('on', OPT.ext); beep(700,.05); };
+  M.querySelectorAll('[data-d]').forEach(b => b.onclick = () => start(b.dataset.d));
+  const more = $('#more'); if (more) more.onclick = archiveAll;
+  const tickCd = () => { const n = new Date(), m = new Date(n); m.setHours(24,0,0,0); const x = Math.max(0, m - n) / 1000, el = $('#cd'); if (el) el.textContent = [x/3600, x%3600/60, x%60].map(v => String(Math.floor(v)).padStart(2,'0')).join(':'); };
+  tickCd(); clearInterval(home.cd); home.cd = setInterval(tickCd, 1000);
+}
+function archiveAll(){
+  const n = numOf(TODAY), days = Array.from({length:Math.min(n, 60)}, (_,i) => { const d = new Date(); d.setDate(d.getDate()-i); return dk(d); });
+  modal(t('archive'), `<div style="display:flex;flex-wrap:wrap;gap:8px">${days.map(d => `<button class="ad ${store.get('day:'+d,{}).done?'done':''}" data-d="${d}">${fmtDay(d)}<small>#${numOf(d)}</small></button>`).join('')}</div>`, box => box.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { closeModal(); start(b.dataset.d); }));
+}
+function start(date){
+  const st = store.get('day:'+date, null);
+  G = { date, cases: dayCases(date), i: st ? st.i : 0, res: st ? st.res : [], done: st ? st.done : false, ranked: date === TODAY };
+  if (G.done) return results(); beep(520,.06); ask();
+}
+const saveG = () => store.set('day:'+G.date, { i:G.i, res:G.res, done:G.done });
+const pips = () => G.endless ? `<div class="hearts">${[0,1,2].map(i => `<i class="${i < G.lives ? '' : 'off'}">♥</i>`).join('')}<b class="escore">${G.score}</b></div>` : `<div class="pips">${G.cases.map((_,i) => { const r = G.res[i]; if (!r) return `<i class="${i===G.i?'cur':''}"></i>`; const s = score(G.date, G.cases[i], r.a); return `<i style="background:${s.t<0?'var(--bad)':LAY[s.t].c}"></i>`; }).join('')}</div>`;
+function ask(){
+  VIEW = 'round'; clearInterval(home.cd);
+  if (G.endless){ if (G.i >= G.cases.length){ G.cases = shuffleIdx(); G.i = 0; } } else if (G.i >= 7) return results();
+  const ci = G.cases[G.i], c = CASES[ci], tried = [], SEC = OPT.ext ? 45 : 30; let left = SEC;
+  M.innerHTML = `<section class="round st screen">
+    <div class="rtop"><span>${G.endless ? '∞ · ' + (G.n+1) : '#' + numOf(G.date) + ' · ' + (G.i+1) + '/7'}</span>${pips()}<span class="secs" id="secs">${SEC}</span></div>
+    <div class="timebar" id="tb"><i id="tbi"></i></div>
+    <div class="chart"><span class="chip" id="cc">${c.c[L]} · ${t('patient')}</span><p class="vign" id="vg">${c.case[L]}</p></div>
+    <p class="q" id="qq">${c.q[L]}</p>
+    <form class="inp" id="f"><input id="in" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${t('ph')}" aria-label="${t('ph')}"><button class="btn">${t('check')} <span class="kbd">ENTER</span></button></form>
+    <div class="tried" id="tried"></div><p class="hint">${t('pass')}</p>
+  </section><section class="scene">${sceneSVG()}</section>`;
+  const inp = $('#in'); inp.focus(); clearInterval(timer);
+  timer = setInterval(() => { left--; $('#secs').textContent = left; $('#tbi').style.transform = `scaleX(${left/SEC})`; if (left <= 5){ $('#secs').classList.add('low'); $('#tb').classList.add('low'); sfx.tick(); } if (left <= 0) done(null, 'timeout'); }, 1000);
+  $('#f').onsubmit = e => { e.preventDefault(); const v = inp.value.trim(); if (!v) return; const ai = c.a.findIndex(a => match(a, norm(v))); if (ai >= 0) return done(ai);
+    sfx.bad(); tried.push(v); $('#tried').innerHTML = tried.map(x => `<span>${esc(x)}</span>`).join(''); inp.value=''; const f = $('#f'); f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake'); if (navigator.vibrate) navigator.vibrate(40); };
+}
+function done(ai, why){
+  clearInterval(timer); VIEW = 'reveal'; const ci = G.cases[G.i], c = CASES[ci];
+  let s;
+  if (G.endless){ s = score('endless', ci, ai); G.i++; G.n++; if (s.t < 0) G.lives--; else { G.score += s.pts; G.solved++; } }
+  else { G.res[G.i] = { a: ai == null ? -1 : ai }; G.i++; saveG(); submit(G.date, ci, ai == null ? -1 : ai); s = score(G.date, ci, ai); }
+  const _u = 0, rare = c.a.slice(-3).map(nameOf).reverse();
+  M.innerHTML = `<section class="round screen"><div class="rtop"><span>${G.endless ? '∞ · ' + G.n : '#' + numOf(G.date) + ' · ' + G.i + '/7'}</span>${pips()}</div>
+    <div class="reveal st">
+      <span class="layerName" style="color:${s.t<0?'var(--bad)':LAY[s.t].c}">${s.t<0 ? (why==='pass'?t('passed'):why==='timeout'?t('timeout'):t('miss')) : LAY[s.t].n[L]}</span>
+      <span class="pts" id="pts">+0</span>
+      <span class="ans">${ai == null ? '' : esc(nameOf(c.a[ai]))}</span>
+      <span class="src">${s.src}</span>
+      <span class="more">${t('rarer')}: ${rare.map(esc).join(' · ')}</span>
+      <button class="btn" id="nx" style="margin-top:8px">${G.endless ? (G.lives > 0 ? t('nextP') : t('results')) : G.i < 7 ? t('nextP') : t('results')} <span class="kbd">ENTER</span></button>
+    </div></section><section class="scene">${sceneSVG()}</section>`;
+  requestAnimationFrame(() => requestAnimationFrame(() => plunge(s.t)));
+  if (s.t >= 0){ sfx.ok(); setTimeout(() => sfx.deep(s.t), 350); if (s.t >= 3) setTimeout(() => flash(LAY[s.t].c), 1100); if (s.t === 4) setTimeout(confetti, 1250); if (navigator.vibrate) navigator.vibrate([20,40,20]); } else sfx.bad();
+  countUp($('#pts'), s.pts, '+');
+  if (G.endless && s.t < 0){ const h = M.querySelector('.hearts i.off'); h && h.classList.add('lost'); }
+  $('#nx').onclick = next; setTimeout(() => { const b = $('#nx'); b && b.focus(); }, 50);
+}
+
+/* Endlos-Modus: zufällige Fälle, 3 Leben, Rekord */
+const shuffleIdx = () => CASES.map((c,i) => [Math.random(), i]).sort((a,b) => a[0]-b[0]).map(x => x[1]);
+function endless(){ document.body.classList.add('inf'); G = { endless:true, cases: shuffleIdx(), i:0, n:0, lives:3, score:0, solved:0 }; beep(440,.06); setTimeout(() => beep(660,.08), 80); ask(); }
+function next(){ if (G && G.endless && G.lives <= 0) return endlessEnd(); ask(); }
+function endlessEnd(){
+  VIEW = 'results'; clearInterval(timer);
+  const old = store.get('endless:best', 0), rec = G.score > old; if (rec) store.set('endless:best', G.score);
+  M.innerHTML = `<section class="res st screen">
+    <p class="chip">${t('endlessT')} · ${t('over')}</p>
+    <div class="total" id="tot">0</div><p style="color:var(--muted);font-family:var(--mono)">${G.solved} / ${G.n} ${t('cases')} · ${t('best')} ${Math.max(old, G.score)}</p>
+    ${rec && G.score > 0 ? `<p class="newbest">${t('newBest')}</p>` : ''}
+    <div class="row"><button class="btn gold" id="ag">${t('again2')}</button><button class="btn out" id="hm">${t('menu')}</button></div></section>`;
+  countUp($('#tot'), G.score); if (rec && G.score > 0) setTimeout(confetti, 700);
+  $('#ag').onclick = endless; $('#hm').onclick = () => { document.body.classList.remove('inf'); home(); };
+}
+function results(){
+  VIEW = 'results'; clearInterval(timer); clearInterval(home.cd);
+  if (!G.done){ G.done = true; saveG(); if (G.ranked){ bumpStreak(); const h = store.get('hist', {}); h[G.date] = G.res.map((r,i) => score(G.date, G.cases[i], r.a).pts).reduce((a,b)=>a+b,0); store.set('hist', h); } }
+  const sc = G.cases.map((ci,i) => score(G.date, ci, G.res[i] ? G.res[i].a : -1)), total = sc.reduce((a,b) => a + b.pts, 0);
+  M.innerHTML = `<section class="res st screen">
+    <p class="chip">${t('results')} · #${numOf(G.date)}${G.ranked?'':' · '+t('archive')}</p>
+    <div class="total" id="tot">0</div><p style="color:var(--muted);font-family:var(--mono)">${t('of')}</p>
+    <div class="bars">${sc.map(s => `<div><i data-h="${s.t<0?2:(s.t+1)*19}"></i><b>${s.pts}</b></div>`).join('')}</div>
+    <div class="row"><button class="btn" id="sh">${t('share')}</button><button class="btn out" id="ar">${t('again')}</button></div>
+    <p style="color:var(--muted);font-size:.85rem">${G.ranked ? t('tomorrow') : t('unrated')}</p></section>`;
+  countUp($('#tot'), total);
+  setTimeout(() => M.querySelectorAll('.bars i').forEach((e,i) => setTimeout(() => { e.style.height = e.dataset.h + '%'; beep(400 + i*40, .05, 'triangle', .04); }, i*120)), 300);
+  if (total >= 450) setTimeout(confetti, 1200);
+  $('#sh').onclick = async () => { const sq = ['🟫','🟥','🟪','🟦','🟩']; const txt = `Rare Med #${numOf(G.date)} · ${total}/700\n${sc.map(s => s.t<0?'⬛':sq[s.t]).join('')}`; try { if (navigator.share) await navigator.share({text:txt}); else { await navigator.clipboard.writeText(txt); toast(t('copied')); } } catch(e){ toast(t('noshare')); } };
+  $('#ar').onclick = archiveAll;
+}
+function countUp(el, to, pre = ''){ if (!el) return; const t0 = performance.now(), d = 900; (function f(n){ const k = Math.min(1, (n - t0) / d), v = Math.round(to * (1 - Math.pow(1 - k, 3))); el.textContent = pre + v; if (k < 1) requestAnimationFrame(f); })(t0); }
+function flash(c){ const f = document.createElement('div'); f.className = 'flash'; f.style.background = c; document.body.appendChild(f); setTimeout(() => f.remove(), 700); }
+function confetti(){ if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; const c = document.createElement('canvas'); c.className = 'cf'; c.width = innerWidth; c.height = innerHeight; document.body.appendChild(c);
+  const x = c.getContext('2d'), col = ['#4FD1B8','#F1C9A8','#D9605F','#7C8CF5','#F5C25B'], P = Array.from({length:110}, () => ({ x: innerWidth/2, y: innerHeight*.4, vx:(Math.random()-.5)*14, vy:Math.random()*-12-4, r:Math.random()*6+3, c:col[Math.random()*5|0], a:Math.random()*6 }));
+  let f = 0; (function tk(){ x.clearRect(0,0,c.width,c.height); P.forEach(p => { p.vy += .35; p.x += p.vx; p.y += p.vy; p.a += .2; x.save(); x.translate(p.x,p.y); x.rotate(p.a); x.fillStyle = p.c; x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2); x.restore(); }); if (++f < 110) requestAnimationFrame(tk); else c.remove(); })(); }
+
+/* Modals */
+function modal(title, html, bind){ closeModal(); const m = document.createElement('div'); m.className = 'modal'; m.innerHTML = `<div class="mbox" role="dialog" aria-label="${title}"><h2>${title}<button class="ib" id="mx" aria-label="${t('close')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></h2>${html}</div>`; document.body.appendChild(m); m.onclick = e => { if (e.target === m) closeModal(); }; $('#mx').onclick = closeModal; bind && bind(m); }
+function closeModal(){ const m = document.querySelector('.modal'); if (m) m.remove(); }
+function help(){ modal(t('h1'), `<p>${t('p1')}</p>${LAY.map((l,i) => `<div class="tier" style="animation-delay:${i*.06}s"><i style="background:${l.c}"></i><b>${l.n[L]}</b><em>${l.p}</em><small>${i===0?(L==='de'?'häufigste':'commonest'):(L==='de'?'nächste':'next')} ${SHARE[i]} ${L==='de'?'der Antworten':'of answers'}</small></div>`).join('')}<p>${t('p2')}</p><p>${t('p3')}</p><p class="kbd" style="display:inline-block">${t('keys')}</p>`); }
+function stats(){ const s = streakInfo(), h = store.get('hist', {}), v = Object.values(h); modal(L==='de'?'Statistik':'Statistics', `<div class="stats"><div><b>${v.length}</b><small>${t('played')}</small></div><div><b>${s.n}</b><small>${t('streak')}</small></div><div><b>${s.sick||0}</b><small>${t('sick')}</small></div><div><b>${v.length?Math.max(...v):0}</b><small>${t('best')}</small></div><div><b>${v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length):0}</b><small>${t('avg')}</small></div><div><b>${s.best||0}</b><small>${L==='de'?'Längste Serie':'Max streak'}</small></div></div>`); }
+$('#bHelp').onclick = help; $('#bStats').onclick = stats;
+const soundIcon = () => $('#bSound').innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/>${OPT.sound ? '<path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/>' : '<path d="M16 9l5 6M21 9l-5 6"/>'}</svg>`;
+$('#bSound').onclick = () => { OPT.sound = !OPT.sound; store.set('opt', OPT); soundIcon(); beep(800,.05); };
+$('#bTheme').onclick = () => { OPT.theme = OPT.theme === 'dark' ? 'light' : 'dark'; store.set('opt', OPT); document.documentElement.dataset.theme = OPT.theme; };
+function paintLang(){ document.documentElement.lang = L; document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.l === L)); }
+document.querySelectorAll('.lang button').forEach(b => b.onclick = () => { L = b.dataset.l; store.set('lang', L); paintLang(); if (VIEW === 'home') home(); else if (VIEW === 'results') results(); else if (VIEW === 'round' && G){ const c = CASES[G.cases[G.i]]; $('#cc').textContent = c.c[L] + ' · ' + t('patient'); $('#vg').textContent = c.case[L]; $('#qq').textContent = c.q[L]; $('#in').placeholder = t('ph'); } });
+$('#home').onclick = () => { closeModal(); home(); };
+document.addEventListener('keydown', e => {
+  if (document.querySelector('.modal')){ if (e.key === 'Escape') closeModal(); return; }
+  if (e.key === 'Enter' && VIEW === 'home' && !(document.activeElement && document.activeElement.matches('button'))){ e.preventDefault(); start(TODAY); }
+  else if (e.key === 'Enter' && VIEW === 'reveal' && document.activeElement !== $('#nx')){ e.preventDefault(); next(); }
+  else if (e.key === 'Escape' && VIEW === 'round'){ const n = Date.now(); if (n - escAt < 900) done(null, 'pass'); else { escAt = n; toast(t('pass')); } }
+});
+document.documentElement.dataset.theme = OPT.theme; soundIcon(); paintLang(); home();
+</script>
+
+<a href="../" style="position:fixed;left:12px;bottom:12px;z-index:60;font:600 13px system-ui,sans-serif;color:#9AA3C7;text-decoration:none;background:rgba(0,0,0,.35);padding:6px 10px;border-radius:999px">← Super Daily</a>
+</body></html>

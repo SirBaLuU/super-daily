@@ -2502,6 +2502,8 @@ const HX = [
   { id: "kronix", a: 'data-kx="home"', ico: "♛", gc: "#b45309", n: "Kronix", s: "Logik-Rätsel · eine Krone je Zeile, Spalte und Feld", cv: "kronix", sec: "day" },
   { id: "gduell", a: 'data-gd="home"', ico: "⇅", gc: "#ca8a04", n: "Größenduell", s: "Größer oder kleiner? · 10 Duelle mit echten Maßen", cv: "gduell", sec: "day" },
   { id: "rechnix", a: 'data-rx="home"', ico: "±", gc: "#0d9488", n: "Rechnix", s: "Rechnung erraten · 8 Zeichen, 6 Versuche", cv: "rechnix", sec: "day" },
+  { id: "superrare", a: 'data-ext="super-rare/"', ico: "◆", gc: "#9333ea", n: "Super Rare", s: "Seltenste Antwort · Signal · Endlos · DE/EN", cv: "superrare", sec: "day" },   // 24.11. Cowork: eigenständige Seite super-rare/
+  { id: "raremed", a: 'data-ext="rare-med/"', ico: "✚", gc: "#0f766e", n: "Rare Med", s: "Patientenfälle · je seltener, desto tiefer", cv: "raremed", sec: "day" },   // 24.11. Cowork: eigenständige Seite rare-med/
   { id: "quiz", a: 'data-q="home"', ico: "?", gc: "#8b7bff", n: "Quiz-Arena", s: "Tagesquiz & Duell", cv: "quiz", sec: "day" },
   { id: "live", a: 'data-lv="home"', ico: "⚡", gc: "#f59e0b", n: "Live-Raum", s: "Quiz & Rate-Rennen mit Freunden", cv: "live", sec: "fr" },
   { id: "ttt", a: 'data-tt="home"', ico: "✕", gc: "#38d27a", n: "Kicker-Kreuz", s: "Fußball-Tic-Tac-Toe · online 1 gegen 1", cv: "kreuz", sec: "fr" },
@@ -2510,7 +2512,7 @@ const HX = [
   { id: "lanes", a: 'data-lv="home" data-sec="ln"', ico: "♜", gc: "#a855f7", n: "Lanes", s: "Helden-Kampf auf drei Bahnen", cv: "lanes", sec: "3d" },
   { id: "wild", a: 'data-lv="home" data-sec="ur"', ico: "⛰", gc: "#84cc16", n: "Urzeit-Insel", s: "Überleben & Zähmen", cv: "wild", sec: "3d" },
 ];
-const hxDone = id => { try { if (id === "wordle") return WD_LANGS.filter(([l]) => wdDay(l).won).length; if (id === "size") return +!!(store.size && store.size.days[today] && store.size.days[today].done); if (id === "reb") return +!!(store.reb && store.reb.days[today] && store.reb.days[today].done); if (id === "weltpin") return +wpDone(); if (id === "abtaucher") return +abtDone(); if (id === "flaggix") return +fxDone(); if (id === "kronix") return +kxDone(); if (id === "gduell") return +gdDone(); if (id === "rechnix") return +rxDone(); if (id === "quiz") return +quizDoneToday(); } catch (e) {} return 0; };
+const hxDone = id => { try { if (id === "wordle") return WD_LANGS.filter(([l]) => wdDay(l).won).length; if (id === "size") return +!!(store.size && store.size.days[today] && store.size.days[today].done); if (id === "reb") return +!!(store.reb && store.reb.days[today] && store.reb.days[today].done); if (id === "weltpin") return +wpDone(); if (id === "abtaucher") return +abtDone(); if (id === "flaggix") return +fxDone(); if (id === "kronix") return +kxDone(); if (id === "gduell") return +gdDone(); if (id === "rechnix") return +rxDone(); if (id === "quiz") return +quizDoneToday(); if (id === "superrare") { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith("superrare2:rare:") && k.endsWith(":" + today) && (JSON.parse(localStorage.getItem(k)) || {}).done) return 1; } return 0; } if (id === "raremed") return +!!(JSON.parse(localStorage.getItem("raremed2:day:" + today)) || {}).done; } catch (e) {} return 0; };
 const hxTot = id => id === "wordle" ? WD_LANGS.length : 1;
 const hubFeat = () => GAMES.map(g => g.id).concat(HX.filter(x => x.sec === "day").map(x => x.id)).filter(id => !OFF.has(id));   // N3: Spiel des Tages nur aus den täglichen Rätseln
 function hubFeatured(d = day) { const L = hubFeat(); if (!L.length) return ""; const n = L.length, gcd = (a, b) => b ? gcd(b, a % b) : a; let k = 7; while (n > 1 && gcd(k, n) !== 1) k++; return L[(((d * k) % n) + n) % n]; }   // deterministisch je Tag, gleiche Reihenfolge für alle
@@ -5340,3 +5342,4 @@ window.__n3 = { maint: n3Maint, week: n3Week, cnt: n3Cnt, give: n3GiveHtml, shar
 window.__fx2 = { ftS, ftCtx, ftSync, ftShareLine, ftQuizOn };   // für Tests
 window.__dle = { wdTarget, SZ, RB, rbScore, szMake, I18N, LV: () => LV, ON: () => ON, liveEnter, lqQuestion, race: () => race,  qEncode, qDecode, nextAct, roundQs, QCATS, qState: () => qv, embedded, GAMES, dailyTarget, duelTarget, parseCode, dateStr, dayIndex, pool, imgOk: () => IMG_OK, showMascot };
 })();
+;(() => { try { const s = document.createElement("script"); s.src = new URL("js/sd-plus.js?v=1795620000", document.baseURI).href; s.defer = true; document.head.appendChild(s); } catch (e) {} })();   // 24.11. Cowork: Zusatzschicht (Animationen, neue Karten)
