@@ -330,4 +330,72 @@ html.hub-on[data-ui="hell"] .hbc:focus-visible,html.hub-on[data-ui="hell"] .hb-j
     let t; const later = () => { clearTimeout(t); t = setTimeout(fit, 120); };
     addEventListener('resize', later); setInterval(fit, 1500); later();
   }
+  // 30.11.: Jahresrückblick „Dein Super-Daily-Jahr" (wie NYT „Year in Games") – nur aus den Spielständen im Browser, nichts wird verschickt
+  {
+    const NM = { bleach: 'Bleach', pokemon: 'Pokémon', lol: 'League of Legends', r6: 'Rainbow Six Siege', naruto: 'Naruto', onepiece: 'One Piece', dragonball: 'Dragon Ball', valorant: 'Valorant', clashroyale: 'Clash Royale', fortnite: 'Fortnite', football: 'Kicker-dle', boostle: 'Boostle', boostlepro: 'Boostle Pro' };
+    const MON = ['Jän', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'];
+    const FORCE = /[?&]jahr\b/.test(location.search) || location.hash === '#jahr', now = new Date(), Y = now.getMonth() === 0 ? now.getFullYear() - 1 : now.getFullYear();   // im Jänner: Rückblick aufs Vorjahr
+    const season = () => { const m = now.getMonth(), d = now.getDate(); return (m === 11) || (m === 0 && d <= 31) || FORCE; };
+    const read = () => { try { return JSON.parse(localStorage.getItem('dle-arena:v3') || 'null'); } catch (e) { return null; } };
+    const calc = st => {
+      if (!st) return null; const p = st.prog || {}, hist = p.hist || {}, y = String(Y);
+      const days = Object.keys(hist).filter(d => d.startsWith(y) && hist[d] > 0).sort();
+      if (!days.length) return null;
+      const solved = days.reduce((a, d) => a + hist[d], 0), months = Array(12).fill(0); days.forEach(d => months[+d.slice(5, 7) - 1] += hist[d]);
+      const per = {}; let one = 0;
+      Object.entries(st.days || {}).forEach(([k, v]) => { const d = k.slice(-10); if (v && v.won && d.startsWith(y)) { const g = k.split(':')[0]; per[g] = (per[g] || 0) + 1; if (v.guesses && v.guesses.length === 1) one++; } });
+      const top = Object.entries(per).sort((a, b) => b[1] - a[1])[0];
+      let best = 0, run = 0, prev = null; days.forEach(d => { const t = Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10)); run = prev !== null && t - prev === 864e5 ? run + 1 : 1; best = Math.max(best, run); prev = t; });
+      const bestMonth = months.indexOf(Math.max(...months));
+      return { days: days.length, solved, best: Math.max(best, Y === now.getFullYear() && p.ds ? p.ds.best || 0 : 0), top: top ? [NM[top[0]] || top[0], top[1]] : null, one, months, bestMonth, first: days[0] };
+    };
+    const st = document.createElement('style'); st.textContent = `.sd-yr-ban{display:flex;align-items:center;gap:14px;margin:0 0 18px;padding:14px 18px;border:2px solid var(--a-edge,#fff);border-radius:6px;background:var(--a-bg2,#1b1430);color:var(--a-ink,#fff);cursor:pointer;font:inherit;text-align:left;width:100%;box-shadow:4px 4px 0 var(--a-ember,#ff6b2c);transition:transform .12s ease-out,box-shadow .12s ease-out}
+.sd-yr-ban b{font-family:var(--a-disp,inherit);font-weight:400;font-size:20px;line-height:1.1}.sd-yr-ban small{display:block;opacity:.8;font-size:13px;margin-top:2px}.sd-yr-ban i{font-style:normal;font-size:28px}
+.sd-yr-ban:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--a-ember,#ff6b2c)}.sd-yr-ban:focus-visible{outline:3px solid var(--a-acid,#d6f54c);outline-offset:3px}
+.sd-yr{position:fixed;inset:0;z-index:500;display:grid;place-items:center;padding:16px;background:rgb(10 6 16 / .78);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.sd-yr-c{position:relative;width:min(560px,100%);max-height:calc(100dvh - 32px);overflow:auto;padding:26px 24px 22px;border:2px solid #f4eef7;border-radius:8px;background:#170d1f;color:#f4eef7;box-shadow:8px 8px 0 #ff6b2c;font-family:Figtree,system-ui,sans-serif;animation:sdYrIn .45s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes sdYrIn{from{transform:translateY(24px) scale(.96);opacity:0}}
+.sd-yr-c h2{margin:0 0 4px;font-family:"Bungee","Archivo Black",Impact,sans-serif;font-weight:400;font-size:clamp(26px,7vw,40px);line-height:1.02;text-shadow:-2px 0 0 #ff3b6b,2px 0 0 #39d0ff;overflow-wrap:break-word}
+.sd-yr-c p.sd-yr-l{margin:0 0 18px;color:#bfb1cb;font-size:15px}
+.sd-yr-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sd-yr-t{padding:12px 14px;border:2px solid #47345a;border-radius:6px;background:#21142c;opacity:0;transform:translateY(10px);animation:sdYrT .5s cubic-bezier(.2,.8,.2,1) forwards}
+.sd-yr-t b{display:block;font-family:"Bungee","Archivo Black",Impact,sans-serif;font-weight:400;font-size:30px;line-height:1;color:#d6f54c;font-variant-numeric:tabular-nums}.sd-yr-t span{display:block;margin-top:6px;font-size:13px;font-weight:600;color:#bfb1cb}
+.sd-yr-t.w{grid-column:1/-1}.sd-yr-t.w b{color:#ff6b2c;font-size:24px}
+@keyframes sdYrT{to{opacity:1;transform:none}}
+.sd-yr-m{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:end;gap:4px;height:84px;margin:16px 0 4px}.sd-yr-m i{display:block;border-radius:3px 3px 0 0;background:#47345a;transform-origin:bottom;animation:sdYrB .7s cubic-bezier(.2,.8,.2,1) backwards}.sd-yr-m i.top{background:#ff6b2c}
+@keyframes sdYrB{from{transform:scaleY(0)}}
+.sd-yr-ml{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;font-size:10px;color:#bfb1cb;text-align:center}
+.sd-yr-a{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.sd-yr-a button{min-height:44px;padding:0 18px;border-radius:4px;font:800 15px Figtree,system-ui,sans-serif;cursor:pointer;border:2px solid #f4eef7;background:transparent;color:#f4eef7}
+.sd-yr-a button.pri{background:#ff6b2c;color:#170d1f;border-color:#170d1f;box-shadow:4px 4px 0 #d6f54c}.sd-yr-a button:focus-visible,.sd-yr-x:focus-visible{outline:3px solid #d6f54c;outline-offset:3px}
+.sd-yr-x{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:6px;border:2px solid #47345a;background:#21142c;color:#f4eef7;font-size:18px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.sd-yr-c,.sd-yr-t,.sd-yr-m i{animation:none!important;opacity:1;transform:none}.sd-yr-ban{transition:none}}`; document.head.appendChild(st);
+    const shareTxt = r => `Mein Super-Daily-Jahr ${Y}\n📅 ${r.days} Tage gespielt\n🧩 ${r.solved} Rätsel gelöst\n🔥 längste Serie: ${r.best} Tage${r.top ? `\n⭐ Lieblingsspiel: ${r.top[0]}` : ''}\nhttps://sirbaluu.github.io/super-daily/`;
+    const img = async r => { const c = document.createElement('canvas'); c.width = 1080; c.height = 1350; const x = c.getContext('2d');
+      try { await document.fonts.load('80px Bungee'); } catch (e) {}
+      x.fillStyle = '#170d1f'; x.fillRect(0, 0, 1080, 1350); x.strokeStyle = '#f4eef7'; x.lineWidth = 8; x.strokeRect(40, 40, 1000, 1270);
+      x.fillStyle = '#ff6b2c'; x.fillRect(56, 56, 968, 14);
+      x.fillStyle = '#bfb1cb'; x.font = '600 40px Figtree, sans-serif'; x.fillText('SUPER DAILY GAMES', 90, 150);
+      x.fillStyle = '#f4eef7'; x.font = '96px Bungee, Impact, sans-serif'; x.fillText('MEIN JAHR', 90, 270); x.fillStyle = '#d6f54c'; x.fillText(String(Y), 90, 380);
+      const rows = [[r.days, 'Tage gespielt'], [r.solved, 'Rätsel gelöst'], [r.best, 'Tage längste Serie'], [r.one, 'im 1. Versuch']];
+      rows.forEach(([n, l], i) => { const y = 520 + i * 150; x.fillStyle = '#ff6b2c'; x.font = '110px Bungee, Impact, sans-serif'; x.fillText(String(n), 90, y); x.fillStyle = '#f4eef7'; x.font = '600 44px Figtree, sans-serif'; x.fillText(l, 90 + x.measureText(String(n)).width * 0 + 380, y - 22); });
+      if (r.top) { x.fillStyle = '#bfb1cb'; x.font = '600 40px Figtree, sans-serif'; x.fillText('Lieblingsspiel', 90, 1150); x.fillStyle = '#f4eef7'; x.font = '64px Bungee, Impact, sans-serif'; x.fillText(r.top[0].toUpperCase(), 90, 1230); }
+      return new Promise(res => c.toBlob(res, 'image/png')); };
+    const open = () => { const r = calc(read()); if (!r) return; const prevFocus = document.activeElement;
+      const max = Math.max(...r.months, 1), w = document.createElement('div'); w.className = 'sd-yr'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true'); w.setAttribute('aria-labelledby', 'sd-yr-h');
+      w.innerHTML = `<div class="sd-yr-c"><button class="sd-yr-x" type="button" aria-label="Schließen">✕</button><h2 id="sd-yr-h">Dein Jahr ${Y}</h2><p class="sd-yr-l">Seit ${new Date(r.first + 'T12:00').toLocaleDateString('de-AT', { day: 'numeric', month: 'long' })} dabei. Das ist dein Super-Daily-Jahr in Zahlen.</p>
+<div class="sd-yr-g"><div class="sd-yr-t" style="animation-delay:.05s"><b>${r.days}</b><span>Tage gespielt</span></div><div class="sd-yr-t" style="animation-delay:.15s"><b>${r.solved}</b><span>Rätsel gelöst</span></div><div class="sd-yr-t" style="animation-delay:.25s"><b>${r.best}</b><span>Tage längste Serie</span></div><div class="sd-yr-t" style="animation-delay:.35s"><b>${r.one}</b><span>im ersten Versuch</span></div>${r.top ? `<div class="sd-yr-t w" style="animation-delay:.45s"><b>${r.top[0]}</b><span>dein Lieblingsspiel, ${r.top[1]}-mal gelöst</span></div>` : ''}</div>
+<div class="sd-yr-m" aria-label="Gelöste Rätsel pro Monat">${r.months.map((n, i) => `<i class="${i === r.bestMonth ? 'top' : ''}" style="height:${Math.max(4, Math.round(n / max * 84))}px;animation-delay:${.4 + i * .04}s" title="${MON[i]}: ${n}"></i>`).join('')}</div><div class="sd-yr-ml" aria-hidden="true">${MON.map(m => `<span>${m}</span>`).join('')}</div>
+<div class="sd-yr-a"><button class="pri" type="button" data-a="img">Bild teilen</button><button type="button" data-a="txt">Text kopieren</button></div></div>`;
+      const close = () => { w.remove(); document.removeEventListener('keydown', key); if (prevFocus && prevFocus.focus) prevFocus.focus(); }, key = e => { if (e.key === 'Escape') close(); };
+      w.addEventListener('click', async e => { if (e.target === w || e.target.closest('.sd-yr-x')) return close(); const b = e.target.closest('[data-a]'); if (!b) return;
+        if (b.dataset.a === 'txt') { try { await navigator.clipboard.writeText(shareTxt(r)); b.textContent = 'Kopiert ✓'; } catch (er) { b.textContent = 'Kopieren nicht möglich'; } }
+        else { const bl = await img(r), f = new File([bl], `super-daily-${Y}.png`, { type: 'image/png' });
+          if (navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f], text: shareTxt(r) }); } catch (er) {} }
+          else { const a = document.createElement('a'); a.href = URL.createObjectURL(bl); a.download = f.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); b.textContent = 'Bild gespeichert ✓'; } } });
+      document.addEventListener('keydown', key); document.body.appendChild(w); w.querySelector('.sd-yr-x').focus(); };
+    const ban = () => { const land = document.querySelector('#landing .hb'); if (!land || !season()) return; const r = calc(read()); const old = land.querySelector('.sd-yr-ban'); if (!r) { if (old) old.remove(); return; } if (old) return;
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'sd-yr-ban'; b.innerHTML = `<i aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8z"/></svg></i><span><b>Dein Jahr ${Y}</b><small>${r.days} Tage, ${r.solved} Rätsel – dein Rückblick ist da</small></span>`; b.addEventListener('click', open);
+      const top = land.querySelector('.hb-top'); if (top) top.parentNode.insertBefore(b, top); else land.prepend(b); };
+    setInterval(ban, 2000); ban(); if (FORCE) setTimeout(open, 1200);
+  }
 })();
