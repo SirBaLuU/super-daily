@@ -10,7 +10,7 @@
 @keyframes sdNew{0%,100%{transform:rotate(-3deg) scale(1)}50%{transform:rotate(3deg) scale(1.08)}}
 @keyframes sdGlow{50%{box-shadow:0 0 0 0 transparent,0 18px 40px -16px var(--gc)}}
 .sd-anim .hbc,.sd-anim .hb-hero,.sd-anim .hb-sec .hb-h,.sd-anim .mc,.sd-anim .qz-big,.sd-anim .qz-event{animation:sdIn .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--sd-i,0) * 45ms)}
-.sd-show{animation:sdFade .4s cubic-bezier(.2,.8,.2,1) both}
+.sd-show{animation:sdFade .4s cubic-bezier(.2,.8,.2,1) backwards}
 .hb-hero::after{content:"";position:absolute;top:0;bottom:0;left:0;width:30%;background:linear-gradient(90deg,transparent,rgb(255 255 255 / .10),transparent);animation:sdShine 6s ease-in-out 1.2s infinite;pointer-events:none;z-index:1}
 .hbc[data-ext] .hbc-new{animation:sdNew 2.4s ease-in-out infinite}
 .sd-rip{position:absolute;border-radius:50%;width:44px;height:44px;margin:-22px 0 0 -22px;background:currentColor;opacity:.22;pointer-events:none;animation:sdRip .55s ease-out forwards;z-index:5}
@@ -150,7 +150,9 @@ html.sd-rv .sd-in{opacity:1;transform:none;transition:opacity .6s cubic-bezier(.
  .sd-tab button:focus-visible{outline:2px solid var(--fg,#111);outline-offset:-2px}
  body.sd-hastab{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
  body.sd-hastab .toast{bottom:calc(92px + env(safe-area-inset-bottom))!important}
- header.top .side #pfbtn,header.top .side #menubtn{display:none}}
+ header.top .side #pfbtn,header.top .side #menubtn{display:none}
+ body.sd-hastab.sd-tabaway{padding-bottom:env(safe-area-inset-bottom)}
+ body.sd-tabaway header.top .side #menubtn{display:revert}}
 @media (max-width:760px) and (prefers-reduced-motion:reduce){.sd-tab,.sd-tab button svg{transition:none}}`; document.head.appendChild(st4);
     const nav = document.createElement('nav'); nav.className = 'sd-tab'; nav.setAttribute('aria-label', 'Hauptnavigation');
     nav.innerHTML = T.map(([k, n]) => `<button type="button" data-tab="${k}"${k === 'fr' ? ' data-sf="open"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg><span>${n}</span></button>`).join('');
@@ -170,7 +172,8 @@ html.sd-rv .sd-in{opacity:1;transform:none;transition:opacity .6s cubic-bezier(.
     const vis = () => { const big = [...document.querySelectorAll('canvas:not(.sd-cf)')].some(c => { const r = c.getBoundingClientRect(); return r.width * r.height > innerWidth * innerHeight * .5 && getComputedStyle(c).visibility !== 'hidden'; });
       const typing = document.activeElement && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName) && document.activeElement.type !== 'range';
       const dlg = [...document.querySelectorAll('[aria-modal="true"], dialog[open]')].some(d => !d.hidden && d.getClientRects().length > 0);
-      nav.classList.toggle('sd-off', big || typing || dlg); };
+      const ing = document.documentElement.classList.contains('sd-ingame');   // im Daily keine Leiste: erst fertig spielen oder übers Menü zurück
+      nav.classList.toggle('sd-off', big || typing || dlg || ing); document.body.classList.toggle('sd-tabaway', ing); };
     new MutationObserver(() => vis()).observe(document.body, { attributes: true, subtree: true, attributeFilter: ['hidden', 'open', 'class'] });
     addEventListener('scroll', () => requestAnimationFrame(mark), { passive: true }); document.addEventListener('focusin', vis); document.addEventListener('focusout', () => setTimeout(vis, 50)); setInterval(() => { vis(); mark(); }, 800); mark();
   }
