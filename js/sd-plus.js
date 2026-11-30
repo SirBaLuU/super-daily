@@ -202,4 +202,31 @@ html.sd-rv .sd-in{opacity:1;transform:none;transition:opacity .6s cubic-bezier(.
     const upd = () => { const hub = document.querySelector('.hb'); document.documentElement.classList.toggle('sd-ingame', !vis(hub) && vis(document.querySelector('.wrap'))); };   // nach dem Lösen führt der Ergebnis-Knopf „Nächstes Spiel“ weiter, sonst Start/Logo
     new MutationObserver(upd).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'class'] }); upd();
   }
+  // 30.11. (Redesign): echte Bilder statt Buchstaben-Platzhaltern – Titelbild des Spiels des Tages, Cover in Tagesrunde und „Als Nächstes“; Kopfzeile deckt Text darunter ab
+  {
+    const st9 = document.createElement('style'); st9.textContent = `
+header.top{-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4)}
+.hb-hero.sd-img .hb-art{position:absolute;inset:0;z-index:0;overflow:hidden;border-radius:inherit}
+.hb-hero.sd-img .hb-art>*:not(.sd-hero-im){display:none}
+.hb-hero.sd-img .sd-hero-im{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 30%}
+.hb-hero.sd-img .hb-art::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(10 12 24 / .94) 0%,rgb(10 12 24 / .72) 38%,rgb(10 12 24 / .15) 70%,rgb(10 12 24 / 0) 100%),linear-gradient(0deg,rgb(10 12 24 / .55),rgb(10 12 24 / 0) 45%)}
+.hb-hero.sd-img .hb-hc{position:relative;z-index:1}
+.hb-hero.sd-img .h1d{display:none}
+.hb-rc b.sd-th{position:relative;overflow:hidden;color:transparent}
+.hb-rc b.sd-th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hn .gi.sd-th{position:relative;overflow:hidden;color:transparent}
+.hn .gi.sd-th b{opacity:0}
+.hn .gi.sd-th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media (max-width:700px){.hb-hero.sd-img .hb-art::after{background:linear-gradient(0deg,rgb(10 12 24 / .95) 0%,rgb(10 12 24 / .7) 45%,rgb(10 12 24 / .1) 80%)}}`; document.head.appendChild(st9);
+    const map = () => { const m = {}; document.querySelectorAll('.hbc').forEach(c => { const n = c.querySelector('.hbc-n'), im = c.querySelector('.hbc-im'); if (n && im && im.getAttribute('src')) m[n.textContent.trim().toLowerCase()] = im.getAttribute('src'); }); return m; };
+    const thumb = (host, src) => { if (!host || host.querySelector('img.sd-t')) return; const i = document.createElement('img'); i.className = 'sd-t'; i.alt = ''; i.loading = 'lazy'; i.decoding = 'async'; i.src = src; host.classList.add('sd-th'); host.appendChild(i); };
+    const run = () => { const M = map(); if (!Object.keys(M).length) return;
+      const hero = document.querySelector('.hb-hero'), ti = hero && hero.querySelector('.hb-ti'), art = hero && hero.querySelector('.hb-art');
+      if (hero && ti && art) { const src = M[ti.textContent.trim().toLowerCase()]; const cur = art.querySelector('.sd-hero-im');
+        if (src && (!cur || cur.getAttribute('src') !== src)) { if (cur) cur.remove(); const i = document.createElement('img'); i.className = 'sd-hero-im'; i.alt = ''; i.decoding = 'async'; i.src = src.replace(/(c-[a-z0-9]+)-480\.webp$/, '$1.webp'); art.appendChild(i); hero.classList.add('sd-img'); } }
+      document.querySelectorAll('.hb-rc').forEach(r => { const src = M[(r.getAttribute('title') || '').trim().toLowerCase()]; if (src) thumb(r.querySelector('b'), src); });
+      document.querySelectorAll('.hn').forEach(r => { const n = r.querySelector('span:not(.gi) > b'); const src = n && M[n.textContent.trim().toLowerCase()]; if (src) thumb(r.querySelector('.gi'), src); });
+    };
+    new MutationObserver(() => requestAnimationFrame(run)).observe(document.body, { childList: true, subtree: true }); run();
+  }
 })();
