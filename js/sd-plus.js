@@ -223,6 +223,7 @@ header.top{-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur
 .hb-hero.sd-img .h1d{display:none}
 .hb-rc b.sd-th{position:relative;overflow:visible;color:transparent}
 .hb-rc b.sd-th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:12px;z-index:0}
+@media (min-width:900px){.hb-round .hb-rl{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));justify-items:center;row-gap:10px;overflow:visible}}
 .hb-rl .hb-rc span{white-space:normal;text-align:center;text-overflow:clip;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;min-height:2.3em}
 .hb-rc:not(.ok) b.sd-th img{filter:grayscale(.65) brightness(.82);transition:filter .25s ease-out}
 .hb-rc:hover b.sd-th img,.hb-rc:focus-visible b.sd-th img{filter:none}
