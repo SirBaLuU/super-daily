@@ -60,7 +60,7 @@ const seg = () => `<div class="gd-seg" role="group" aria-label="Spielart">${[["d
 function card(id, show, cls) {
   const x = GD.by.get(id);
   return `<div class="gd-card ${cls}"><span class="gd-ico" aria-hidden="true">${(x.cat === "ball" && BALL.find(([r]) => r.test(x.de)) || [0, ICO[x.cat] || "📏"])[1]}</span><b class="gd-nm" data-noi18n>${esc(nm(id))}</b>
-    <span class="gd-dim">${DIM[x.dim] || ""}</span><span class="gd-val" data-noi18n>${show ? esc(len(x.mm)) : "?"}</span></div>`;
+    <span class="gd-dim">${/\(L(ä|ae)nge\)/.test(x.de || "") ? "Länge" : (DIM[x.dim] || "")}</span><span class="gd-val" data-noi18n>${show ? esc(len(x.mm)) : "?"}</span></div>`;
 }
 function playHtml(S) {
   const i = S.a.length - (GD.rev ? 1 : 0), A = S.c[i], B = S.c[i + 1], r = GD.rev ? S.a[S.a.length - 1] : null;
