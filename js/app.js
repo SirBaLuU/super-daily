@@ -2518,8 +2518,8 @@ const hubFeat = () => GAMES.map(g => g.id).concat(HX.filter(x => x.sec === "day"
 function hubFeatured(d = day) { const L = hubFeat(); if (!L.length) return ""; const n = L.length, gcd = (a, b) => b ? gcd(b, a % b) : a; let k = 7; while (n > 1 && gcd(k, n) !== 1) k++; return L[(((d * k) % n) + n) % n]; }   // deterministisch je Tag, gleiche Reihenfolge für alle
 function hubItem(id) {
   const g = GAMES.find(x => x.id === id);
-  if (g) { const ms = modesOf(g), open = ms.filter(m => !solved(g, m)), cv = id === "football" ? COV("kicker") : id === "r6" ? "" : COV("c-" + id);
-    return { id, g, n: N(g.name), s: g.tag || g.lt || "", gc: g.color, ico: g.code, img: (DATA.hub || {})[id], cv, cvl: id === "football" || id === "r6" ? cv : COV("c-" + id + "-l"), a: `data-game="${id}"`, play: `data-act="next" data-g="${id}" data-m="${(open[0] || ms[0]).id}"`, done: ms.length - open.length, tot: ms.length }; }
+  if (g) { const ms = modesOf(g), open = ms.filter(m => !solved(g, m)), cv = id === "football" ? COV("kicker") : COV("c-" + id);
+    return { id, g, n: N(g.name), s: g.tag || g.lt || "", gc: g.color, ico: g.code, img: (DATA.hub || {})[id], cv, cvl: id === "football" ? cv : COV("c-" + id + "-l"), a: `data-game="${id}"`, play: `data-act="next" data-g="${id}" data-m="${(open[0] || ms[0]).id}"`, done: ms.length - open.length, tot: ms.length }; }
   const x = HX.find(y => y.id === id); if (!x) return null;
   return { id, n: x.n, s: x.s, gc: x.gc, ico: x.ico, cv: COV(x.cv), cvl: COV(x.cv), a: x.a, play: x.a, done: x.sec === "day" ? hxDone(id) : 0, tot: x.sec === "day" ? hxTot(id) : 0 };
 }
@@ -5342,4 +5342,4 @@ window.__n3 = { maint: n3Maint, week: n3Week, cnt: n3Cnt, give: n3GiveHtml, shar
 window.__fx2 = { ftS, ftCtx, ftSync, ftShareLine, ftQuizOn };   // für Tests
 window.__dle = { wdTarget, SZ, RB, rbScore, szMake, I18N, LV: () => LV, ON: () => ON, liveEnter, lqQuestion, race: () => race,  qEncode, qDecode, nextAct, roundQs, QCATS, qState: () => qv, embedded, GAMES, dailyTarget, duelTarget, parseCode, dateStr, dayIndex, pool, imgOk: () => IMG_OK, showMascot };
 })();
-;(() => { try { const s = document.createElement("script"); s.src = new URL("js/sd-plus.js?v=1795710000", document.baseURI).href; s.defer = true; document.head.appendChild(s); } catch (e) {} })();   // 24.11. Cowork: Zusatzschicht (Animationen, neue Karten)
+;(() => { try { const s = document.createElement("script"); s.src = new URL("js/sd-plus.js?v=1795720000", document.baseURI).href; s.defer = true; document.head.appendChild(s); } catch (e) {} })();   // 24.11. Cowork: Zusatzschicht (Animationen, neue Karten)
