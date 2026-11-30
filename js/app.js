@@ -4623,8 +4623,13 @@ function partyStart(kind, cfg) {
 }
 function gameSolo(kind, n, mode) { onlineQueueStop(true); gameStart(kind, { seed: newRoomId(), host: "solo", players: [{ id: "solo", name: myLiveName(), team: 0 }], bots: n, mode: mode || (kind === "turbo" ? "standard" : "klassisch"), diff: gpSel(kind).diff || "normal", st: Date.now() + 500, solo: true }); }
 function gameConfigFromLobby(sel, kind) {
-  const ps = lvPlayers().map(([id, p], i) => ({ id, name: p.name, team: LV.lobby.teams ? p.team : i % 2 }));
-  return { seed: newRoomId(), host: LV.t.self, players: ps, bots: +(kind === "turbo" ? sel.tbots : sel.lbots) || 0, mode: kind === "turbo" ? (sel.tmode || "standard") : (sel.lmode || "klassisch"), st: hostNow() + 2500 };
+  // 30.11.: Lanes/Turbo ohne eigene Team-Einteilung = Freunde spielen ZUSAMMEN in einem Team gegen Bots (wie eine Gruppe im Vorbild);
+  // Teamgröße aus der Bot-Zahl (Solo: 1 + Bots = beide Teams), Bots füllen zuerst das Gegnerteam, erst wenn ein Team voll ist, kommen Spieler ins zweite
+  const all = lvPlayers(), h = all.length, raw = +(kind === "turbo" ? sel.tbots : sel.lbots) || 0, coop = !LV.lobby.teams && (kind === "lanes" || kind === "turbo");
+  const cap = kind === "lanes" ? 5 : 4, tsSel = kind === "lanes" ? Math.ceil((1 + raw) / 2) : Math.ceil((h + raw) / 2), ts = coop ? Math.min(cap, Math.max(tsSel, Math.min(h, cap))) : 0;   // Lanes-Bots zählen wie im Solo (1 gegen 1 = 1 Bot), Turbo-Bots kommen schon abzüglich der Spieler
+  const ps = all.map(([id, p], i) => ({ id, name: p.name, team: LV.lobby.teams ? p.team : coop ? (i < ts ? 0 : 1) : i % 2 }));
+  const bots = coop ? Math.max(0, 2 * ts - h) : raw;
+  return { seed: newRoomId(), host: LV.t.self, players: ps, bots, mode: kind === "turbo" ? (sel.tmode || "standard") : (sel.lmode || "klassisch"), st: hostNow() + 2500 };
 }
 function lobbyStart() {
   if (!amHost() || !LV.lobby) return; const sel = LV.lsel || {}; onlineUnpublish();
