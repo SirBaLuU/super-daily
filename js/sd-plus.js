@@ -197,7 +197,7 @@ html.sd-rv .sd-in{opacity:1;transform:none;transition:opacity .6s cubic-bezier(.
   }
   // 30.11.: Im Daily aufgeräumt – Spiel-Umschalter ausgeblendet; weiter nach dem Lösen über den Ergebnis-Knopf oder über Start/Logo, keine Profil-Werbung im Spiel
   {
-    const st7 = document.createElement('style'); st7.textContent = 'html.sd-ingame nav#games{display:none!important}html.sd-ingame .pfban{display:none!important}'; document.head.appendChild(st7);
+    const st7 = document.createElement('style'); st7.textContent = 'html.sd-ingame nav#games{display:none!important}html.sd-ingame .pfban{display:none!important}html.sd-ingame .today .tl,html.sd-ingame .today .tmsg{display:none!important}html.sd-ingame .today{padding-top:14px;padding-bottom:14px}html.sd-ingame #landing{display:flex;flex-direction:column}html.sd-ingame #landing>.logo{order:1}html.sd-ingame #landing>.ghead{order:2}html.sd-ingame #landing>.today{order:3;margin-top:4px;margin-bottom:22px}html.sd-ingame #landing>.modecards{order:4}html.sd-ingame #landing>.pfban{order:5}'; document.head.appendChild(st7);
     const vis = e => !!(e && e.getClientRects().length);
     const upd = () => { const hub = document.querySelector('.hb'); document.documentElement.classList.toggle('sd-ingame', !vis(hub) && vis(document.querySelector('.wrap'))); };   // nach dem Lösen führt der Ergebnis-Knopf „Nächstes Spiel“ weiter, sonst Start/Logo
     new MutationObserver(upd).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'class'] }); upd();
