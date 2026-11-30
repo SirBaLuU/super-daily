@@ -214,7 +214,7 @@ html.sd-rv .sd-in{opacity:1;transform:none;transition:opacity .6s cubic-bezier(.
   // 30.11. (Redesign): echte Bilder statt Buchstaben-Platzhaltern – Titelbild des Spiels des Tages, Cover in Tagesrunde und „Als Nächstes“; Kopfzeile deckt Text darunter ab
   {
     const st9 = document.createElement('style'); st9.textContent = `
-header.top{-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4)}
+header.top{-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4)}header.top:has(.pop:not([hidden])){-webkit-backdrop-filter:none;backdrop-filter:none}
 .hb-hero.sd-img .hb-art{position:absolute;inset:0;z-index:0;overflow:hidden;border-radius:inherit}
 .hb-hero.sd-img .hb-art>*:not(.sd-hero-im){display:none}
 .hb-hero.sd-img .sd-hero-im{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 30%}
@@ -248,5 +248,12 @@ header.top{-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur
       document.querySelectorAll('.hn').forEach(r => { const n = r.querySelector('span:not(.gi) > b'); const src = n && M[n.textContent.trim().toLowerCase()]; if (src) thumb(r.querySelector('.gi'), src); });
     };
     new MutationObserver(() => requestAnimationFrame(run)).observe(document.body, { childList: true, subtree: true }); run();
+  }
+  // 30.11.: im Einstellungen-Menü ein Knopf „Zur Startseite“ (im Daily gibt es am Handy keine Tab-Leiste)
+  {
+    const add = () => { const r = document.querySelector('#menupop .mlinks'), h = document.getElementById('homelink'); if (!r || !h || r.querySelector('.sd-home')) return;
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'cbbtn sd-home'; b.textContent = h.getAttribute('title') || 'Zur Startseite';
+      b.addEventListener('click', () => { const x = document.querySelector('#menupop .fx2x'); if (x) x.click(); h.click(); }); r.prepend(b); };
+    new MutationObserver(add).observe(document.body, { childList: true, subtree: true }); add();
   }
 })();
