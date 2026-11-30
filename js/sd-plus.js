@@ -221,8 +221,14 @@ header.top{-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur
 .hb-hero.sd-img .hb-art::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(10 12 24 / .94) 0%,rgb(10 12 24 / .72) 38%,rgb(10 12 24 / .15) 70%,rgb(10 12 24 / 0) 100%),linear-gradient(0deg,rgb(10 12 24 / .55),rgb(10 12 24 / 0) 45%)}
 .hb-hero.sd-img .hb-hc{position:relative;z-index:1}
 .hb-hero.sd-img .h1d{display:none}
-.hb-rc b.sd-th{position:relative;overflow:hidden;color:transparent}
-.hb-rc b.sd-th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hb-rc b.sd-th{position:relative;overflow:visible;color:transparent}
+.hb-rc b.sd-th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:12px;z-index:0}
+.hb-rl .hb-rc span{white-space:normal;text-align:center;text-overflow:clip;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;min-height:2.3em}
+.hb-rc:not(.ok) b.sd-th img{filter:grayscale(.65) brightness(.82);transition:filter .25s ease-out}
+.hb-rc:hover b.sd-th img,.hb-rc:focus-visible b.sd-th img{filter:none}
+.hb-rc.ok b::after{z-index:1;animation:sdStamp .45s cubic-bezier(.2,1.6,.4,1) .2s backwards}
+@keyframes sdStamp{from{transform:scale(0) rotate(-30deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.hb-rc.ok b::after{animation:none}.hb-rc b.sd-th img{transition:none}}
 .hn .gi.sd-th,.sugc .gi.sd-th{position:relative;overflow:hidden;color:transparent}
 .hn .gi.sd-th b,.sugc .gi.sd-th b{opacity:0}
 .hn .gi.sd-th img,.sugc .gi.sd-th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -236,7 +242,7 @@ header.top{-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur
     const run = () => { const M = map(); if (!Object.keys(M).length) return;
       const hero = document.querySelector('.hb-hero'), ti = hero && hero.querySelector('.hb-ti'), art = hero && hero.querySelector('.hb-art');
       if (hero && ti && art) { const src = M[ti.textContent.trim().toLowerCase()]; const cur = art.querySelector('.sd-hero-im');
-        if (src && (!cur || cur.getAttribute('src') !== src)) { if (cur) cur.remove(); const i = document.createElement('img'); i.className = 'sd-hero-im'; i.alt = ''; i.decoding = 'async'; i.src = src.replace(/(c-[a-z0-9]+)-480\.webp$/, '$1.webp'); art.appendChild(i); hero.classList.add('sd-img'); } }
+        if (src && (!cur || cur.getAttribute('src') !== src)) { if (cur) cur.remove(); const i = document.createElement('img'); i.className = 'sd-hero-im'; i.alt = ''; i.decoding = 'async'; i.src = src.replace(/(c-[a-z0-9]+)(-480)?\.webp$/, '$1-l.webp'); /* Titelbild in voller Breite (960 px) */ art.appendChild(i); hero.classList.add('sd-img'); } }
       document.querySelectorAll('.hb-rc').forEach(r => { const src = M[(r.getAttribute('title') || '').trim().toLowerCase()]; if (src) thumb(r.querySelector('b'), src); });
       document.querySelectorAll('.sugc').forEach(r => { const n = r.querySelector('.st > b'); const src = n && M[n.textContent.trim().toLowerCase()]; if (src) thumb(r.querySelector('.gi'), src); });
       document.querySelectorAll('.hn').forEach(r => { const n = r.querySelector('span:not(.gi) > b'); const src = n && M[n.textContent.trim().toLowerCase()]; if (src) thumb(r.querySelector('.gi'), src); });
