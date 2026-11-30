@@ -64,7 +64,7 @@ function card(id, show, cls) {
 }
 function playHtml(S) {
   const i = S.a.length - (GD.rev ? 1 : 0), A = S.c[i], B = S.c[i + 1], r = GD.rev ? S.a[S.a.length - 1] : null;
-  const dots = GD.mode === "daily" ? `<div class="gd-dots" aria-label="Fortschritt">${Array.from({ length: ROUNDS }, (_, k) => `<i class="${k < S.a.length ? (S.a[k] ? "ok" : "bad") : k === i ? "cur" : ""}">${k < S.a.length ? (S.a[k] ? "✓" : "✗") : ""}</i>`).join("")}</div>`
+  const dots = GD.mode === "daily" ? `<div class="gd-dots" role="img" aria-label="Fortschritt">${Array.from({ length: ROUNDS }, (_, k) => `<i class="${k < S.a.length ? (S.a[k] ? "ok" : "bad") : k === i ? "cur" : ""}">${k < S.a.length ? (S.a[k] ? "✓" : "✗") : ""}</i>`).join("")}</div>`
     : `<p class="gd-streak">Serie: <b>${pts(S)}</b></p>`;
   const q = GD.rev ? `<p class="gd-res ${r ? "ok" : "bad"}" aria-live="polite">${r ? "✓ Richtig!" : "✗ Leider falsch."}</p><button class="btn primary gd-next" type="button" data-gd="next" autofocus>${S.done ? "Zum Ergebnis" : "Weiter"}</button>`
     : `<p class="gd-q">Ist das Ding mit „?“ größer oder kleiner?</p><div class="gd-btns"><button class="btn gd-up" type="button" data-gd="up"><span aria-hidden="true">↑</span> Größer</button><button class="btn gd-dn" type="button" data-gd="down"><span aria-hidden="true">↓</span> Kleiner</button></div>`;

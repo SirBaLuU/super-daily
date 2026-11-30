@@ -1832,7 +1832,7 @@ function szDraw() {
   // Namen unter der Grundlinie (zweizeilig, wenn sie nebeneinander nicht Platz haben)
   const nA = A.de, nB = B.de, two = (nA.length + nB.length) * 7.2 + 40 > W - PL - PR;
   const names = `<text x="${ax}" y="${ground + 19}" fill="#9aa6bd" font-size="13"><tspan fill="${C_A}">■</tspan> ${esc(nA)}</text><text x="${two ? ax : W - PR}" y="${ground + (two ? 36 : 19)}" fill="#9aa6bd" font-size="13" text-anchor="${two ? "start" : "end"}"><tspan fill="${C_B}">■</tspan> ${esc(nB)}</text>`;
-  const handle = SZ.reveal ? "" : `<g class="sz-handle${SZ.drag ? " on" : ""}" data-szh transform="translate(${Math.min(bx + gw, W - 22).toFixed(1)} ${Math.max(by, 22).toFixed(1)})" role="slider" aria-label="Größe ziehen"><circle class="hit" r="26"/><circle class="ring" r="11"/><path d="M-4 4L4 -4M4 -4L4 1M4 -4L-1 -4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></g>`;
+  const handle = SZ.reveal ? "" : `<g class="sz-handle${SZ.drag ? " on" : ""}" data-szh transform="translate(${Math.min(bx + gw, W - 22).toFixed(1)} ${Math.max(by, 22).toFixed(1)})" aria-hidden="true"><circle class="hit" r="26"/><circle class="ring" r="11"/><path d="M-4 4L4 -4M4 -4L4 1M4 -4L-1 -4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></g>`;
   const ghostEl = ghost ? `<g transform="translate(${bx} ${ground - bB.h * ghost * s}) scale(${(bB.h * ghost * s / 100).toFixed(5)})">${szPath(B, "", "#fff", "", true)}</g>` : "";
   svg.innerHTML = `<line x1="0" y1="${ground}" x2="${W}" y2="${ground}" stroke="#2c3750" stroke-width="2"/>
     <g transform="translate(${ax.toFixed(1)} ${ay.toFixed(1)}) scale(${(ah / 100).toFixed(5)})">${szPath(A, "sz-ref", C_A, C_AD)}</g>${braceA}${labA}
@@ -2724,7 +2724,7 @@ function playHtml(st) {
     ${clueHtml(st)}
     ${kind.type === "classic" ? (DIFF() === "hard" ? `<div class="legend"><span style="--k:var(--ok)"><b class="w1k" aria-hidden="true">✓</b>richtig</span><span style="--k:var(--bad)"><b class="w1k" aria-hidden="true">✗</b>nicht ganz richtig</span><span class="plain">Schwer: keine Teil-Treffer, keine Pfeile</span></div>` : `<div class="legend"><span style="--k:var(--ok)"><b class="w1k" aria-hidden="true">✓</b>richtig</span><span style="--k:var(--part)"><b class="w1k" aria-hidden="true">≈</b>teilweise</span><span style="--k:var(--bad)"><b class="w1k" aria-hidden="true">✗</b>falsch</span><span class="plain">↑↓ gesuchter Wert höher / niedriger</span></div>`) : ""}
     <div class="note">${sub} · Versuche: <b>${st.guesses.length}</b>${DIFF() !== "normal" && st.kind !== "race" ? ` · ${DIFF() === "hard" ? "Schwer" : "Leicht"}` : ""}</div>
-    ${st.won ? winHtml(st) : `<div class="search"><input class="field" id="guess" type="text" autocomplete="off" spellcheck="false" placeholder="${esc(game.noun)} eingeben …" aria-label="${esc(game.noun)} eingeben" aria-expanded="false" aria-controls="sugg"><div class="sugg" id="sugg" role="listbox" hidden></div></div>`}
+    ${st.won ? winHtml(st) : `<div class="search"><input class="field" id="guess" type="text" autocomplete="off" spellcheck="false" placeholder="${esc(game.noun)} eingeben …" aria-label="${esc(game.noun)} eingeben" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sugg"><div class="sugg" id="sugg" role="listbox" hidden></div></div>`}
     ${w1TipHtml(st)}
     ${kind.type !== "profile" && !st.won ? hintsHtml(st) : ""}
     ${st.kind === "endless" ? endStatHtml(game.id + ":" + kind.id) : ""}
@@ -5342,4 +5342,4 @@ window.__n3 = { maint: n3Maint, week: n3Week, cnt: n3Cnt, give: n3GiveHtml, shar
 window.__fx2 = { ftS, ftCtx, ftSync, ftShareLine, ftQuizOn };   // für Tests
 window.__dle = { wdTarget, SZ, RB, rbScore, szMake, I18N, LV: () => LV, ON: () => ON, liveEnter, lqQuestion, race: () => race,  qEncode, qDecode, nextAct, roundQs, QCATS, qState: () => qv, embedded, GAMES, dailyTarget, duelTarget, parseCode, dateStr, dayIndex, pool, imgOk: () => IMG_OK, showMascot };
 })();
-;(() => { try { const s = document.createElement("script"); s.src = new URL("js/sd-plus.js?v=1795620000", document.baseURI).href; s.defer = true; document.head.appendChild(s); } catch (e) {} })();   // 24.11. Cowork: Zusatzschicht (Animationen, neue Karten)
+;(() => { try { const s = document.createElement("script"); s.src = new URL("js/sd-plus.js?v=1795710000", document.baseURI).href; s.defer = true; document.head.appendChild(s); } catch (e) {} })();   // 24.11. Cowork: Zusatzschicht (Animationen, neue Karten)

@@ -33,6 +33,15 @@ html.sd-rv .sd-in{opacity:1;transform:none;transition:opacity .6s cubic-bezier(.
 @media (max-width:700px){.hb-row{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
  .hb-row.sd-end{-webkit-mask-image:none;mask-image:none}}
 @media (prefers-reduced-motion:reduce){.hb-art img{animation:none}html.sd-rv .sd-wait{opacity:1;transform:none}.hb-rc b,.hb-jump button{transition:none}}
+/* 30.11.: Grundlayout Startseite – mehr Luft, größere Überschriften (Produktseiten-Stil), keine Einzelkarte in der letzten Reihe */
+#landing .hb-sec{margin-top:clamp(28px,4vw,56px)}
+#landing .hb-h{font-size:clamp(22px,2.1vw,30px);letter-spacing:-.02em;line-height:1.15;margin-bottom:14px}
+#landing .hb-h small,#landing .hb-h span{letter-spacing:0}
+#landing .hbc{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+@media (hover:hover){#landing .hbc:hover{box-shadow:0 22px 44px -22px rgb(0 0 0 / .45)}}
+@media (min-width:1200px){#hb-rate .hb-row.rate{grid-template-columns:repeat(7,minmax(0,1fr))}#hb-rate .hb-row.rate>.hbc:first-child{grid-column:span 2}#hb-rate .hb-row.rate>.hbc:first-child .hbc-art{aspect-ratio:auto;height:var(--sd-arth,100px)}#hb-rate .hb-row.rate>.hbc:first-child .hbc-art img{width:100%;height:100%;object-fit:cover;aspect-ratio:auto}}
+/* 30.11.: Nebenknöpfe in Fenstern erben die Schriftfarbe des Fensters ("Link kopieren" war hell auf hell) */
+#modal .btn:not(.primary){color:inherit;border:1px solid color-mix(in srgb,currentColor 18%,transparent)}
 @media (prefers-reduced-motion:reduce){.sd-anim *,.sd-show,.hb-hero::after,.hbc[data-ext] .hbc-new{animation:none!important}}`;
   const st = document.createElement('style'); st.id = 'sd-plus-css'; st.textContent = css; document.head.appendChild(st);
 
@@ -108,4 +117,89 @@ html.sd-rv .sd-in{opacity:1;transform:none;transition:opacity .6s cubic-bezier(.
     let f = 0; (function tk(){ x.clearRect(0,0,c.width,c.height); P.forEach(p => { p.vy += .35; p.x += p.vx; p.y += p.vy; p.a += .2; x.save(); x.translate(p.x,p.y); x.rotate(p.a); x.fillStyle = p.c; x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2); x.restore(); }); if (++f < 110) requestAnimationFrame(tk); else c.remove(); })(); };
   const toast = document.getElementById('toast');
   if (toast) new MutationObserver(() => { if (!toast.hidden && /gelöst|geschafft|richtig!|gewonnen|solved|won/i.test(toast.textContent || '')) sdConfetti(90); }).observe(toast, { attributes: true, attributeFilter: ['hidden'], childList: true, characterData: true, subtree: true });
+  // 30.11.: Karten neigen sich leicht zur Maus (nur Maus/Trackpad, nur mit Bewegung) + Lichtreflex; Titelbild bewegt sich beim Scrollen langsamer (Tiefenwirkung)
+  if (!RM && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const st2 = document.createElement('style'); st2.textContent = `.hbc{transform-style:preserve-3d;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}.hbc.sd-tilt{transition:transform .08s linear}.hbc .sd-glare{position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgb(255 255 255 / .18),transparent 55%);opacity:0;transition:opacity .3s;z-index:2}.hbc.sd-tilt .sd-glare{opacity:1}`; document.head.appendChild(st2);
+    let cur = null;
+    document.addEventListener('pointermove', e => { const c = e.target.closest && e.target.closest('.hbc'); if (cur && cur !== c) { cur.classList.remove('sd-tilt'); cur.style.transform = ''; cur = null; } if (!c) return; cur = c;
+      if (!c.querySelector('.sd-glare')) { const g = document.createElement('i'); g.className = 'sd-glare'; if (getComputedStyle(c).position === 'static') c.style.position = 'relative'; c.appendChild(g); }
+      const r = c.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height; c.classList.add('sd-tilt');
+      c.style.transform = `perspective(700px) rotateX(${((.5 - py) * 7).toFixed(2)}deg) rotateY(${((px - .5) * 9).toFixed(2)}deg) translateY(-2px)`; c.style.setProperty('--gx', (px * 100).toFixed(1) + '%'); c.style.setProperty('--gy', (py * 100).toFixed(1) + '%'); }, { passive: true });
+    document.addEventListener('pointerleave', () => { if (cur) { cur.classList.remove('sd-tilt'); cur.style.transform = ''; cur = null; } }, true);
+  }
+  if (!RM) { let tk = 0; addEventListener('scroll', () => { if (tk) return; tk = requestAnimationFrame(() => { tk = 0; const a = document.querySelector('.hb-art'); if (!a) return; const r = a.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; a.style.setProperty('--sd-par', (Math.max(-60, Math.min(60, -r.top * .12))).toFixed(1) + 'px'); }); }, { passive: true });
+    const st3 = document.createElement('style'); st3.textContent = '.hb-art{overflow:hidden}.hb-art img{translate:0 var(--sd-par,0px)}'; document.head.appendChild(st3); }
+  { const fit = () => { const r = document.querySelector('#hb-rate .hb-row.rate'); if (!r) return; const o = r.children[1] && r.children[1].querySelector('.hbc-art'); if (o) r.style.setProperty('--sd-arth', o.getBoundingClientRect().height + 'px'); }; addEventListener('resize', fit); setTimeout(fit, 400); setInterval(fit, 2000); }
+  // 30.11.: App-Aufbau am Handy – untere Tab-Leiste wie native Apps (Start, Spiele, Freunde, Profil, Einstellungen); nutzt die vorhandenen Knöpfe der Seite
+  {
+    const I = { home: '<path d="M4 11.5 12 5l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/>', games: '<rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/>', fr: '<circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><circle cx="17" cy="9.5" r="2.6"/><path d="M16.5 14.6c2.6.2 4.4 1.9 5 4.9"/>', pf: '<circle cx="12" cy="8.5" r="4"/><path d="M4 21c.8-4.4 4-6.5 8-6.5s7.2 2.1 8 6.5"/>', set: '<circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/>' };
+    const T = [['home', 'Start'], ['games', 'Spiele'], ['fr', 'Freunde'], ['pf', 'Profil'], ['set', 'Mehr']];
+    const st4 = document.createElement('style'); st4.textContent = `.sd-tab{display:none}
+@media (max-width:760px){.sd-tab{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;display:grid;grid-template-columns:repeat(5,1fr);height:62px;padding:0 4px;border-radius:22px;background:color-mix(in srgb,var(--panel,#fff) 74%,transparent);-webkit-backdrop-filter:saturate(1.8) blur(18px);backdrop-filter:saturate(1.8) blur(18px);box-shadow:0 12px 32px -14px rgb(0 0 0 / .45),inset 0 0 0 1px color-mix(in srgb,var(--fg,#000) 10%,transparent);transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s}
+ .sd-tab.sd-off{transform:translateY(130%);opacity:0;pointer-events:none}
+ .sd-tab button{appearance:none;border:0;background:none;display:grid;place-items:center;align-content:center;gap:3px;font:600 11px/1.1 inherit;color:color-mix(in srgb,var(--fg,#111) 62%,transparent);cursor:pointer;border-radius:16px;min-height:48px;margin:7px 0;-webkit-tap-highlight-color:transparent}
+ .sd-tab button svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+ .sd-tab button[aria-current="page"]{color:var(--fg,#111)}
+ .sd-tab button[aria-current="page"] svg{transform:translateY(-1px) scale(1.08)}
+ .sd-tab button:active svg{transform:scale(.88)}
+ .sd-tab button:focus-visible{outline:2px solid var(--fg,#111);outline-offset:-2px}
+ body.sd-hastab{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+ body.sd-hastab .toast{bottom:calc(92px + env(safe-area-inset-bottom))!important}
+ header.top .side #pfbtn,header.top .side #menubtn{display:none}}
+@media (max-width:760px) and (prefers-reduced-motion:reduce){.sd-tab,.sd-tab button svg{transition:none}}`; document.head.appendChild(st4);
+    const nav = document.createElement('nav'); nav.className = 'sd-tab'; nav.setAttribute('aria-label', 'Hauptnavigation');
+    nav.innerHTML = T.map(([k, n]) => `<button type="button" data-tab="${k}"${k === 'fr' ? ' data-sf="open"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg><span>${n}</span></button>`).join('');
+    document.body.appendChild(nav); document.body.classList.add('sd-hastab');
+    const hub = () => document.querySelector('.hb'), onHub = () => { const h = hub(); return !!(h && h.offsetParent); };
+    const toHub = then => { if (onHub()) return then && then(); const a = document.getElementById('homelink'); if (a) a.click(); setTimeout(() => then && then(), 350); };
+    const vib = ms => { const v = document.getElementById('vibbtn'); if (v && v.getAttribute('aria-pressed') === 'true' && navigator.vibrate) try { navigator.vibrate(ms); } catch (e) {} };   // kurzes spürbares Feedback (nur wenn „Vibration an“), Video „How I Make Apps FEEL 10x Better“
+    nav.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const k = b.dataset.tab; vib(k === 'home' || k === 'games' ? 6 : 12);
+      if (k === 'home') toHub(() => scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' }));
+      else if (k === 'games') toHub(() => { const s = document.getElementById('hb-rate'); if (s) s.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' }); });
+      else if (k === 'pf') setTimeout(() => { const x = document.getElementById('pfbtn'); if (x) x.click(); });   // nach dem Klick-Ende, sonst schließt der „Außenklick“ das Fenster sofort wieder
+      else if (k === 'set') setTimeout(() => { const x = document.getElementById('menubtn'); if (x) x.click(); });   // nach dem Klick-Ende, sonst schließt der „Außenklick“ das Fenster sofort wieder
+      mark(); });
+    const mark = () => { let cur = 'home'; if (onHub()) { const s = document.getElementById('hb-rate'); if (s && s.getBoundingClientRect().top < innerHeight * .45) cur = 'games'; } else cur = 'games';
+      nav.querySelectorAll('button').forEach(b => { if (b.dataset.tab === cur) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }); };
+    // im 3D-Spiel und während der Texteingabe ausblenden (Tastatur am Handy)
+    const vis = () => { const big = [...document.querySelectorAll('canvas:not(.sd-cf)')].some(c => { const r = c.getBoundingClientRect(); return r.width * r.height > innerWidth * innerHeight * .5 && getComputedStyle(c).visibility !== 'hidden'; });
+      const typing = document.activeElement && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName) && document.activeElement.type !== 'range';
+      const dlg = [...document.querySelectorAll('[aria-modal="true"], dialog[open]')].some(d => !d.hidden && d.getClientRects().length > 0);
+      nav.classList.toggle('sd-off', big || typing || dlg); };
+    new MutationObserver(() => vis()).observe(document.body, { attributes: true, subtree: true, attributeFilter: ['hidden', 'open', 'class'] });
+    addEventListener('scroll', () => requestAnimationFrame(mark), { passive: true }); document.addEventListener('focusin', vis); document.addEventListener('focusout', () => setTimeout(vis, 50)); setInterval(() => { vis(); mark(); }, 800); mark();
+  }
+  // 30.11.: eigene Illustration statt leerer Freundesliste (zwei Spielfiguren, eine winkt) – Video „How I Make Apps FEEL 10x Better“: leere Zustände mit Persönlichkeit
+  {
+    const svg = `<svg class="sd-empty" viewBox="0 0 220 120" aria-hidden="true"><defs><linearGradient id="sdg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8f7dff"/><stop offset="1" stop-color="#5b48e8"/></linearGradient><linearGradient id="sdg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5fe3ea"/><stop offset="1" stop-color="#1fb3c2"/></linearGradient></defs>
+<ellipse cx="110" cy="110" rx="86" ry="7" fill="currentColor" opacity=".08"/>
+<g class="sd-e1"><rect x="40" y="38" width="58" height="64" rx="22" fill="url(#sdg1)"/><circle cx="60" cy="64" r="5" fill="#fff"/><circle cx="80" cy="64" r="5" fill="#fff"/><circle cx="61" cy="65" r="2.4" fill="#1b1340"/><circle cx="81" cy="65" r="2.4" fill="#1b1340"/><path d="M61 80q9 7 18 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><path class="sd-wave" d="M40 64q-14-6-12-22" stroke="#7d6bff" stroke-width="9" fill="none" stroke-linecap="round"/></g>
+<g class="sd-e2"><rect x="122" y="46" width="54" height="56" rx="20" fill="url(#sdg2)" opacity=".55" stroke="currentColor" stroke-opacity=".25" stroke-dasharray="5 5"/><text x="149" y="83" text-anchor="middle" font-size="28" font-weight="800" fill="#fff" font-family="system-ui,sans-serif">?</text></g>
+<path d="M104 70h12" stroke="currentColor" stroke-opacity=".35" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 6"/></svg>`;
+    const st5 = document.createElement('style'); st5.textContent = `.sd-empty{display:block;width:min(220px,70%);height:auto;margin:6px auto 2px;color:var(--fg,#111)}
+@keyframes sdBob{50%{transform:translateY(-4px)}}@keyframes sdWave{0%,60%,100%{transform:rotate(0)}20%{transform:rotate(-14deg)}40%{transform:rotate(10deg)}}
+.sd-empty .sd-e1{animation:sdBob 3.2s ease-in-out infinite;transform-box:fill-box}.sd-empty .sd-e2{animation:sdBob 3.2s ease-in-out 1.6s infinite;transform-box:fill-box}
+.sd-empty .sd-wave{transform-origin:40px 64px;transform-box:view-box;animation:sdWave 2.4s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.sd-empty *{animation:none!important}}`; document.head.appendChild(st5);
+    const fill = () => document.querySelectorAll('.sf-list > p.note:only-child').forEach(p => { if (p.previousElementSibling && p.previousElementSibling.classList.contains('sd-empty')) return; p.insertAdjacentHTML('beforebegin', svg); p.style.textAlign = 'center'; });
+    new MutationObserver(fill).observe(document.body, { childList: true, subtree: true }); fill();
+  }
+  // 30.11.: „Weiterspielen“ – die Startseite wächst mit: zuletzt geöffnetes Spiel als erste Karte (Video „The Art of Game UI“: Menü passt sich dem Fortschritt an)
+  {
+    const K = 'sd:last', get = () => { try { return JSON.parse(localStorage.getItem(K) || 'null'); } catch (e) { return null; } };
+    document.addEventListener('click', e => { const c = e.target.closest && e.target.closest('.hbc[data-game], .hbc[data-ext]'); if (!c || c.closest('.sd-cont')) return; const n = c.querySelector('.hbc-n'), im = c.querySelector('.hbc-im');
+      try { localStorage.setItem(K, JSON.stringify({ g: c.dataset.game || '', x: c.dataset.ext || '', n: n ? n.textContent : '', i: im ? im.getAttribute('src') : '', t: Date.now() })); } catch (err) {} }, true);
+    const st6 = document.createElement('style'); st6.textContent = `.sd-cont{display:flex;align-items:center;gap:14px;margin:0 0 14px;padding:10px 12px;border-radius:18px;background:color-mix(in srgb,var(--panel,#fff) 80%,transparent);box-shadow:0 10px 26px -18px rgb(0 0 0 / .5),inset 0 0 0 1px color-mix(in srgb,var(--fg,#000) 8%,transparent);cursor:pointer;border:0;width:100%;text-align:left;color:var(--fg,#111);font:inherit}
+.sd-cont img{width:64px;height:40px;object-fit:cover;border-radius:10px;flex:none}.sd-cont small{display:block;font-size:12px;opacity:.7;letter-spacing:.04em;text-transform:uppercase}.sd-cont b{font-size:16px}.sd-cont i{margin-left:auto;font-style:normal;font-weight:700;padding:8px 14px;border-radius:999px;background:var(--fg,#111);color:var(--panel,#fff)}`; document.head.appendChild(st6);
+    const put = () => { const hb = document.querySelector('.hb'), L = get(); if (!hb || !L || !L.n || hb.querySelector('.sd-cont') || Date.now() - L.t > 14 * 864e5) return; const src = document.querySelector(L.g ? `.hbc[data-game="${CSS.escape(L.g)}"]` : `.hbc[data-ext="${CSS.escape(L.x)}"]`); if (!src) return;
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'sd-cont'; b.innerHTML = `${L.i ? `<img src="${L.i.replace(/"/g, '')}" alt="">` : ''}<span><small>Weiterspielen</small><b></b></span><i>Los</i>`; b.querySelector('b').textContent = L.n; b.onclick = () => src.click(); hb.prepend(b); };
+    new MutationObserver(put).observe(document.body, { childList: true, subtree: true }); put();
+  }
+  // 30.11.: Im Daily aufgeräumt – Spiel-Umschalter ausgeblendet; weiter nach dem Lösen über den Ergebnis-Knopf oder über Start/Logo, keine Profil-Werbung im Spiel
+  {
+    const st7 = document.createElement('style'); st7.textContent = 'html.sd-ingame nav#games{display:none!important}html.sd-ingame .pfban{display:none!important}'; document.head.appendChild(st7);
+    const vis = e => !!(e && e.getClientRects().length);
+    const upd = () => { const hub = document.querySelector('.hb'); document.documentElement.classList.toggle('sd-ingame', !vis(hub) && vis(document.querySelector('.wrap'))); };   // nach dem Lösen führt der Ergebnis-Knopf „Nächstes Spiel“ weiter, sonst Start/Logo
+    new MutationObserver(upd).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'class'] }); upd();
+  }
 })();

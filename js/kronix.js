@@ -120,7 +120,7 @@ function gridHtml(S, end) {
     const v = B[i], lab = v === 2 ? `Zeile ${r + 1}, Spalte ${c + 1}: Krone` : v === 1 ? `Zeile ${r + 1}, Spalte ${c + 1}: ✕` : `Zeile ${r + 1}, Spalte ${c + 1}: leer`;
     cells.push(`<button type="button" class="kx-c${e}${v === 2 ? " q" : v === 1 ? " x" : ""}${x.has(i) ? " bad" : ""}" style="--k:${COL[g]}" data-kxi="${i}" aria-label="${lab}" ${end ? "disabled" : ""}>${reg.indexOf(g) === i ? `<i aria-hidden="true">${"ABCDEFGH"[g]}</i>` : ""}${v === 2 ? '<b aria-hidden="true">♛</b>' : v === 1 ? '<s aria-hidden="true">✕</s>' : ""}${x.has(i) ? '<u aria-hidden="true">!</u>' : ""}</button>`);
   }
-  return `<div class="kx-grid" role="grid" aria-label="Rätselfeld ${N} × ${N}" style="--n:${N}">${cells.join("")}</div>`;
+  return `<div class="kx-grid" role="group" aria-label="Rätselfeld ${N} × ${N}" style="--n:${N}">${cells.join("")}</div>`;
 }
 function playHtml(S) {
   const c = crowns(S), x = bad(S).size;
