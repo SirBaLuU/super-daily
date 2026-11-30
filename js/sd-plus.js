@@ -40,6 +40,11 @@ html.sd-rv .sd-in{opacity:1;transform:none;transition:opacity .6s cubic-bezier(.
 #landing .hbc{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
 @media (hover:hover){#landing .hbc:hover{box-shadow:0 22px 44px -22px rgb(0 0 0 / .45)}}
 @media (min-width:1200px){#hb-rate .hb-row.rate{grid-template-columns:repeat(7,minmax(0,1fr))}#hb-rate .hb-row.rate>.hbc:first-child{grid-column:span 2}#hb-rate .hb-row.rate>.hbc:first-child .hbc-art{aspect-ratio:auto;height:var(--sd-arth,100px)}#hb-rate .hb-row.rate>.hbc:first-child .hbc-art img{width:100%;height:100%;object-fit:cover;aspect-ratio:auto}}
+/* 30.11. (Redesign): 3D-Spiele als eigene große Bühne, „Mit Freunden“ darunter in zwei breiten Karten */
+#landing .hb-pair{display:flex;flex-direction:column;gap:0}
+#landing .hb-pair>#hb-3d{order:1}#landing .hb-pair>#hb-fr{order:2}#landing .hb-pair>.hb-sec{width:100%;max-width:none;min-width:0;flex:none}#landing .hb-pair .hb-row{width:100%}
+@media (min-width:900px){#landing #hb-3d .hb-row{grid-template-columns:repeat(4,minmax(0,1fr))}#landing #hb-3d .hbc-n{font-size:20px}
+ #landing #hb-fr .hb-row{grid-template-columns:repeat(2,minmax(0,1fr))}#landing #hb-fr .hbc{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:stretch;min-height:190px}#landing #hb-fr .hbc-art{height:100%;aspect-ratio:auto}#landing #hb-fr .hbc-art img{height:100%;object-fit:cover}#landing #hb-fr .hbc-t{align-self:center;padding:20px 22px}#landing #hb-fr .hbc-n{font-size:24px}#landing #hb-fr .hbc-t small{font-size:16px}}
 /* 30.11.: Nebenknöpfe in Fenstern erben die Schriftfarbe des Fensters ("Link kopieren" war hell auf hell) */
 #modal .btn:not(.primary){color:inherit;border:1px solid color-mix(in srgb,currentColor 18%,transparent)}
 @media (prefers-reduced-motion:reduce){.sd-anim *,.sd-show,.hb-hero::after,.hbc[data-ext] .hbc-new{animation:none!important}}`;
