@@ -398,4 +398,34 @@ html.hub-on[data-ui="hell"] .hbc:focus-visible,html.hub-on[data-ui="hell"] .hb-j
       const top = land.querySelector('.hb-top'); if (top) top.parentNode.insertBefore(b, top); else land.prepend(b); };
     setInterval(ban, 2000); ban(); if (FORCE) setTimeout(open, 1200);
   }
+  // 1.12. UI5: Feinschliff aus Spielersicht – einheitliche Umschalter, Rückmeldung bei jedem Tipp, größere Tippflächen, keine durchscheinende Abgabe-Leiste
+  {
+    const st = document.createElement('style'); st.id = 'sd-ui5';
+    st.textContent = `
+/* Reborder (Handy): gesperrte Abgabe-Leiste war zu 45 % durchsichtig – Inhalt schien durch. Leiste bleibt deckend, nur die Schrift wird blass */
+@media (max-width:700px){html:root #reborder:not([hidden]) .rb-submit:disabled{opacity:1!important;background:rgb(12 14 24 / .97)!important;color:rgb(232 237 244 / .45)!important;box-shadow:none!important;filter:none!important}}
+/* Tagesspiele mit fester Leiste (Handy): Platz für die Leiste nach der Fußzeile statt als leeres Loch über ihr */
+@media (max-width:700px){html:root #sizeit:not([hidden]):has(.sz-act),html:root #weltpin:not([hidden]):has(.wp-go),html:root #reborder:not([hidden]):has(.rb-submit){padding-bottom:12px!important}
+ body:has(#sizeit:not([hidden]) .sz-act,#weltpin:not([hidden]) .wp-go,#reborder:not([hidden]) .rb-submit) .wrap{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}}
+/* Heute/Endlos-Umschalter (Flaggix, Kronix, Rechnix, Größenduell) wie in den übrigen Tagesspielen: Pille, 44 px hoch, Hover */
+.fx-seg,.kx-seg,.rx-seg,.gd-seg{border-radius:999px!important}
+.fx-seg>button,.kx-seg>button,.rx-seg>button,.gd-seg>button{min-height:44px!important;border-radius:999px!important;transition:background-color .18s,color .18s}
+@media (hover:hover){.fx-seg>button:hover:not([aria-pressed="true"]),.kx-seg>button:hover:not([aria-pressed="true"]),.rx-seg>button:hover:not([aria-pressed="true"]),.gd-seg>button:hover:not([aria-pressed="true"]){background:rgb(255 255 255 / .08);color:#fff}}
+.fx-seg>button:active,.kx-seg>button:active,.rx-seg>button:active,.gd-seg>button:active{transform:scale(.96)}
+/* Quiz-Arena: Modus-Karten einheitlich linksbündig (vorher je nach Textlänge mal links, mal mittig) + Hover */
+.qz-big{justify-content:flex-start!important}
+@media (hover:hover){.qz-big{transition:translate .18s,filter .18s}.qz-big:hover{translate:0 -2px;filter:brightness(1.05)}}
+/* Rechnix-Tasten und Kronix-Felder: sichtbare Rückmeldung bei Hover und Druck */
+.rx-k{transition:transform .08s,filter .12s}.rx-k:active{transform:scale(.92);filter:brightness(.9)}
+@media (hover:hover){.rx-k:hover{filter:brightness(1.1)}.kx-c:hover:not(:focus-visible){outline:3px solid rgb(0 0 0 / .35);outline-offset:-3px}}
+.kx-c{transition:filter .12s}.kx-c:active{filter:brightness(.85)}
+.abt-go{transition:transform .08s}.abt-go:active{transform:scale(.96)}
+/* Größere Tippflächen am Handy ohne Layout-Verschiebung: Logo-Link, „Über & Datenschutz“, Quellen-Link in Size It Up */
+@media (pointer:coarse){#homelink{padding-block:8px}#abtaucher .abt-q{width:44px!important;height:44px!important;min-width:44px!important}.w1foot a[data-w1info]{min-height:44px;box-sizing:border-box}.sz-fact a{padding:14px 4px;margin:0 -4px}}
+/* Startseite, Tagesrunde: Fokusring war weiß und auf dem hellen Creme-Hintergrund unsichtbar – jetzt wie die übrigen Startseiten-Karten (dunkel Säure-Grün, hell Glut-Orange) */
+.hb-rc:focus-visible b{outline:3px solid var(--a-acid,#d6f54c)!important;outline-offset:3px!important}
+html[data-ui="hell"] .hb-rc:focus-visible b{outline-color:var(--a-ember,#ff6b2c)!important}
+@media (prefers-reduced-motion:reduce){.fx-seg>button,.kx-seg>button,.rx-seg>button,.gd-seg>button,.qz-big,.rx-k,.kx-c,.abt-go{transition:none!important}.fx-seg>button:active,.kx-seg>button:active,.rx-seg>button:active,.gd-seg>button:active,.rx-k:active,.abt-go:active{transform:none}.qz-big:hover{translate:none}}`;
+    document.head.appendChild(st);
+  }
 })();
