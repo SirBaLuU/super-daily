@@ -1,0 +1,22 @@
+# Postet jeden Morgen die Super-Daily-Rätsel des Tages in einen Discord-Kanal (Webhook).
+# Einrichtung: GitHub → Settings → Secrets and variables → Actions → Secret DISCORD_WEBHOOK_URL (optional DISCORD_ROLE_ID).
+# Ohne Secret läuft der Job und macht nichts.
+name: Discord Daily
+on:
+  schedule:
+    - cron: "7 6 * * *"   # 06:07 UTC = 07:07 Wien (Winterzeit), 08:07 im Sommer
+  workflow_dispatch: {}    # zum Testen: Actions → Discord Daily → Run workflow
+permissions:
+  contents: read
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node .github/scripts/discord-daily.mjs
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          DISCORD_ROLE_ID: ${{ secrets.DISCORD_ROLE_ID }}
