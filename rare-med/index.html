@@ -43,6 +43,8 @@ main{flex:1;display:flex;flex-direction:column;position:relative}
 .needle.bob{animation:bob 2.6s ease-in-out infinite}@keyframes bob{50%{transform:translate(-50%,8px)}}
 .depthTag{position:absolute;left:14px;font:700 .95rem var(--mono);background:#071315;color:#fff;padding:5px 9px;border-radius:4px;transition:top 1.3s cubic-bezier(.3,.9,.2,1),opacity .3s;z-index:2;text-transform:uppercase}
 .pulse{animation:pulse 1.8s ease-in-out infinite}@keyframes pulse{50%{opacity:.55}}
+.flow{animation:flow 1.6s linear infinite}.flow.back{animation-duration:2.6s;animation-direction:reverse}@keyframes flow{to{stroke-dashoffset:-44}}   /* Blutfluss in Arterie und Vene */
+@media (prefers-reduced-motion:reduce){.flow{animation:none}}
 .drift{animation:drift 9s ease-in-out infinite}@keyframes drift{50%{transform:translateX(14px)}}
 .drift2{animation:drift 12s ease-in-out infinite reverse}
 .archive{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;padding:14px 16px;background:color-mix(in srgb,var(--bg) 70%,#000);position:relative;z-index:3}
@@ -208,8 +210,8 @@ function sceneSVG(){
   // Organ: Läppchen mit Zentralvene, Arterie und Vene
   s += band(102, 5, 2, 'url(#gO)');
   s += `<g>${Array.from({length:Math.ceil(W/94)}, (_,i) => { const x = 20 + i*94 + (i%2)*20, y = 124 + (i%2)*6; return `<path d="M${x},${y-14} l17,8 v16 l-17,8 l-17,-8 v-16z" fill="url(#gL)" stroke="#6E1C3B" stroke-width="1"/><circle cx="${x}" cy="${y}" r="2.6" fill="#5A1530"/>`; }).join('')}</g>`;
-  s += `<path class="pulse" d="M0,112 C${W/6},100 ${W/3},126 ${W/2},111 S${W*5/6},100 ${W},115" stroke="#7A0F22" stroke-width="9" fill="none" opacity=".9"/><path class="pulse" d="M0,112 C${W/6},100 ${W/3},126 ${W/2},111 S${W*5/6},100 ${W},115" stroke="#FF6B6B" stroke-width="5" fill="none"/>`;
-  s += `<path class="pulse" style="animation-delay:.9s" d="M0,142 C${W*.18},154 ${W*.35},130 ${W*.53},143 S${W*5/6},154 ${W},139" stroke="#2C2F8A" stroke-width="8" fill="none" opacity=".9"/><path class="pulse" style="animation-delay:.9s" d="M0,142 C${W*.18},154 ${W*.35},130 ${W*.53},143 S${W*5/6},154 ${W},139" stroke="#6C7BFF" stroke-width="4" fill="none"/>`;
+  s += `<path class="pulse" d="M0,112 C${W/6},100 ${W/3},126 ${W/2},111 S${W*5/6},100 ${W},115" stroke="#7A0F22" stroke-width="9" fill="none" opacity=".9"/><path class="pulse" d="M0,112 C${W/6},100 ${W/3},126 ${W/2},111 S${W*5/6},100 ${W},115" stroke="#FF6B6B" stroke-width="5" fill="none"/><path class="flow" d="M0,112 C${W/6},100 ${W/3},126 ${W/2},111 S${W*5/6},100 ${W},115" stroke="#FFD1D1" stroke-width="2" fill="none" stroke-dasharray="5 17" opacity=".55"/>`;
+  s += `<path class="pulse" style="animation-delay:.9s" d="M0,142 C${W*.18},154 ${W*.35},130 ${W*.53},143 S${W*5/6},154 ${W},139" stroke="#2C2F8A" stroke-width="8" fill="none" opacity=".9"/><path class="pulse" style="animation-delay:.9s" d="M0,142 C${W*.18},154 ${W*.35},130 ${W*.53},143 S${W*5/6},154 ${W},139" stroke="#6C7BFF" stroke-width="4" fill="none"/><path class="flow back" d="M0,142 C${W*.18},154 ${W*.35},130 ${W*.53},143 S${W*5/6},154 ${W},139" stroke="#C9D0FF" stroke-width="2" fill="none" stroke-dasharray="4 19" opacity=".5"/>`;
   // Zelle: Membran, Zytoplasma, Kern mit Kernkörperchen, Mitochondrien
   s += band(152, 4, 3, 'url(#gC)');
   s += `<g class="drift">${Array.from({length:Math.ceil(W/118)}, (_,i) => { const x = 60 + i*118, y = 172 + (i%3)*7, R = 15 + (i%2)*4; return `<ellipse cx="${x}" cy="${y}" rx="${R*1.25}" ry="${R}" fill="url(#gCe)" stroke="#4E5BD8" stroke-width="2"/><ellipse cx="${x+3}" cy="${y-1}" rx="${R*.48}" ry="${R*.42}" fill="url(#gN)"/><circle cx="${x+6}" cy="${y-3}" r="2.2" fill="#C7B8FF"/><path d="M${x-R*.95},${y+4} q4,-4 8,0 t8,0" stroke="#F08A86" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M${x+R*.55},${y+R*.55} q3,-3 6,0" stroke="#F08A86" stroke-width="2" fill="none" stroke-linecap="round"/>`; }).join('')}</g>`;
