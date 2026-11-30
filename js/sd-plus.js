@@ -302,4 +302,32 @@ html.hub-on[data-ui="hell"] .hbc:focus-visible,html.hub-on[data-ui="hell"] .hb-j
 .abt-water::after{background-image:radial-gradient(ellipse 38px 14px at 60% 30%,rgb(255 255 255 / .45),transparent 70%),radial-gradient(ellipse 26px 20px at 15% 80%,rgb(255 255 255 / .4),transparent 70%);background-size:150px 95px;animation:sdCau2 7s ease-in-out infinite alternate}
 @keyframes sdCau{to{transform:translate(48px,10px) skewX(-6deg)}}@keyframes sdCau2{to{transform:translate(-40px,-6px) skewX(5deg)}}
 @media (prefers-reduced-motion:reduce){.abt-water::before,.abt-water::after{animation:none}}`; document.head.appendChild(stC); }
+  // 30.11.: Startseite – Countdown bis zu den neuen Rätseln (Mitternacht, Ortszeit), wie bei NYT Games / Wordle
+  {
+    const W = { de: ['Neue Rätsel in', 'h', 'min'], en: ['New puzzles in', 'h', 'min'], es: ['Nuevos retos en', 'h', 'min'], bks: ['Nove zagonetke za', 'h', 'min'], zh: ['新谜题还有', '小时', '分钟'], ja: ['次のパズルまで', '時間', '分'] };
+    const st = document.createElement('style'); st.textContent = '.sd-cd{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:13px;font-weight:600;opacity:.85}.sd-cd svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2}.sd-cd b{font-variant-numeric:tabular-nums}'; document.head.appendChild(st);
+    const txt = () => { const l = (document.documentElement.lang || 'de').slice(0, 3).replace(/-.*/, ''), w = W[l] || W[l.slice(0, 2)] || W.en, n = new Date(), m = new Date(n); m.setHours(24, 0, 0, 0); const d = Math.max(0, m - n), h = Math.floor(d / 36e5), mi = Math.floor(d % 36e5 / 6e4); return `${w[0]} <b>${h} ${w[1]} ${String(mi).padStart(2, '0')} ${w[2]}</b>`; };
+    const put = () => { const hc = document.querySelector('.hb-hero .hb-hc'); if (!hc) return; let c = hc.querySelector('.sd-cd'); if (!c) { c = document.createElement('span'); c.className = 'sd-cd'; hc.appendChild(c); } const t = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg><span>' + txt() + '</span>'; if (c.dataset.t !== t) { c.dataset.t = t; c.innerHTML = t; } };   /* Vergleich über data-t: innerHTML wird vom Browser umformatiert, sonst Endlosschleife mit dem Observer */
+    new MutationObserver(() => requestAnimationFrame(put)).observe(document.body, { childList: true, subtree: true }); put(); setInterval(put, 30000);
+  }
+  // 30.11.: Kartenraster ohne Einzelkarte in der letzten Reihe (Tablet/kleiner Desktop): fehlende Plätze füllen, indem die ersten Karten doppelt breit werden
+  {
+    const st = document.createElement('style'); st.textContent = '#landing .hb-row.sd-fillrow{grid-auto-flow:dense}#landing .hb-row>.sd-fill{grid-column:span 2}#landing .hb-row>.sd-fill .hbc-art{aspect-ratio:auto;height:var(--sd-ah,auto)}#landing .hb-row>.sd-fill .hbc-art img{width:100%;height:100%;object-fit:cover}'; document.head.appendChild(st);
+    const span = c => { const m = /span (\d+)/.exec(getComputedStyle(c).gridColumnStart + ' ' + getComputedStyle(c).gridColumnEnd); return m ? +m[1] : 1; };
+    const fit = () => document.querySelectorAll('#landing .hb-row').forEach(g => {
+      const cs = getComputedStyle(g), items = [...g.children].filter(c => c.offsetParent !== null), n = cs.gridTemplateColumns.split(' ').length;
+      let want = [];
+      if (cs.display === 'grid' && n >= 2 && n !== items.length) {
+        const base = items.filter(c => !c.classList.contains('sd-fill')), used = base.reduce((a, c) => a + span(c), 0) + items.filter(c => c.classList.contains('sd-fill')).length, need = (n - used % n) % n;
+        const free = items.filter(c => c.classList.contains('sd-fill') || span(c) === 1); if (need && free.length >= need) want = free.slice(0, need);
+      }
+      const has = items.filter(c => c.classList.contains('sd-fill'));
+      const ref = items.find(c => !want.includes(c)), art = ref && ref.querySelector('.hbc-art'), ah = art ? Math.round(art.getBoundingClientRect().height) + 'px' : '';
+      if (ah && g.style.getPropertyValue('--sd-ah') !== ah) g.style.setProperty('--sd-ah', ah);
+      if (has.length === want.length && has.every((c, k) => c === want[k])) return;   // nichts ändern → keine Endlosschleife
+      has.forEach(c => c.classList.remove('sd-fill')); want.forEach(c => c.classList.add('sd-fill')); g.classList.toggle('sd-fillrow', want.length > 0);
+    });
+    let t; const later = () => { clearTimeout(t); t = setTimeout(fit, 120); };
+    addEventListener('resize', later); setInterval(fit, 1500); later();
+  }
 })();
