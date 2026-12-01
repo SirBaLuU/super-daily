@@ -213,12 +213,12 @@ function wpHelpHtml() {
 }
 function wpHintsHtml(P, shown, rv) {
   const n = rv ? P.h.length : shown, more = P.h.length - n;
-  return `<ol class="wp-hints">${P.h.slice(0, n).map((h, i) => i < n ? `<li class="wp-h${i >= shown ? " late" : ""}${i === shown - 1 && !rv && i >= WP_FREE ? " new" : ""}"><span class="wp-hi" aria-hidden="true">${h[0]}</span><span class="wp-ht"><small>${esc(h[1])}</small><span>${esc(h[2])}</span></span></li>` : "").join("")}${more > 0 ? `<li class="wp-h locked"><span class="wp-hi" aria-hidden="true">?</span><span class="wp-ht"><small>Verdeckt</small><span>${more === 1 ? "noch 1 Hinweis" : `noch <span>${more}</span> Hinweise`}</span></span></li>` : ""}</ol>`;
+  return `<ol class="wp-hints">${P.h.slice(0, n).map((h, i) => i < n ? `<li class="wp-h${i >= shown ? " late" : ""}${i === shown - 1 && !rv && i >= WP_FREE ? " new" : ""}"><span class="wp-hi" aria-hidden="true">${h[0]}</span><span class="wp-ht"><small>${esc(h[1])}</small><span>${esc(h[2])}</span></span></li>` : "").join("")}${more > 0 ? `<li class="wp-h locked"><span class="wp-hi" aria-hidden="true">?</span><span class="wp-ht"><small>Verdeckt</small><span>${more === 1 ? "noch 1 Hinweis" : `noch ${more} Hinweise`}</span></span></li>` : ""}</ol>`;
 }
 function wpDuelBar() {
   const r = LV.wp; if (!r || !WP.duel || r.seed !== WP.duel.seed) return "";
   const rk = wpRank(r), me = LV.t && LV.t.self;
-  return `<div class="wp-duel" id="wpduel" aria-live="polite"><b>1 gegen 1</b>${rk.map(([id, x], k) => `<span class="${id === me ? "me" : ""}${x.r >= 5 ? " fin" : ""}">${r.done ? (k === 0 ? "🏆 " : "") : ""}${esc(r.names[id] ? r.names[id][0] : "?")}${id === me ? " (du)" : ""} · <span>${fmt(x.p)}</span> P · ${x.r}/5</span>`).join("")}${r.done ? `<span class="wp-dwin">${esc(rk[0] && r.names[rk[0][0]] ? r.names[rk[0][0]][0] : "?")} gewinnt!</span>` : ""}</div>`;
+  return `<div class="wp-duel" id="wpduel" aria-live="polite"><b>1 gegen 1</b>${rk.map(([id, x], k) => `<span class="${id === me ? "me" : ""}${x.r >= 5 ? " fin" : ""}">${r.done ? (k === 0 ? "🏆 " : "") : ""}${esc(r.names[id] ? r.names[id][0] : "?")}${id === me ? " (du)" : ""} · <span>${fmt(x.p)}</span> P · ${x.r}/5</span>`).join("")}${r.done ? `<span class="wp-dwin">\u2063${esc(rk[0] && r.names[rk[0][0]] ? r.names[rk[0][0]][0] : "?")}\u2063 gewinnt!</span>` : ""}</div>`;
 }
 function wpRender() {
   if (api.homeFlag(true)) { if (WP.mode === "duel" && (!LV.wp || !WP.duel || WP.duel.st.done)) { WP.mode = "daily"; WP.duel = null; WP.rounds = null; wpNewRound(); } if (WP.view !== "play" && WP.view !== "archive" && WP.view !== "duel") WP.view = "play"; }
@@ -335,7 +335,7 @@ document.addEventListener("submit", e => {
   const f = e.target.closest && e.target.closest("[data-wpf]"); if (!f) return; e.preventDefault();
   const q = $("#wpjump"), out = $("#wpjr"), el = $("#wpmap"); if (!q || !el) return; WP.jump = q.value;
   const c = wpMatchCountry(q.value); if (!c) { if (out) out.textContent = "Kein eindeutiges Land gefunden"; return; }
-  const v = c.v; wpFit([[v[2], v[3]], [v[4], v[5]]], el); WP.vb.k /= 1.35; wpView(el); wpApply(); if (out) out.textContent = "Karte zeigt: " + v[0];
+  const v = c.v; wpFit([[v[2], v[3]], [v[4], v[5]]], el); WP.vb.k /= 1.35; wpView(el); wpApply(); if (out) out.textContent = "Karte zeigt: \u2063" + v[0] + "\u2063";
 });
 document.addEventListener("click", e => {
   const tb = e.target.closest("[data-wpb]"); if (tb) { if (tb.disabled) return; WPS().blitz = tb.dataset.wpb === "1" ? 1 : 0; save(); WP.t0 = 0; return render(false); }
