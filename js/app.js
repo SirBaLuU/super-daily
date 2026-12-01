@@ -5348,4 +5348,4 @@ window.__n3 = { maint: n3Maint, week: n3Week, cnt: n3Cnt, give: n3GiveHtml, shar
 window.__fx2 = { ftS, ftCtx, ftSync, ftShareLine, ftQuizOn };   // für Tests
 window.__dle = { wdTarget, SZ, RB, rbScore, szMake, I18N, LV: () => LV, ON: () => ON, liveEnter, lqQuestion, race: () => race,  qEncode, qDecode, nextAct, roundQs, QCATS, qState: () => qv, embedded, GAMES, dailyTarget, duelTarget, parseCode, dateStr, dayIndex, pool, imgOk: () => IMG_OK, showMascot };
 })();
-;(() => { try { const s = document.createElement("script"); s.src = new URL("js/sd-plus.js?v=1795730000", document.baseURI).href; s.defer = true; document.head.appendChild(s); } catch (e) {} })();   // 24.11. Cowork: Zusatzschicht (Animationen, neue Karten)
+;(() => { try { const s = document.createElement("script"); s.src = new URL("js/sd-plus.js?v=1795830000", document.baseURI).href; s.defer = true; document.head.appendChild(s); } catch (e) {} })();   // 24.11. Cowork: Zusatzschicht (Animationen, neue Karten)
