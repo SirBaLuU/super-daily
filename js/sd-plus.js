@@ -402,6 +402,10 @@ html.hub-on[data-ui="hell"] .hbc:focus-visible,html.hub-on[data-ui="hell"] .hb-j
   {
     const st = document.createElement('style'); st.id = 'sd-ui5';
     st.textContent = `
+/* Rechnix (schmale Handys): 10 Ziffern in einer Reihe waren nur 27 px breit – jetzt 2 Reihen à 5 (nur bei genug Höhe, sonst rutscht „Prüfen“ aus dem Bild) */
+@media (max-width:420px) and (min-height:800px){html:root #rechnix .rx-kb>div:first-child{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}html:root #rechnix .rx-kb>div:first-child>.rx-k{width:auto!important;min-width:0;flex:none}}
+/* Hinweis-Leiste: OK-Knopf war 24 px hoch – Trefferfläche auf 44 px vergrößert, Optik bleibt */
+.legal-ok{position:relative}.legal-ok::after{content:"";position:absolute;inset:-10px -6px}
 /* Reborder (Handy): gesperrte Abgabe-Leiste war zu 45 % durchsichtig – Inhalt schien durch. Leiste bleibt deckend, nur die Schrift wird blass */
 @media (max-width:700px){html:root #reborder:not([hidden]) .rb-submit:disabled{opacity:1!important;background:rgb(12 14 24 / .97)!important;color:rgb(232 237 244 / .45)!important;box-shadow:none!important;filter:none!important}}
 /* Tagesspiele mit fester Leiste (Handy): Platz für die Leiste nach der Fußzeile statt als leeres Loch über ihr */
