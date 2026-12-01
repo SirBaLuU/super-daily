@@ -167,7 +167,18 @@ function world(d) {
 /* 1.12.2026: Tiefenzonen sichtbar (Grenzlinie + Name), leuchtende Tiefsee-Teilchen, Meeresboden */
 function zoneDeco() {
   return ZONES.slice(1).map(z => `<span class="abt-zb" style="--m:${z[0]}"><i></i><b><span aria-hidden="true">${z[2]}</span> <span>${z[1]}</span> <small data-noi18n>${mU(z[0])}</small></b></span>`).join("")
+    + zoneScenery()
     + `<i class="abt-bio"></i><svg class="abt-floor" viewBox="0 0 400 200" preserveAspectRatio="none" focusable="false"><path class="f2" d="M0 22 q40 -20 90 -4 t110 -6 t100 10 t100 -12 V200 H0z"/><path class="f1" d="M0 34 q30 -12 70 -2 t90 4 t80 -10 t90 6 t70 -4 V200 H0z"/></svg>`;
+}
+/* Kulissen je Zone an den Rändern: Korallen, Kelp, Felsvorsprünge mit Schwämmen, Tiefsee-Wände mit Leuchtpunkten, enger Graben */
+function zoneScenery() {
+  const box = (m, h, cls, body) => `<svg class="abt-zs ${cls}" style="--m:${m};--h:${h}" viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false" aria-hidden="true">${body}</svg>`;
+  const reef = `<path d="M0 100 V70 q3 -10 6 -2 q2 -14 6 -4 q3 -8 5 2 q2 -6 4 4 V100z" fill="#ff8a7a" opacity=".9"/><path d="M0 100 V82 q4 -9 8 0 q3 -6 7 2 q4 -5 8 3 V100z" fill="#f45d8c" opacity=".92"/><path d="M100 100 V74 q-3 -12 -7 -2 q-2 -10 -6 0 q-3 -7 -6 3 V100z" fill="#ffb347" opacity=".88"/><path d="M100 100 V84 q-5 -8 -9 1 q-3 -5 -7 3 V100z" fill="#c86bfa" opacity=".9"/>`;
+  const kelp = [2, 6, 10, 15, 85, 90, 94, 98].map((x, i) => `<path class="abt-kelp" style="animation-delay:${-i * .8}s" d="M${x} 100 C${x - 4} 75 ${x + 4} 55 ${x - 2} 30 S${x + 3} 8 ${x} 0" stroke="${i % 2 ? "#2f9e5b" : "#3cb371"}" stroke-width="${i % 3 ? 3 : 4.2}" fill="none" opacity=".85" vector-effect="non-scaling-stroke"/>`).join("");
+  const ledge = `<path d="M0 0 H7 q5 20 2 35 q6 15 1 30 q5 20 -2 35 H0z" fill="#1d4a78" opacity=".9"/><path d="M100 0 H93 q-6 25 -1 40 q-6 18 0 32 q-4 16 1 28 H100z" fill="#1d4a78" opacity=".9"/><g fill="#ffcf6e" opacity=".9"><ellipse cx="8" cy="34" rx="1.6" ry="3"/><ellipse cx="9" cy="64" rx="1.2" ry="2.4"/><ellipse cx="92" cy="40" rx="1.5" ry="2.8"/></g>`;
+  const deep = `<path d="M0 0 H10 q-4 18 3 30 q-6 22 2 40 q-5 16 1 30 H0z" fill="#0f2848" stroke="#2c5d8a" stroke-width="1.5" vector-effect="non-scaling-stroke"/><path d="M100 0 H90 q5 20 -2 34 q5 20 -1 38 q4 15 -1 28 H100z" fill="#0f2848" stroke="#2c5d8a" stroke-width="1.5" vector-effect="non-scaling-stroke"/><g class="abt-glow" fill="#7dffe0">${[[6, 20], [9, 48], [4, 77], [94, 26], [92, 60], [95, 86]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="1.4" ry=".9"/>`).join("")}</g>`;
+  const trench = `<path d="M0 0 H14 q4 30 10 55 q4 25 14 45 H0z" fill="#081525"/><path d="M100 0 H86 q-5 30 -10 55 q-6 25 -14 45 H100z" fill="#081525"/><path d="M14 0 q4 30 10 55 q4 25 14 45" stroke="#1f4466" stroke-width="1.2" fill="none" vector-effect="non-scaling-stroke"/><path d="M86 0 q-5 30 -10 55 q-6 25 -14 45" stroke="#1f4466" stroke-width="1.2" fill="none" vector-effect="non-scaling-stroke"/>`;
+  return box(50, 70, "zs-reef", reef) + box(120, 140, "zs-kelp", kelp) + box(260, 200, "zs-ledge", ledge) + box(460, 240, "zs-deep", deep) + box(700, 300, "zs-trench", trench);
 }
 function diverHtml() {
   return `<span class="abt-dv${AB.react ? " " + AB.react : ""}" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#abt-s-diver"/></svg><i class="abt-bb"></i><i class="abt-bb"></i><i class="abt-bb"></i></span>`;

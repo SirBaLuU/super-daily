@@ -475,6 +475,10 @@ html[data-ui="hell"] .hb-rc:focus-visible b{outline-color:var(--a-ember,#ff6b2c)
 .abt-bio{position:absolute;left:0;right:0;top:calc(var(--sky) + 380 * var(--ppm));height:calc(640 * var(--ppm));pointer-events:none;background-image:radial-gradient(circle,rgb(120 255 225 / .95) 0 1.4px,transparent 3px),radial-gradient(circle,rgb(185 150 255 / .85) 0 1.2px,transparent 3px),radial-gradient(circle,rgb(255 230 140 / .7) 0 1px,transparent 2.5px);background-size:130px 170px,210px 150px,170px 230px;background-position:10px 20px,70px 90px,40px 10px;-webkit-mask:linear-gradient(transparent,#000 25%,#000);mask:linear-gradient(transparent,#000 25%,#000);animation:sdBio 6s ease-in-out infinite alternate}
 @keyframes sdBio{from{opacity:.45;background-position:10px 20px,70px 90px,40px 10px}to{opacity:1;background-position:22px 4px,58px 70px,52px -8px}}
 .abt-floor{position:absolute;left:0;width:100%;top:calc(var(--sky) + 975 * var(--ppm));height:calc(var(--H) + 40px);pointer-events:none}
+.abt-zs{position:absolute;left:0;width:100%;top:calc(var(--sky) + var(--m) * var(--ppm));height:calc(var(--h) * var(--ppm));pointer-events:none;overflow:visible}
+.abt-kelp{transform-box:fill-box;transform-origin:50% 100%;animation:sdKelp 6s ease-in-out infinite}@keyframes sdKelp{50%{transform:skewX(4deg)}}
+.abt-glow{filter:drop-shadow(0 0 3px #7dffe0)}.abt-glow ellipse{animation:sdGl 2.6s ease-in-out infinite}.abt-glow ellipse:nth-child(2n){animation-delay:-1.3s}@keyframes sdGl{50%{opacity:.25}}
+.abt-zb{z-index:2}
 .abt-floor .f2{fill:#0b2034}.abt-floor .f1{fill:#071624}
 .abt-water{box-shadow:inset 0 30px 40px -30px rgb(255 255 255 / .25)}
 @media (prefers-reduced-motion:reduce){.abt-rays,.abt-bio{animation:none!important}}`;

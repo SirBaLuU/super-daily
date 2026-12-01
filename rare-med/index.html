@@ -109,9 +109,47 @@ body.inf header{box-shadow:inset 0 -2px 0 var(--gold)}
 @media (max-width:560px){.hero{padding-top:40px}.inp{flex-direction:column}.btn{padding:13px 16px;font-size:.95rem}.tier{grid-template-columns:26px 80px 36px 1fr;gap:8px}.logo{font-size:1.1rem}.ib{width:32px}header{padding:10px 12px;gap:6px}.hico{gap:0}}
 
 
+
+
+/* Gewebe-Szene v4: große Schichten, Kamera taucht mit der Nadel ab, Ergebnis-Karte über der Szene, Rundgang auf der Startseite */
+.scene{height:var(--sh,380px)!important;--sky:130px!important}
+.scene .world{position:absolute;left:0;right:0;top:0;height:calc(var(--sky) + var(--wh));transform:translateY(calc(var(--cam,0px) * -1));transition:transform 1.6s cubic-bezier(.45,.05,.2,1)}
+.scene .world::before{content:"";position:absolute;left:0;right:0;top:calc(var(--sky) - 60px);height:160px;background:linear-gradient(transparent,color-mix(in srgb,var(--acc) 14%,transparent) 38%);pointer-events:none}
+.scene::before{display:none}
+.scene svg.tis{top:var(--sky)!important;bottom:auto!important;height:var(--wh)!important}
+.scene.tour .world{animation:tour 48s ease-in-out 2s infinite alternate}
+@keyframes tour{0%,5%{transform:translateY(0)}95%,100%{transform:translateY(calc((var(--sky) + var(--wh) - var(--sh,380px)) * -1))}}
+.needle{width:30px!important;top:calc(var(--sky) - 132px);transition:top 1.6s cubic-bezier(.45,.05,.2,1)!important}
+.needle.bob{animation:bob2 2.6s ease-in-out infinite}@keyframes bob2{50%{transform:translate(-50%,10px)}}
+.depthTag{left:calc(50% + 24px)!important;display:grid;gap:2px;padding:7px 11px!important;border-radius:10px!important;background:rgb(6 20 22 / .88)!important;border:1px solid rgb(255 255 255 / .18);transition:top 1.6s cubic-bezier(.45,.05,.2,1),opacity .3s!important;z-index:3!important}
+.depthTag b{font:700 .9rem var(--disp);text-transform:none;letter-spacing:0;color:#fff}.depthTag span{font:700 .78rem var(--mono);color:#FFE7A3}
+.ovl{position:absolute;left:0;right:0;top:14px;z-index:5;display:grid;justify-items:center;padding:0 14px;pointer-events:none}
+.ovl .reveal{width:100%;display:grid;justify-items:center}
+.ovl .rcard{pointer-events:auto;background:color-mix(in srgb,var(--panel) 82%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.rvtop{padding-bottom:12px!important;flex:none}
+.rvtop + .scene{margin-top:0!important}
+.ruler{position:absolute;left:12px;top:var(--sky);height:var(--wh);width:2px;background:linear-gradient(rgb(255 255 255 / .7),rgb(255 255 255 / .35));z-index:2;border-radius:1px}
+.ruler i{position:absolute;left:-5px;width:12px;height:2px;background:#fff;border-radius:1px}
+.lg{font-size:.78rem!important;padding:5px 11px 5px 6px!important}.lg i{width:12px!important;height:12px!important}
+@media (max-width:560px){.depthTag{left:auto!important;right:calc(50% + 24px)}.ovl .more,.ovl .src{display:none}.ovl .rcard{padding:14px;gap:5px}.ovl .layerName{font-size:1.75rem}.lg{font-size:.66rem!important}}
+/* Gewebe-Szene v3: Animationen */
+.scene svg.tis{overflow:visible}
+.hair{animation:hairsw 4.5s ease-in-out infinite}@keyframes hairsw{50%{transform:rotate(5deg)}}
+.drop{transform-box:fill-box;animation:drop 6s ease-in infinite}@keyframes drop{0%,55%{transform:scale(0);opacity:0}70%{transform:scale(1);opacity:1}90%{transform:scale(1.25) translateY(-2px);opacity:.9}100%{transform:scale(.2) translateY(-6px);opacity:0}}
+.mrow{transform-box:fill-box;transform-origin:center;animation:mcon 3.4s ease-in-out infinite}@keyframes mcon{40%{transform:scaleX(.985) scaleY(1.04)}}
+.art-w{animation:artw 1.05s ease-in-out infinite}@keyframes artw{12%{stroke-width:11}}
+.art-l{animation:artl 1.05s ease-in-out infinite}@keyframes artl{12%{stroke-width:7.2}}
+.cap{animation:capf 1.6s linear infinite}@keyframes capf{to{stroke-dashoffset:-10}}
+.cel{transform-box:fill-box;transform-origin:center;animation:celw 5.5s ease-in-out infinite}@keyframes celw{50%{transform:scale(1.03,.97)}}
+.ves{transform-box:fill-box;animation:ves 4s ease-in-out infinite alternate}.ves.v2{animation-duration:5.2s}@keyframes ves{to{transform:translate(5px,-3px)}}
+.helix{animation:helix 6s linear infinite}@keyframes helix{to{transform:translateX(-72px)}}
+.tipfx{position:absolute;left:50%;width:0;height:0;z-index:2;pointer-events:none}
+.tipfx::before,.tipfx::after{content:"";position:absolute;left:-14px;top:-14px;width:28px;height:28px;border-radius:50%;border:3px solid var(--c,#fff);opacity:0}
+.tipfx.go::before{animation:tip 1.1s ease-out both}.tipfx.go::after{animation:tip 1.1s ease-out .2s both}
+@keyframes tip{0%{transform:scale(.2);opacity:1}100%{transform:scale(3.4);opacity:0;border-width:1px}}
 /* Gewebe-Szene v2 */
 .scene{--sh:calc(var(--sky) + clamp(190px,30vh,290px));box-shadow:inset 0 14px 24px -14px rgb(0 0 0 / .5)}
-.scene::before{content:"";position:absolute;left:0;right:0;top:calc(var(--sky) - 30px);height:30px;background:linear-gradient(transparent,color-mix(in srgb,var(--acc) 12%,transparent));pointer-events:none}
+.scene::before{content:"";position:absolute;left:0;right:0;top:calc(var(--sky) - 40px);height:64px;background:linear-gradient(transparent,color-mix(in srgb,var(--acc) 12%,transparent) 62%);pointer-events:none}
 .scene .hl{transition:opacity .5s}
 .scene[data-hit="0"] .hl[data-l="0"],.scene[data-hit="1"] .hl[data-l="1"],.scene[data-hit="2"] .hl[data-l="2"],.scene[data-hit="3"] .hl[data-l="3"],.scene[data-hit="4"] .hl[data-l="4"]{opacity:.16;animation:hlp 1.6s ease-in-out infinite}
 @keyframes hlp{50%{opacity:.06}}
@@ -241,78 +279,189 @@ function bumpStreak(){
 }
 
 /* Gewebe-Szene (eigene Vektorgrafik) */
-function sceneSVG(){
-  // 30.11.: realistischere Gewebe-Schichten (Histologie-Stil): Oberhaut mit Hornschicht und Haarwurzeln, quergestreifte Muskelfasern, Organgewebe mit Läppchen und Gefäßen, Zellen mit Kern und Mitochondrien, DNA-Doppelhelix mit Basenpaaren
-  const W = Math.round(Math.min(1300, Math.max(420, innerWidth * .85))), wave = (y, a, ph, n = 25) => Array.from({length:n}, (_,i) => `${(i*W/(n-1)).toFixed(0)},${(y + Math.sin(i*.9+ph)*a).toFixed(1)}`).join(' L');
-  const band = (y, a, ph, fill) => `<path d="M0,${y} L${wave(y, a, ph)} L${W},260 L0,260Z" fill="${fill}"/>`;
-  let r = 7, rnd = () => (r = (r * 9301 + 49297) % 233280) / 233280;   // fester Zufall, damit das Bild jeden Tag gleich aussieht
-  let s = `<svg class="tis" viewBox="0 0 ${W} 260" preserveAspectRatio="none" aria-hidden="true"><defs>
-<linearGradient id="gS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9B996"/><stop offset=".25" stop-color="#F3CFB0"/><stop offset="1" stop-color="#E2A886"/></linearGradient>
-<linearGradient id="gM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C94D4D"/><stop offset="1" stop-color="#9E3238"/></linearGradient>
-<pattern id="pM" width="7" height="10" patternUnits="userSpaceOnUse"><rect width="7" height="10" fill="none"/><path d="M1 0v10" stroke="#7A1F2A" stroke-width="1.6" opacity=".45"/><path d="M4.5 0v10" stroke="#F08A86" stroke-width="1" opacity=".35"/></pattern>
-<linearGradient id="gO" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A63452"/><stop offset="1" stop-color="#7E2343"/></linearGradient>
-<radialGradient id="gL" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#C9506E"/><stop offset=".7" stop-color="#A63452"/><stop offset="1" stop-color="#86284A"/></radialGradient>
-<linearGradient id="gC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6F7FEA"/><stop offset="1" stop-color="#5162D2"/></linearGradient>
-<radialGradient id="gCe" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#C9D0FF"/><stop offset=".75" stop-color="#9AA6FF"/><stop offset="1" stop-color="#7F8CF0"/></radialGradient>
-<radialGradient id="gN" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#6B52C8"/><stop offset="1" stop-color="#3E2C8F"/></radialGradient>
-<linearGradient id="gD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2FAE97"/><stop offset="1" stop-color="#16705F"/></linearGradient></defs>`;
-  // Haut: Hornschicht, Oberhaut mit Zellreihen, Haarwurzeln mit Talgdrüse
-  s += band(6, 7, 0, 'url(#gS)') + `<path d="M0,6 L${wave(6, 7, 0)}" stroke="#C98F6C" stroke-width="2.5" fill="none" opacity=".8"/><path d="M0,14 L${wave(14, 6, .4)}" stroke="#D9A07E" stroke-width="1.2" fill="none" opacity=".55"/>`;
-  s += `<g fill="#D39A78" opacity=".45">${Array.from({length:Math.round(W*.075)}, () => `<ellipse cx="${(rnd()*W).toFixed(0)}" cy="${(20 + rnd()*22).toFixed(0)}" rx="${(3 + rnd()*3).toFixed(1)}" ry="1.6"/>`).join('')}</g>`;
-  for (let i = 0; i < Math.ceil(W/135); i++){ const x = 70 + i*135; s += `<path d="M${x},2 q5,24 -2,58" stroke="#4A2E22" stroke-width="2.6" fill="none"/><path d="M${x-7},40 q6,26 2,30 q6,-4 10,-30" fill="#E8B48F" stroke="#B9805F" stroke-width="1"/><ellipse cx="${x+12}" cy="40" rx="6" ry="4" fill="#F5D68A" opacity=".8"/>`; }
-  // Muskel: Faszie + quergestreifte Faserbündel
-  s += band(52, 5, 1, 'url(#gM)') + `<path d="M0,52 L${wave(52, 5, 1)}" stroke="#F4D9D3" stroke-width="2.2" fill="none" opacity=".75"/>`;
-  for (let row = 0; row < 4; row++){ let x = -40 - rnd()*60; while (x < W){ const L = 90 + rnd()*90, h = 7 + rnd()*3, y = 58 + row*9.5 + rnd()*2; s += `<path d="M${x.toFixed(0)},${(y+h/2).toFixed(1)} C${(x+L*.15).toFixed(0)},${y.toFixed(1)} ${(x+L*.85).toFixed(0)},${y.toFixed(1)} ${(x+L).toFixed(0)},${(y+h/2).toFixed(1)} C${(x+L*.85).toFixed(0)},${(y+h).toFixed(1)} ${(x+L*.15).toFixed(0)},${(y+h).toFixed(1)} ${x.toFixed(0)},${(y+h/2).toFixed(1)}Z" fill="url(#pM)" stroke="#8A2A31" stroke-width=".7" opacity=".95"/>`; x += L * (.72 + rnd()*.2); } }
-  // Organ: Läppchen mit Zentralvene, Arterie und Vene
-  s += band(102, 5, 2, 'url(#gO)');
-  s += `<g>${Array.from({length:Math.ceil(W/94)}, (_,i) => { const x = 20 + i*94 + (i%2)*20, y = 124 + (i%2)*6; return `<path d="M${x},${y-14} l17,8 v16 l-17,8 l-17,-8 v-16z" fill="url(#gL)" stroke="#6E1C3B" stroke-width="1"/><circle cx="${x}" cy="${y}" r="2.6" fill="#5A1530"/>`; }).join('')}</g>`;
-  s += `<path class="pulse" d="M0,112 C${W/6},100 ${W/3},126 ${W/2},111 S${W*5/6},100 ${W},115" stroke="#7A0F22" stroke-width="9" fill="none" opacity=".9"/><path class="pulse" d="M0,112 C${W/6},100 ${W/3},126 ${W/2},111 S${W*5/6},100 ${W},115" stroke="#FF6B6B" stroke-width="5" fill="none"/><path class="flow" d="M0,112 C${W/6},100 ${W/3},126 ${W/2},111 S${W*5/6},100 ${W},115" stroke="#FFD1D1" stroke-width="2" fill="none" stroke-dasharray="5 17" opacity=".55"/>`;
-  s += `<path class="pulse" style="animation-delay:.9s" d="M0,142 C${W*.18},154 ${W*.35},130 ${W*.53},143 S${W*5/6},154 ${W},139" stroke="#2C2F8A" stroke-width="8" fill="none" opacity=".9"/><path class="pulse" style="animation-delay:.9s" d="M0,142 C${W*.18},154 ${W*.35},130 ${W*.53},143 S${W*5/6},154 ${W},139" stroke="#6C7BFF" stroke-width="4" fill="none"/><path class="flow back" d="M0,142 C${W*.18},154 ${W*.35},130 ${W*.53},143 S${W*5/6},154 ${W},139" stroke="#C9D0FF" stroke-width="2" fill="none" stroke-dasharray="4 19" opacity=".5"/>`;
-  // Zelle: Membran, Zytoplasma, Kern mit Kernkörperchen, Mitochondrien
-  s += band(152, 4, 3, 'url(#gC)');
-  s += `<g class="drift">${Array.from({length:Math.ceil(W/118)}, (_,i) => { const x = 60 + i*118, y = 172 + (i%3)*7, R = 15 + (i%2)*4; return `<ellipse cx="${x}" cy="${y}" rx="${R*1.25}" ry="${R}" fill="url(#gCe)" stroke="#4E5BD8" stroke-width="2"/><ellipse cx="${x+3}" cy="${y-1}" rx="${R*.48}" ry="${R*.42}" fill="url(#gN)"/><circle cx="${x+6}" cy="${y-3}" r="2.2" fill="#C7B8FF"/><path d="M${x-R*.95},${y+4} q4,-4 8,0 t8,0" stroke="#F08A86" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M${x+R*.55},${y+R*.55} q3,-3 6,0" stroke="#F08A86" stroke-width="2" fill="none" stroke-linecap="round"/>`; }).join('')}</g>`;
-  // DNA: Doppelhelix mit farbigen Basenpaaren
-  s += band(204, 4, 4, 'url(#gD)');
-  s += `<g class="drift2">${Array.from({length:Math.ceil(W/200)}, (_,i) => { const x = 40 + i*200; let rungs = ''; for (let k = 1; k < 10; k++){ const xx = x + k*10, a = Math.sin(k/10*Math.PI*2), y1 = 225 - a*10, y2 = 225 + a*10, col = ['#F5C25B','#FF8A8A','#8FD3FF','#C3F07A'][k%4]; rungs += `<path d="M${xx},${y1.toFixed(1)} V${y2.toFixed(1)}" stroke="${col}" stroke-width="2.4" opacity=".9"/>`; } return rungs + `<path d="M${x},215 C${x+25},205 ${x+25},245 ${x+50},235 S${x+75},205 ${x+100},215" stroke="#E8FFF9" stroke-width="3.2" fill="none"/><path d="M${x},235 C${x+25},245 ${x+25},205 ${x+50},215 S${x+75},245 ${x+100},235" stroke="#0B4A40" stroke-width="3.2" fill="none"/>`; }).join('')}</g>${sceneFX(W, wave)}</svg>`;
-  return s + `<svg class="needle bob" id="nd" viewBox="0 0 26 120" aria-hidden="true"><rect x="3" y="0" width="20" height="12" rx="2" fill="var(--acc)"/><rect x="9" y="12" width="8" height="10" fill="#C9D6D4"/><path d="M11 22h4v86l-2 10-2-10z" fill="#DCE6E4"/><path d="M13 22v94" stroke="#93A5A2" stroke-width="1"/></svg><span class="depthTag" id="dt" style="opacity:0"></span>` + legendHTML();
-}
+/* Gewebe-Szene v3 (1.12.2026): unverzerrt (Breite passend zur Höhe), echte Histologie-Details.
+   Haut: Hornschicht, Stachelzellschicht, Basalzellen, Papillen mit Kapillarschlingen und Tastkörperchen, Haare mit Wurzel, Talg- und Schweißdrüsen.
+   Muskel: Faszie, quergestreifte Fasern mit Kernen, Kapillaren, leichtes Zusammenziehen.
+   Organ: Leberläppchen mit Zentralvene, Sinusoiden und Portalfeldern, pulsierende Arterie, Vene mit Klappen, Kapillaren, fließende Blutzellen.
+   Zelle: Doppelmembran, Kern mit Poren und Kernkörperchen, ER, Golgi, Mitochondrien mit Cristae, Ribosomen, Bläschen.
+   DNA: drehende Doppelhelix mit Basenpaaren und Phosphat-Rückgrat, Chromatin im Hintergrund. */
 const BAND_Y = [24, 72, 124, 175, 230];
-/* 1.12.2026: lebendigere Gewebe-Grafik – Tiefen-Schatten, leuchtende Schichtgrenzen, fließende Blutkörperchen,
-   schwebende Teilchen, Lichtkegel von oben, hervorgehobene Treffer-Schicht und Legende rechts */
-function sceneFX(W, wave){
-  const RMo = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const art = `M0,112 C${W/6},100 ${W/3},126 ${W/2},111 S${W*5/6},100 ${W},115`, vein = `M0,142 C${W*.18},154 ${W*.35},130 ${W*.53},143 S${W*5/6},154 ${W},139`;
-  let r = 3, rnd = () => (r = (r * 9301 + 49297) % 233280) / 233280;
-  let o = `<defs><linearGradient id="gSh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".45" stop-color="#000" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></linearGradient>
-<radialGradient id="gBeam" cx=".5" cy="0" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-<filter id="fGlow" x="-10%" y="-200%" width="120%" height="500%"><feGaussianBlur stdDeviation="2.2"/></filter></defs>`;
-  // Tiefen-Schatten und Lichtkegel
-  o += `<rect width="${W}" height="260" fill="url(#gSh)"/><ellipse cx="${W/2}" cy="0" rx="${W*.32}" ry="230" fill="url(#gBeam)"/>`;
-  // leuchtende Schichtgrenzen
-  [[52,5,1,'#FFE3D6'],[102,5,2,'#FF9AB0'],[152,4,3,'#B9C3FF'],[204,4,4,'#9BFFE8']].forEach(([y,a,ph,c]) => { o += `<path d="M0,${y} L${wave(y, a, ph)}" stroke="${c}" stroke-width="3" fill="none" opacity=".55" filter="url(#fGlow)"/>`; });
-  // Treffer-Hervorhebung je Schicht
-  [[0,6,52],[1,52,102],[2,102,152],[3,152,204],[4,204,260]].forEach(([i,y0,y1]) => { o += `<rect class="hl" data-l="${i}" x="0" y="${y0}" width="${W}" height="${y1-y0}" fill="#fff" opacity="0"/>`; });
-  if (!RMo){
-    // rote Blutkörperchen in der Arterie, blaue in der Vene
-    for (let k = 0; k < Math.ceil(W/160); k++){ const d = (6 + rnd()*3).toFixed(1), b = (-rnd()*9).toFixed(1);
-      o += `<ellipse rx="4.2" ry="2.6" fill="#FF5C6C" stroke="#9E1B2E" stroke-width=".8"><animateMotion dur="${d}s" begin="${b}s" repeatCount="indefinite" path="${art}" rotate="auto"/></ellipse>`;
-      o += `<ellipse rx="3.6" ry="2.3" fill="#5C6CFF" stroke="#232A8A" stroke-width=".8" opacity=".9"><animateMotion dur="${(+d*1.6).toFixed(1)}s" begin="${b}s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear" path="${vein}" rotate="auto"/></ellipse>`; }
-    // schwebende Teilchen (Zellplasma und DNA-Funken)
-    for (let k = 0; k < Math.ceil(W/45); k++){ const x = (rnd()*W).toFixed(0), y = (160 + rnd()*95).toFixed(0), d = (4 + rnd()*5).toFixed(1);
-      o += `<circle cx="${x}" cy="${y}" r="${(1 + rnd()*1.6).toFixed(1)}" fill="${y > 205 ? '#DFFFF6' : '#E3E7FF'}" opacity="0"><animate attributeName="opacity" values="0;.85;0" dur="${d}s" begin="${(-rnd()*8).toFixed(1)}s" repeatCount="indefinite"/><animate attributeName="cy" values="${y};${y-10}" dur="${d}s" begin="${(-rnd()*8).toFixed(1)}s" repeatCount="indefinite"/></circle>`; }
-  }
-  return o;
-}
-function legendHTML(){ return `<div class="legend" aria-hidden="true">${LAY.map((l,i) => `<span class="lg" data-l="${i}" style="top:calc(var(--sky) * ${(1 - BAND_Y[i]/260).toFixed(3)} + ${(BAND_Y[i]/260*100).toFixed(1)}% - 11px)"><i style="background:${l.c}"></i>${l.n[L]}<b>${l.p}</b></span>`).join('')}</div>`; }
+const SCN = { top:[6,2.6,0], b1:[52,4,1], b2:[102,4,2], b3:[152,4,3], b4:[204,3,4] };
+function scenePts(W, y, a, ph, n){ return Array.from({length:n+1}, (_,i) => [i*W/n, y + Math.sin(i*.9+ph)*a + Math.sin(i*.41+ph*1.7)*a*.45]); }
+function smoothD(P, move = true){ const f = v => v.toFixed(1); let d = move ? `M${f(P[0][0])},${f(P[0][1])}` : ''; for (let i = 0; i < P.length-1; i++){ const p0 = P[i-1] || P[i], p1 = P[i], p2 = P[i+1], p3 = P[i+2] || p2; d += ` C${f(p1[0]+(p2[0]-p0[0])/6)},${f(p1[1]+(p2[1]-p0[1])/6)} ${f(p2[0]-(p3[0]-p1[0])/6)},${f(p2[1]-(p3[1]-p1[1])/6)} ${f(p2[0])},${f(p2[1])}`; } return d; }
+function sceneDims(){ const LH = Math.round(Math.max(210, Math.min(320, innerHeight * .34))), WH = Math.round(LH * 5.2); return { LH, WH, W: Math.max(40, Math.round(260 * Math.max(320, innerWidth) / WH)) }; }
+function sceneSVG(){
+  const W = sceneDims().W, RMo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  const n = Math.max(12, Math.round(W / 55)), PC = {};
+  const P = k => PC[k] || (PC[k] = scenePts(W, SCN[k][0], SCN[k][1], SCN[k][2], n));
+  const D = k => smoothD(P(k));
+  const eY = (k, x) => { const Q = P(k), st = W / n, i = Math.min(n-1, Math.max(0, Math.floor(x / st))), t = (x - Q[i][0]) / st; return Q[i][1] + (Q[i+1][1] - Q[i][1]) * t; };
+  const region = k => `${D(k)} L${W},262 L0,262Z`;
+  const f1 = v => v.toFixed(1);
+  const TAU = Math.PI * 2;
+  let s = `<svg class="tis" viewBox="0 0 ${W} 260" preserveAspectRatio="none" aria-hidden="true"><defs>
+<linearGradient id="gEp" gradientUnits="userSpaceOnUse" x1="0" y1="2" x2="0" y2="30"><stop offset="0" stop-color="#FFEBDA"/><stop offset=".2" stop-color="#F6D2B5"/><stop offset=".7" stop-color="#EDBA97"/><stop offset="1" stop-color="#D99673"/></linearGradient>
+<linearGradient id="gDe" gradientUnits="userSpaceOnUse" x1="0" y1="18" x2="0" y2="56"><stop offset="0" stop-color="#F0AE99"/><stop offset="1" stop-color="#D47F72"/></linearGradient>
+<pattern id="pCor" width="14" height="2.6" patternUnits="userSpaceOnUse"><path d="M0 2 q3.5 -1.6 7 0 q3.5 -1.6 7 0" stroke="#D9A887" stroke-width=".6" fill="none" opacity=".8"/></pattern>
+<pattern id="pSpi" width="9" height="10" patternUnits="userSpaceOnUse" patternTransform="scale(.62)"><path d="M.6 2.5 L2.6 .4 H6.4 L8.4 2.5 L6.4 4.6 H2.6Z M5.1 7.5 L7.1 5.4 H10.9 L12.9 7.5 L10.9 9.6 H7.1Z M-3.9 7.5 L-1.9 5.4 H1.9 L3.9 7.5 L1.9 9.6 H-1.9Z" fill="#F3CBAA" stroke="#D69C79" stroke-width=".45"/><circle cx="4.5" cy="2.5" r=".85" fill="#B06D52" opacity=".6"/><circle cx="0" cy="7.5" r=".85" fill="#B06D52" opacity=".6"/><circle cx="9" cy="7.5" r=".85" fill="#B06D52" opacity=".6"/></pattern>
+<pattern id="pCol" width="28" height="7" patternUnits="userSpaceOnUse" patternTransform="scale(.7)"><path d="M0 3.5 q7 -2.6 14 0 t14 0" stroke="#F7C2B1" stroke-width=".7" fill="none" opacity=".55"/><path d="M-6 6.5 q7 -2 14 0 t14 0 t14 0" stroke="#C86E62" stroke-width=".5" fill="none" opacity=".4"/></pattern>
+<radialGradient id="gFat" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#FFF1BC"/><stop offset=".6" stop-color="#F6CF62"/><stop offset="1" stop-color="#E2A83E"/></radialGradient>
+<linearGradient id="gMf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8797B"/><stop offset=".35" stop-color="#D25058"/><stop offset="1" stop-color="#97283A"/></linearGradient>
+<pattern id="pStr" width="3.4" height="10" patternUnits="userSpaceOnUse"><rect width="1.3" height="10" fill="#6E1726" opacity=".42"/><rect x="2.2" width=".5" height="10" fill="#FFC2C2" opacity=".35"/></pattern>
+<linearGradient id="gOr" gradientUnits="userSpaceOnUse" x1="0" y1="98" x2="0" y2="156"><stop offset="0" stop-color="#9E2F4F"/><stop offset="1" stop-color="#6A1A39"/></linearGradient>
+<radialGradient id="gLob" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#D2607C"/><stop offset=".7" stop-color="#A83B5A"/><stop offset="1" stop-color="#83244A"/></radialGradient>
+<linearGradient id="gCe2" gradientUnits="userSpaceOnUse" x1="0" y1="148" x2="0" y2="208"><stop offset="0" stop-color="#6372E6"/><stop offset="1" stop-color="#3D47B4"/></linearGradient>
+<pattern id="pEcm" width="40" height="12" patternUnits="userSpaceOnUse"><path d="M0 6 q10 -5 20 0 t20 0" stroke="#A9B2FF" stroke-width=".5" fill="none" opacity=".3"/><path d="M-10 11 q10 -4 20 0 t20 0 t20 0" stroke="#2C3598" stroke-width=".5" fill="none" opacity=".35"/></pattern>
+<radialGradient id="gCy" cx=".42" cy=".38" r=".75"><stop offset="0" stop-color="#E2E6FF"/><stop offset=".7" stop-color="#B3BCFF"/><stop offset="1" stop-color="#8E99F6"/></radialGradient>
+<radialGradient id="gNu" cx=".38" cy=".35" r=".75"><stop offset="0" stop-color="#8F70E6"/><stop offset="1" stop-color="#4A2F9A"/></radialGradient>
+<linearGradient id="gDn" gradientUnits="userSpaceOnUse" x1="0" y1="200" x2="0" y2="262"><stop offset="0" stop-color="#1E957F"/><stop offset="1" stop-color="#0A4239"/></linearGradient>
+<linearGradient id="gSh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".5" stop-color="#000" stop-opacity=".06"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></linearGradient>
+<radialGradient id="gBeam" cx=".5" cy="0" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<filter id="fGlow" x="-10%" y="-200%" width="120%" height="500%"><feGaussianBlur stdDeviation="2"/></filter>
+<clipPath id="cSk"><path d="${region('top')}"/></clipPath><clipPath id="cMu"><path d="${region('b1')}"/></clipPath><clipPath id="cOr"><path d="${region('b2')}"/></clipPath><clipPath id="cCe"><path d="${region('b3')}"/></clipPath><clipPath id="cDn"><path d="${region('b4')}"/></clipPath></defs>`;
 
-function plunge(tr){
-  const sc = $('.scene'), nd = $('#nd'), dt = $('#dt'); if (!sc || !nd) return;
-  const SKY = 96, H = sc.clientHeight - SKY; nd.classList.remove('bob');
-  setTimeout(() => { sc.dataset.hit = tr; }, tr < 0 ? 0 : 1150);
-  if (tr < 0){ nd.style.top = '-130px'; return; }
-  const yTip = SKY + BAND_Y[tr] / 260 * H;
-  nd.style.top = (yTip - nd.clientHeight * .97) + 'px';
-  dt.style.opacity = 1; dt.style.top = Math.max(4, yTip - 16) + 'px'; dt.textContent = `${LAY[tr].n[L]} ${LAY[tr].p}`;
+  /* ---------- Haut ---------- */
+  s += `<path d="${region('top')}" fill="url(#gEp)"/><g clip-path="url(#cSk)"><rect x="0" y="9" width="${W}" height="18" fill="url(#pSpi)" opacity=".85"/><rect x="0" y="0" width="${W}" height="10" fill="url(#pCor)"/></g>`;
+  // Grenze Oberhaut/Lederhaut mit Papillen
+  const pw = 15, np = Math.ceil(W / pw) + 1, yv = Array.from({length:np+1}, (_,i) => 27 + Math.sin(i*.55)*1.6 + Math.sin(i*.17)*1.2), peaks = [];
+  let dej = `M0,${f1(yv[0])}`;
+  for (let i = 0; i < np; i++){ const x0 = i*pw, xm = x0 + pw/2, x1 = x0 + pw, pk = Math.min(yv[i], yv[i+1]) - 6.5 - rnd()*3; peaks.push([xm, pk, (yv[i]+yv[i+1])/2]);
+    dej += ` C${f1(x0+pw*.18)},${f1(yv[i])} ${f1(xm-pw*.32)},${f1(pk)} ${f1(xm)},${f1(pk)} C${f1(xm+pw*.32)},${f1(pk)} ${f1(x1-pw*.18)},${f1(yv[i+1])} ${f1(x1)},${f1(yv[i+1])}`; }
+  s += `<g clip-path="url(#cSk)"><path d="${dej} L${W},262 L0,262Z" fill="url(#gDe)"/><path d="${dej} L${W},262 L0,262Z" fill="url(#pCol)"/>
+<path d="${dej}" stroke="#A3624A" stroke-width="3.6" fill="none" stroke-dasharray="1.6 1.1" opacity=".55" transform="translate(0,-2.1)"/><path d="${dej}" stroke="#F7CDB8" stroke-width=".7" fill="none" opacity=".7"/>`;
+  peaks.forEach(([x, pk, yb], i) => {
+    if (i % 2 === 0) s += `<path d="M${f1(x-2.2)},${f1(yb+5)} C${f1(x-2.4)},${f1(pk+.8)} ${f1(x+2.4)},${f1(pk+.8)} ${f1(x+2.2)},${f1(yb+5)}" stroke="#D3283C" stroke-width="1" fill="none" opacity=".6"/><path d="M${f1(x+1.2)},${f1(pk+2)} C${f1(x+2.4)},${f1(pk+3)} ${f1(x+2.2)},${f1(yb+3)} ${f1(x+2.2)},${f1(yb+5)}" stroke="#7A3C8C" stroke-width=".9" fill="none" opacity=".5"/>`;
+    else if (i % 5 === 1) s += `<ellipse cx="${f1(x)}" cy="${f1(pk+3.2)}" rx="1.5" ry="2.6" fill="#FFF1DC" stroke="#DDAE8B" stroke-width=".5"/><path d="M${f1(x-.8)},${f1(pk+2.4)} h1.6 M${f1(x-.8)},${f1(pk+3.4)} h1.6 M${f1(x-.8)},${f1(pk+4.4)} h1.6" stroke="#D9A887" stroke-width=".35"/>`;
+  });
+  // Unterhautfett: dicht gepackte Fettzellen mit Bindegewebs-Septen und kleinen Gefäßen
+  s += `<path d="M0,40 ${Array.from({length:Math.ceil(W/6)+1}, (_,i) => `L${i*6},${f1(40 + Math.sin(i*1.1)*.9)}`).join(' ')} L${W},60 L0,60Z" fill="#D9A647"/>`;
+  for (let row = 0; row < 3; row++) for (let x = (row % 2) * 3.4 - 4; x < W + 6; x += 6.4 + rnd()*1.1){ const y = 43 + row*4.8 + (rnd()-.5)*1.1, r = 2.9 + rnd()*.8;
+    s += `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="url(#gFat)" stroke="#B98232" stroke-width=".4"/><circle cx="${f1(x - r*.35)}" cy="${f1(y - r*.4)}" r="${f1(r*.28)}" fill="#FFF8DA" opacity=".6"/>`; }
+  for (let x = 20 + rnd()*10; x < W; x += 40 + rnd()*20) s += `<path d="M${f1(x)},40.5 C${f1(x+3)},44 ${f1(x-3)},47 ${f1(x+1)},52" stroke="#C0283A" stroke-width=".7" fill="none" opacity=".75"/>`;
+  { const N = Math.max(8, Math.round(W / 10)), dv = (y0, amp, ph) => smoothD(Array.from({length:N+1}, (_,i) => [i*W/N, y0 + amp*Math.sin(i*.8+ph)])), da = dv(33.6, 1.1, .3), dw = dv(35.9, 1, 1.9);
+    s += `<path d="${dw}" stroke="#2F3496" stroke-width="2.5" fill="none"/><path d="${dw}" stroke="#7C84F5" stroke-width=".45" fill="none" opacity=".8" transform="translate(0,-.6)"/><path d="${da}" stroke="#8E1424" stroke-width="2.2" fill="none"/><path class="art-s" d="${da}" stroke="#E2303C" stroke-width="1.3" fill="none"/><path d="${da}" stroke="#FFB0B0" stroke-width=".3" fill="none" transform="translate(0,-.4)"/>`;
+    if (!RMo) for (let k = 0; k < Math.ceil(W/22); k++) s += `<ellipse rx=".75" ry=".5" fill="#FF8A94"><animateMotion dur="${(3.5 + rnd()*2).toFixed(1)}s" begin="${(-rnd()*6).toFixed(1)}s" repeatCount="indefinite" path="${da}" rotate="auto"/></ellipse>`; }
+  // Haare mit Wurzel, Talgdrüse und Haaraufrichtemuskel
+  let out = '';
+  for (let x = 12 + rnd()*14; x < W - 6; x += 48 + rnd()*26){
+    const sy = eY('top', x), dx = 4 + rnd()*2.5, bx = x + dx, by = 38;
+    s += `<path d="M${f1(x)},${f1(sy+1)} L${f1(bx)},${by}" stroke="#C3866A" stroke-width="6.2" stroke-linecap="round"/><path d="M${f1(x)},${f1(sy+1)} L${f1(bx)},${by}" stroke="#F1C7A8" stroke-width="3.8" stroke-linecap="round"/>
+<ellipse cx="${f1(bx)}" cy="${by}" rx="4.6" ry="3.8" fill="#8E5038"/><ellipse cx="${f1(bx)}" cy="${by+1.2}" rx="2" ry="1.6" fill="#E8998A"/><path d="M${f1(bx)},${by-2} L${f1(x)},${f1(sy)}" stroke="#3B2418" stroke-width="1.6" stroke-linecap="round"/>
+<g fill="#F6D27A" stroke="#D2A13F" stroke-width=".5"><circle cx="${f1(x+dx*.45+3.8)}" cy="${f1(sy+13)}" r="2.9"/><circle cx="${f1(x+dx*.45+6.4)}" cy="${f1(sy+16.5)}" r="2.5"/><circle cx="${f1(x+dx*.45+3.4)}" cy="${f1(sy+17.6)}" r="2.2"/></g><g fill="#FFF2C2" opacity=".8"><circle cx="${f1(x+dx*.45+3.2)}" cy="${f1(sy+12.2)}" r=".7"/><circle cx="${f1(x+dx*.45+6)}" cy="${f1(sy+15.8)}" r=".6"/></g>
+<path d="M${f1(x+dx*.6+1)},${f1(sy+23)} L${f1(x+dx*.6+11)},${f1(sy+14)}" stroke="#C25D5D" stroke-width="1.3" stroke-linecap="round" opacity=".8"/>`;
+    out += `<path class="hair" style="transform-origin:${f1(x)}px ${f1(sy)}px;animation-delay:${(-rnd()*4).toFixed(1)}s" d="M${f1(x)},${f1(sy)} q${f1(-2+rnd()*4)},-12 ${f1(5+rnd()*6)},-${f1(22+rnd()*10)}" stroke="#4A2C1E" stroke-width="1.4" fill="none" stroke-linecap="round"/>`;
+  }
+  // Schweißdrüsen mit Gang und Pore
+  for (let x = 36 + rnd()*14; x < W - 6; x += 90 + rnd()*40){
+    const sy = eY('top', x);
+    s += `<g stroke="#EBB9CF" stroke-width="1.5" fill="none"><ellipse cx="${f1(x)}" cy="35.5" rx="4" ry="2.1"/><ellipse cx="${f1(x+1.6)}" cy="36.8" rx="3.4" ry="1.8"/><ellipse cx="${f1(x-1.2)}" cy="37.8" rx="2.9" ry="1.5"/></g>
+<path d="M${f1(x)},33.6 C${f1(x+4)},31 ${f1(x-4)},28 ${f1(x)},25 S${f1(x+3)},${f1(sy+6)} ${f1(x+1)},${f1(sy+.6)}" stroke="#EBB9CF" stroke-width="1.2" fill="none"/><ellipse cx="${f1(x+1)}" cy="${f1(sy+.4)}" rx="1.6" ry=".7" fill="#9C6449"/>`;
+    if (!RMo) out += `<circle class="drop" style="transform-origin:${f1(x+1)}px ${f1(sy)}px;animation-delay:${(-rnd()*6).toFixed(1)}s" cx="${f1(x+1)}" cy="${f1(sy-1.4)}" r="1.6" fill="#DFF6FF" stroke="#9FD8F0" stroke-width=".4"/>`;
+  }
+  s += `</g>${out}<path d="${D('top')}" stroke="#FFF6EC" stroke-width="1.1" fill="none" opacity=".85"/><path d="${D('top')}" stroke="#C99171" stroke-width=".6" fill="none" opacity=".7" transform="translate(0,1.6)"/>`;
+
+  /* ---------- Muskel ---------- */
+  s += `<path d="${region('b1')}" fill="#56151F"/><g clip-path="url(#cMu)">`;
+  for (let row = 0; row < 5; row++){
+    let x = -30 - rnd()*70; const yc = 57.5 + row*9.2; s += `<g class="mrow" style="animation-delay:${(-row*.6).toFixed(1)}s">`;
+    while (x < W + 20){ const L = 85 + rnd()*85, h = 7 + rnd()*1.4, y = yc + (rnd()-.5)*1.6;
+      s += `<rect x="${f1(x)}" y="${f1(y-h/2)}" width="${f1(L)}" height="${f1(h)}" rx="${f1(h/2)}" fill="url(#gMf)"/><rect x="${f1(x)}" y="${f1(y-h/2)}" width="${f1(L)}" height="${f1(h)}" rx="${f1(h/2)}" fill="url(#pStr)"/>
+<ellipse cx="${f1(x+L*.3)}" cy="${f1(y-h/2+1.3)}" rx="2.6" ry=".85" fill="#4A0F18" opacity=".75"/><ellipse cx="${f1(x+L*.72)}" cy="${f1(y+h/2-1.3)}" rx="2.4" ry=".8" fill="#4A0F18" opacity=".75"/>`;
+      x += L + 2 + rnd()*3; }
+    s += `<path d="M0,${f1(yc+4.6)} ${Array.from({length:Math.ceil(W/40)+1}, (_,i) => `L${i*40},${f1(yc+4.6+Math.sin(i*1.3+row)*.8)}`).join(' ')}" stroke="#FF5468" stroke-width=".55" fill="none" opacity=".55"/></g>`;
+  }
+  s += `</g><path d="${D('b1')}" stroke="#F8E6DE" stroke-width="3.2" fill="none" opacity=".92"/><path d="${D('b1')}" stroke="#fff" stroke-width=".8" fill="none" opacity=".7" transform="translate(0,-.8)"/>`;
+
+  /* ---------- Organ: Leberläppchen, Arterie, Vene ---------- */
+  s += `<path d="${region('b2')}" fill="url(#gOr)"/><g clip-path="url(#cOr)">`;
+  for (let i = 0, cx = 22; cx < W + 30; i++, cx += 50){
+    const cy = 127 + (i % 2 ? 3 : -2), R = 17.5, V = Array.from({length:6}, (_,k) => [cx + R*Math.cos(k*TAU/6 + Math.PI/6), cy + R*Math.sin(k*TAU/6 + Math.PI/6)]);
+    s += `<path d="M${V.map(v => f1(v[0])+','+f1(v[1])).join(' L')}Z" fill="url(#gLob)" stroke="#5A1330" stroke-width="1"/>`;
+    s += V.map(v => `<path d="M${f1(cx)},${f1(cy)} L${f1(v[0])},${f1(v[1])}" stroke="#B9475F" stroke-width="2.3" stroke-dasharray="2 .7" opacity=".9"/>`).join('');
+    s += Array.from({length:6}, (_,k) => { const a = k*TAU/6; return `<path d="M${f1(cx+3*Math.cos(a))},${f1(cy+3*Math.sin(a))} L${f1(cx+14*Math.cos(a))},${f1(cy+14*Math.sin(a))}" stroke="#F09AAE" stroke-width=".55" opacity=".7"/>`; }).join('');
+    s += `<circle cx="${f1(cx)}" cy="${f1(cy)}" r="2.8" fill="#3A0D24" stroke="#F2A3B6" stroke-width=".7"/>`;
+    [0,2,4].forEach(k => { const [vx, vy] = V[k]; s += `<circle cx="${f1(vx-1.1)}" cy="${f1(vy)}" r="1" fill="#FF4D5E"/><circle cx="${f1(vx+1.1)}" cy="${f1(vy)}" r="1.15" fill="#6170FF"/><circle cx="${f1(vx)}" cy="${f1(vy+1.5)}" r=".75" fill="#83E08F"/>`; });
+  }
+  const vP = (y0, amp, fr, ph) => smoothD(Array.from({length:25}, (_,i) => [i*W/24, y0 + amp*Math.sin(i/24*TAU*fr + ph)]));
+  const aD = vP(113, 5, 1.3, .4), vD = vP(143, 5, 1.1, 2.2), vY = x => 143 + 5*Math.sin(x/W*TAU*1.1 + 2.2), aY = x => 113 + 5*Math.sin(x/W*TAU*1.3 + .4);
+  // Kapillaren zwischen Arterie und Vene
+  for (let x = 30 + rnd()*30; x < W - 30; x += 60 + rnd()*30){ const y0 = aY(x) + 5, x1 = x + 16 + rnd()*12, y1 = vY(x1) - 5;
+    s += `<path class="cap" d="M${f1(x)},${f1(y0)} C${f1(x+8)},${f1(y0+8)} ${f1(x1-10)},${f1(y1-10)} ${f1(x1)},${f1(y1)}" stroke="#D9475E" stroke-width="1.1" fill="none" stroke-dasharray="3 2" opacity=".85"/>`; }
+  s += `<path d="${vD}" stroke="#C3C7F2" stroke-width="11" fill="none" opacity=".9"/><path d="${vD}" stroke="#36389E" stroke-width="8.4" fill="none"/><path d="${vD}" stroke="#8C93FF" stroke-width="1" fill="none" opacity=".7" transform="translate(0,-2.6)"/>`;
+  for (let x = 50; x < W - 20; x += 95){ const y = vY(x); s += `<path d="M${f1(x-3.2)},${f1(y-3.6)} Q${f1(x)},${f1(y-1)} ${f1(x+1)},${f1(y-.4)} M${f1(x-3.2)},${f1(y+3.6)} Q${f1(x)},${f1(y+1)} ${f1(x+1)},${f1(y+.4)}" stroke="#D4D8FF" stroke-width=".9" fill="none" opacity=".85"/>`; }
+  s += `<path d="${aD}" stroke="#F6C4C6" stroke-width="12" fill="none" opacity=".92"/><path class="art-w" d="${aD}" stroke="#9E1628" stroke-width="9.4" fill="none"/><path class="art-l" d="${aD}" stroke="#E2303C" stroke-width="5.6" fill="none"/><path d="${aD}" stroke="#FFA2A2" stroke-width="1.1" fill="none" opacity=".8" transform="translate(0,-1.7)"/>`;
+  if (!RMo){
+    for (let k = 0; k < Math.ceil(W/16); k++){ const d = (5 + rnd()*2.5).toFixed(1), b = (-rnd()*8).toFixed(1);
+      s += `<g><ellipse rx="3.1" ry="2" fill="#D61F2E"/><ellipse rx="1.4" ry=".8" fill="#F45B66"/><animateMotion dur="${d}s" begin="${b}s" repeatCount="indefinite" path="${aD}" rotate="auto"/></g>`;
+      s += `<g opacity=".95"><ellipse rx="3.2" ry="2.1" fill="#8E1E3F"/><ellipse rx="1.4" ry=".8" fill="#B24865"/><animateMotion dur="${(+d*1.7).toFixed(1)}s" begin="${b}s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear" path="${vD}" rotate="auto"/></g>`; }
+    for (let k = 0; k < 2; k++) s += `<g><circle r="3" fill="#EEE8FF" stroke="#9F8FEA" stroke-width=".6"/><circle cx="-.9" cy="-.4" r=".9" fill="#7A5ED0"/><circle cx=".8" cy=".3" r=".9" fill="#7A5ED0"/><animateMotion dur="9s" begin="${-k*4.5}s" repeatCount="indefinite" path="${aD}"/></g>`;
+    for (let k = 0; k < Math.ceil(W/120); k++) s += `<circle r=".8" fill="#FFD3DF"><animateMotion dur="${(5+rnd()*3).toFixed(1)}s" begin="${(-rnd()*8).toFixed(1)}s" repeatCount="indefinite" path="${aD}"/></circle>`;
+  }
+  s += `</g>`;
+
+  /* ---------- Zellen ---------- */
+  s += `<path d="${region('b3')}" fill="url(#gCe2)"/><g clip-path="url(#cCe)"><rect x="0" y="146" width="${W}" height="60" fill="url(#pEcm)"/>`;
+  for (let i = 0, cx = 28 + (W % 64) / 2; cx < W + 20; i++, cx += 64){
+    const cy = 178 + (i % 2 ? 4 : -2), R = 15.5 + (i % 3) * 1.8, rx = R*1.35, nx = cx - R*.3, ny = cy - R*.05, rn = R*.42;
+    s += `<g class="cel" style="animation-delay:${(-i*.7).toFixed(1)}s"><ellipse cx="${cx}" cy="${f1(cy)}" rx="${f1(rx)}" ry="${f1(R)}" fill="url(#gCy)" stroke="#F1F3FF" stroke-width="2.3"/><ellipse cx="${cx}" cy="${f1(cy)}" rx="${f1(rx-1.7)}" ry="${f1(R-1.7)}" fill="none" stroke="#6E79E6" stroke-width=".7" opacity=".8"/>`;
+    for (let k = 1; k <= 3; k++){ const rr = rn + 1.8*k; s += `<path d="M${f1(nx - rr*.92)},${f1(ny - rr*.38)} A${f1(rr)},${f1(rr)} 0 0 1 ${f1(nx + rr*.55)},${f1(ny - rr*.83)}" stroke="#8070DA" stroke-width=".9" fill="none" opacity=".8"/><path d="M${f1(nx - rr*.6)},${f1(ny + rr*.8)} A${f1(rr)},${f1(rr)} 0 0 0 ${f1(nx + rr*.2)},${f1(ny + rr*.98)}" stroke="#8070DA" stroke-width=".8" fill="none" opacity=".6"/>`; }
+    for (let k = 0; k < 9; k++){ const a = rnd()*TAU, rr = rn + 1.5 + rnd()*5; s += `<circle cx="${f1(nx + rr*Math.cos(a))}" cy="${f1(ny + rr*Math.sin(a)*.85)}" r=".55" fill="#33247E"/>`; }
+    s += `<circle cx="${f1(nx)}" cy="${f1(ny)}" r="${f1(rn)}" fill="url(#gNu)" stroke="#D2C4FF" stroke-width="1.1"/><circle cx="${f1(nx)}" cy="${f1(ny)}" r="${f1(rn)}" fill="none" stroke="#2E1B6E" stroke-width="1.15" stroke-dasharray="1 2.6"/>`;
+    for (let k = 0; k < 6; k++){ const a = rnd()*TAU, rr = rnd()*rn*.75; s += `<circle cx="${f1(nx + rr*Math.cos(a))}" cy="${f1(ny + rr*Math.sin(a))}" r="${f1(.5 + rnd()*.6)}" fill="#3A2280" opacity=".8"/>`; }
+    s += `<circle cx="${f1(nx + rn*.22)}" cy="${f1(ny - rn*.18)}" r="${f1(rn*.32)}" fill="#2E1B6E"/>`;
+    [[cx + R*.62, cy - R*.4, -20], [cx + R*.25, cy + R*.6, 15]].forEach(([mx, my, rot]) => { s += `<g transform="rotate(${rot} ${f1(mx)} ${f1(my)})"><ellipse cx="${f1(mx)}" cy="${f1(my)}" rx="5.8" ry="2.7" fill="#F2A06B" stroke="#C4683C" stroke-width=".7"/><path d="M${f1(mx-4.4)},${f1(my)} l1.45,-1.7 l1.45,3.4 l1.45,-3.4 l1.45,3.4 l1.45,-3.4 l1.45,1.7" stroke="#FFDDBF" stroke-width=".6" fill="none"/></g>`; });
+    const gx = cx + R*.78, gy = cy + R*.08; for (let k = 0; k < 3; k++) s += `<path d="M${f1(gx-4.5+k*.6)},${f1(gy+k*1.9)} q${f1(4.5-k*.6)},-3.2 ${f1(9-k*1.2)},0" stroke="#FF8FB8" stroke-width="1.1" fill="none" stroke-linecap="round"/>`;
+    s += `<circle class="ves" cx="${f1(gx+1)}" cy="${f1(gy+5.8)}" r="1.5" fill="#fff" fill-opacity=".75" stroke="#B9C0FF" stroke-width=".4"/><circle class="ves v2" cx="${f1(cx - R*.1)}" cy="${f1(cy + R*.62)}" r="1.2" fill="#fff" fill-opacity=".7" stroke="#B9C0FF" stroke-width=".4"/></g>`;
+  }
+  s += `</g><path d="${D('b3')}" stroke="#DDE2FF" stroke-width="1.4" fill="none" opacity=".6"/>`;
+
+  /* ---------- DNA ---------- */
+  s += `<path d="${region('b4')}" fill="url(#gDn)"/><g clip-path="url(#cDn)">`;
+  const chY = x => 238 + 9*Math.sin(x/37) + 4*Math.sin(x/13); s += `<path d="${smoothD(Array.from({length:Math.ceil(W/18)+1}, (_,i) => [i*18, chY(i*18)]))}" stroke="#BFFFF0" stroke-width=".8" fill="none" opacity=".18"/>`;
+  for (let x = 6; x < W; x += 21) s += `<circle cx="${x}" cy="${f1(chY(x))}" r="2.6" fill="#BFFFF0" opacity=".14"/>`;
+  const C = 232, A = 14.5, PER = 72, yA = x => C + A*Math.sin(x/PER*TAU), yB = x => C - A*Math.sin(x/PER*TAU);
+  const PAIRS = [['#F5C25B','#FF7A8A'],['#7FD0FF','#B8F07A'],['#FF7A8A','#F5C25B'],['#B8F07A','#7FD0FF']], RUNG = Array.from({length:10}, (_,k) => PAIRS[(k*7 + 3) % 4]);
+  const seg = (fy, x0) => smoothD(Array.from({length:9}, (_,i) => { const x = x0 + i*PER/16; return [x, fy(x)]; }));
+  let back = '', front = '', rungs = '', dots = '';
+  for (let k = 0, x0 = -PER; x0 < W + PER; k++, x0 += PER/2){ const aFront = k % 2 === 0;
+    back += `<path d="${seg(aFront ? yB : yA, x0)}"/>`; front += `<path d="${seg(aFront ? yA : yB, x0)}"/>`; }
+  for (let k = 0, x = -PER; x < W + PER; k++, x += PER/10){ const [c1, c2] = RUNG[k % 10], a = yA(x), b = yB(x), depth = .55 + .45*Math.abs(Math.cos(x/PER*TAU));
+    rungs += `<path d="M${f1(x)},${f1(a)} V${C}" stroke="${c1}" opacity="${depth.toFixed(2)}"/><path d="M${f1(x)},${C} V${f1(b)}" stroke="${c2}" opacity="${depth.toFixed(2)}"/>`;
+    const kk = Math.floor((x + PER) / (PER/2)), fy = kk % 2 === 0 ? a : b; dots += `<circle cx="${f1(x)}" cy="${f1(fy)}" r="1.25"/>`; }
+  s += `<g class="helix"><g stroke="#0B5246" stroke-width="4.4" fill="none" stroke-linecap="round">${back}</g><g stroke="#86E6D2" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".8">${back}</g>
+<g stroke-width="2.3" stroke-linecap="round">${rungs}</g><g stroke="#B6FFF0" stroke-width="8" fill="none" opacity=".16" stroke-linecap="round">${front}</g><g stroke="#EAFFFB" stroke-width="3.8" fill="none" stroke-linecap="round">${front}</g><g fill="#FFFFFF">${dots}</g></g></g>`;
+
+  /* ---------- Licht, Schatten, Grenz-Leuchten, Treffer-Flächen, Teilchen ---------- */
+  s += `<g clip-path="url(#cSk)"><rect width="${W}" height="262" fill="url(#gSh)"/></g>`;
+  [['b1','#FFE3D6'],['b2','#FF9AB0'],['b3','#B9C3FF'],['b4','#9BFFE8']].forEach(([k,c]) => { s += `<path d="${D(k)}" stroke="${c}" stroke-width="3" fill="none" opacity=".45" filter="url(#fGlow)"/>`; });
+  [[0,0,52],[1,52,102],[2,102,152],[3,152,204],[4,204,262]].forEach(([i,y0,y1]) => { s += `<rect class="hl" data-l="${i}" x="0" y="${y0}" width="${W}" height="${y1-y0}" fill="#fff" opacity="0"/>`; });
+  if (!RMo) for (let k = 0; k < Math.ceil(W/12); k++){ const x = f1(rnd()*W), y = f1(156 + rnd()*100), d = (4 + rnd()*5).toFixed(1);
+    s += `<circle cx="${x}" cy="${y}" r="${f1(.8 + rnd()*1.3)}" fill="${+y > 205 ? '#DFFFF6' : '#E3E7FF'}" opacity="0"><animate attributeName="opacity" values="0;.85;0" dur="${d}s" begin="${(-rnd()*8).toFixed(1)}s" repeatCount="indefinite"/><animate attributeName="cy" values="${y};${f1(+y-9)}" dur="${d}s" begin="${(-rnd()*8).toFixed(1)}s" repeatCount="indefinite"/></circle>`; }
+  s += `</svg>`;
+
+  /* ---------- Spritze ---------- */
+  return `<div class="world"><div class="ruler">${[52,102,152,204].map(y => `<i style="top:calc(${(y/260).toFixed(4)} * var(--wh))"></i>`).join('')}</div>` + s + `<svg class="needle bob" id="nd" viewBox="0 0 26 120" aria-hidden="true"><defs><linearGradient id="gNd" x1="0" x2="1"><stop offset="0" stop-color="#8FA3A0"/><stop offset=".45" stop-color="#F7FCFB"/><stop offset="1" stop-color="#768A87"/></linearGradient><linearGradient id="gBar" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".5" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity=".25"/></linearGradient></defs>
+<rect x="8" y="0" width="10" height="3.6" rx="1.4" fill="#D5E0DE"/><rect x="11.5" y="3" width="3" height="10" fill="#AFC0BD"/><rect x="4" y="9" width="18" height="30" rx="3.2" fill="url(#gBar)" stroke="#E6F2F0" stroke-width="1"/>
+<rect x="5.6" y="17" width="14.8" height="20.4" rx="2" style="fill:var(--acc)" opacity=".88"/><rect x="6.6" y="18" width="3" height="18" rx="1.5" fill="#fff" opacity=".35"/><path d="M17 15h3M17 20h3M17 25h3M17 30h3M17 35h3" stroke="#5F7472" stroke-width=".7"/>
+<rect x="1.5" y="8" width="23" height="2.6" rx="1.3" fill="#E1EBE9"/><path d="M10 39h6l-1 5h-4z" fill="#C9D6D4"/><path d="M12 44h2v65l-1 10-1-10z" fill="url(#gNd)"/><path d="M12.6 46v60" stroke="#fff" stroke-width=".5" opacity=".8"/></svg><span class="depthTag" id="dt" style="opacity:0"></span><span class="tipfx" id="tfx"></span>` + legendHTML() + `</div>`;
+}
+
+function sceneHTML(extra = ''){ const { WH } = sceneDims(); requestAnimationFrame(fitScene); return `<section class="scene${VIEW === 'home' ? ' tour' : ''}" style="--wh:${WH}px">${sceneSVG()}${extra ? `<div class="ovl">${extra}</div>` : ''}</section>`; }
+function fitScene(){ const sc = $('.scene'); if (!sc) return; const sky = parseFloat(getComputedStyle(sc).getPropertyValue('--sky')) || 150, wh = parseFloat(sc.style.getPropertyValue('--wh')) || 1200, top = sc.getBoundingClientRect().top + scrollY;
+  sc.style.setProperty('--sh', Math.round(Math.max(340, Math.min(sky + wh, innerHeight - top))) + 'px'); }
+addEventListener('resize', () => requestAnimationFrame(fitScene));
+function legendHTML(){ return `<div class="legend" aria-hidden="true">${LAY.map((l,i) => `<span class="lg" data-l="${i}" style="top:calc(var(--sky) + ${(BAND_Y[i]/260).toFixed(4)} * var(--wh) - 13px)"><i style="background:${l.c}"></i>${l.n[L]}<b>${l.p}</b></span>`).join('')}</div>`; }
+function plunge(tr, label){
+  const sc = $('.scene'), w = sc && sc.querySelector('.world'), nd = $('#nd'), dt = $('#dt'); if (!sc || !nd || !w) return;
+  const SKY = parseFloat(getComputedStyle(sc).getPropertyValue('--sky')) || 150, WH = parseFloat(sc.style.getPropertyValue('--wh')) || 1200, HV = sc.clientHeight;
+  nd.classList.remove('bob'); setTimeout(() => { sc.dataset.hit = tr; }, tr < 0 ? 0 : 1300);
+  if (tr < 0){ nd.style.top = '-220px'; return; }
+  const yTip = SKY + BAND_Y[tr] / 260 * WH, ov = sc.querySelector('.ovl'), top0 = ov ? ov.offsetHeight + 24 : 0;
+  w.style.setProperty('--cam', Math.round(Math.min(SKY + WH - HV, yTip - (top0 + (HV - top0) * .5))) + 'px');
+  nd.style.top = (yTip - nd.getBoundingClientRect().height * .975) + 'px';
+  dt.style.opacity = 1; dt.style.top = (yTip - 16) + 'px'; dt.innerHTML = (label ? `<b>${esc(label)}</b>` : '') + `<span>${LAY[tr].n[L]} ${LAY[tr].p}</span>`;
+  const fx = $('#tfx'); if (fx){ fx.style.top = yTip + 'px'; fx.style.setProperty('--c', LAYHEX[tr]); setTimeout(() => { fx.classList.remove('go'); void fx.offsetWidth; fx.classList.add('go'); }, 1350); }
 }
 
 
@@ -355,7 +504,7 @@ function home(){
     ${dayCardHTML()}
     <button class="tgl ${OPT.ext?'on':''}" id="ext"><i></i>${t('ext')}</button>
   </section>
-  <section class="scene">${sceneSVG()}</section>
+  ${sceneHTML()}
   <nav class="archive"><span>${t('archive')}</span>${days.map(d => `<button class="ad ${d===TODAY?'on':''} ${store.get('day:'+d,{}).done?'done':''}" data-d="${d}">${d===TODAY?t('today'):fmtDay(d)}<small>#${numOf(d)}</small></button>`).join('')}${numOf(TODAY) > 5 ? `<button class="ad" id="more">…</button>` : ''}</nav>
   <footer><span>${t('foot1')}</span><span>${t('foot2')}</span><span>${t('keys')}</span></footer>`;
   $('#go').onclick = () => start(TODAY); $('#how').onclick = help; $('#inf').onclick = endless;
@@ -387,10 +536,10 @@ function ask(){
     <p class="q" id="qq">${c.q[L]}</p>
     <form class="inp" id="f"><input id="in" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${t('ph')}" aria-label="${t('ph')}"><button class="btn">${t('check')} <span class="kbd">ENTER</span></button></form>
     <div class="tried" id="tried"></div><p class="hint">${t('pass')}</p>
-  </section><section class="scene">${sceneSVG()}</section>`;
+  </section>${sceneHTML()}`;
   const inp = $('#in'); inp.focus(); clearInterval(timer);
   timer = setInterval(() => { left--; $('#secs').textContent = left; $('#tbi').style.transform = `scaleX(${left/SEC})`; if (left <= 5){ $('#secs').classList.add('low'); $('#tb').classList.add('low'); sfx.tick(); } if (left <= 0) done(null, 'timeout'); }, 1000);
-  $('#f').onsubmit = e => { e.preventDefault(); const v = inp.value.trim(); if (!v) return; const ai = c.a.findIndex(a => match(a, norm(v))); if (ai >= 0) return done(ai);
+  $('#f').onsubmit = e => { e.preventDefault(); const v = inp.value.trim(); if (!v) return; const nv = norm(v), ex = c.a.findIndex(a => a.join("|").split("|").some(y => norm(y) === nv)), ai = ex >= 0 ? ex : c.a.findIndex(a => match(a, nv)); if (ai >= 0) return done(ai);
     sfx.bad(); tried.push(v); $('#tried').innerHTML = tried.map(x => `<span>${esc(x)}</span>`).join(''); inp.value=''; const f = $('#f'); f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake'); if (navigator.vibrate) navigator.vibrate(40); };
 }
 function done(ai, why){
@@ -399,7 +548,7 @@ function done(ai, why){
   if (G.endless){ s = score('endless', ci, ai); G.i++; G.n++; if (s.t < 0) G.lives--; else { G.score += s.pts; G.solved++; } }
   else { G.res[G.i] = { a: ai == null ? -1 : ai }; G.i++; saveG(); submit(G.date, ci, ai == null ? -1 : ai); s = score(G.date, ci, ai); }
   const _u = 0, rare = c.a.slice(-3).map(nameOf).reverse();
-  M.innerHTML = `<section class="round screen"><div class="rtop"><span>${G.endless ? '∞ · ' + G.n : '#' + numOf(G.date) + ' · ' + G.i + '/7'}</span>${pips()}</div>
+  M.innerHTML = `<section class="round screen rvtop"><div class="rtop"><span>${G.endless ? '∞ · ' + G.n : '#' + numOf(G.date) + ' · ' + G.i + '/7'}</span>${pips()}</div></section>${sceneHTML(`
     <div class="reveal st"><div class="rcard" style="--tc:${s.t<0?'var(--bad)':LAY[s.t].c}">
       ${s.t<0 ? '' : `<span class="praise">${PRAISE[L][s.t]}</span>`}
       <span class="layerName" style="color:${s.t<0?'var(--bad)':LAY[s.t].c}">${s.t<0 ? (why==='pass'?t('passed'):why==='timeout'?t('timeout'):t('miss')) : LAY[s.t].n[L]}</span>
@@ -411,8 +560,8 @@ function done(ai, why){
       <span class="more">${t('rarer')}: ${rare.map(esc).join(' · ')}</span>
       <button class="btn" id="nx" style="margin-top:8px">${G.endless ? (G.lives > 0 ? t('nextP') : t('results')) : G.i < 7 ? t('nextP') : t('results')} <span class="kbd">ENTER</span></button>
     </div>
-    </div></section><section class="scene">${sceneSVG()}</section>`;
-  requestAnimationFrame(() => requestAnimationFrame(() => plunge(s.t)));
+    </div>`)}`;
+  requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(() => plunge(s.t, ai == null ? '' : nameOf(c.a[ai])))));
   cheerFor(s.t);
   if (s.t >= 0){ sfx.ok(); setTimeout(() => sfx.deep(s.t), 350); if (s.t >= 3) setTimeout(() => flash(LAY[s.t].c), 1100); if (s.t === 4) setTimeout(confetti, 1250); if (navigator.vibrate) navigator.vibrate([20,40,20]); } else sfx.bad();
   countUp($('#pts'), s.pts, '+');
