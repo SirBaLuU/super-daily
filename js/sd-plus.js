@@ -433,3 +433,50 @@ html[data-ui="hell"] .hb-rc:focus-visible b{outline-color:var(--a-ember,#ff6b2c)
     document.head.appendChild(st);
   }
 })();
+
+/* 1.12.2026: Haus-Symbol in jedem Spiel. In der Kopfzeile vor "Super Daily" und schwebend oben links in den 3D-Lobbys (Arena, Lanes, Turbo-Ball, Urzeit-Insel). */
+(() => {
+  const HOUSE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9v11h13V9"/><path d="M10 20v-6h4v6"/></svg>';
+  const st = document.createElement('style');
+  st.textContent = `#homelink{display:inline-flex;align-items:center;gap:10px}
+#homelink .sd-hico{display:inline-grid;place-items:center;flex:none;width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#7c5cff,#c084fc);color:#fff;box-shadow:0 6px 16px -6px rgb(124 92 255 / .7);transition:transform .2s}
+#homelink:hover .sd-hico{transform:translateY(-1px) rotate(-6deg)}
+#homelink .sd-hico svg{width:19px;height:19px}
+.sd-home3d{position:fixed;left:max(10px,env(safe-area-inset-left));top:max(10px,env(safe-area-inset-top));z-index:400;display:none;place-items:center;width:42px;height:42px;border-radius:13px;background:rgb(12 14 30 / .72);color:#fff;border:1px solid rgb(255 255 255 / .22);backdrop-filter:blur(8px);box-shadow:0 8px 20px -8px rgb(0 0 0 / .7);text-decoration:none;transition:transform .15s}
+.sd-home3d.on{display:grid}.sd-home3d:hover{transform:translateY(-1px)}.sd-home3d:active{transform:scale(.92)}
+.sd-home3d svg{width:21px;height:21px}
+.sd-home3d:focus-visible{outline:3px solid #c084fc;outline-offset:2px}`;
+  document.head.appendChild(st);
+  const de = () => !/^en/.test(document.documentElement.lang || 'de');
+  const fix = () => { const a = document.getElementById('homelink'); if (a && !a.querySelector('.sd-hico')){ const i = document.createElement('span'); i.className = 'sd-hico'; i.innerHTML = HOUSE; a.insertBefore(i, a.firstChild); } };
+  const b = document.createElement('a'); b.className = 'sd-home3d'; b.innerHTML = HOUSE;
+  b.href = new URL('./', document.baseURI).href;
+  document.body.appendChild(b);
+  const vis = sel => { const e = document.querySelector(sel); if (!e) return false; const c = getComputedStyle(e); return c.display !== 'none' && c.visibility !== 'hidden' && e.getClientRects().length > 0; };
+  const tick = () => {
+    fix();
+    const on = vis('#arena-lobby') || vis('#lanes.inlobby') || vis('#turbo.lob') || vis('#wild .wl');
+    b.classList.toggle('on', on);
+    const tip = de() ? 'Zur Startseite' : 'Home'; if (b.title !== tip){ b.title = tip; b.setAttribute('aria-label', tip); }
+  };
+  tick(); setInterval(tick, 600);
+})();
+
+/* 1.12.2026: Abtaucher-Wasser hochwertiger – Lichtfächer statt Streifen, Zonen-Grenzen mit Namen, leuchtende Tiefsee, Meeresboden */
+(() => {
+  const st = document.createElement('style');
+  st.textContent = `.abt-rays{left:-10%;right:-10%;height:calc(380 * var(--ppm));background:conic-gradient(from 168deg at 38% -6%,transparent 0 3deg,rgb(255 255 255 / .17) 5deg 8deg,transparent 11deg 15deg,rgb(255 255 255 / .1) 17deg 19deg,transparent 22deg 27deg,rgb(255 255 255 / .14) 29deg 33deg,transparent 36deg 40deg,rgb(255 255 255 / .08) 42deg 44deg,transparent 47deg)!important;filter:blur(5px);transform-origin:38% 0;animation:sdRaySway 9s ease-in-out infinite alternate!important}
+@keyframes sdRaySway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.abt-zb{position:absolute;left:0;right:var(--scw,54px);top:calc(var(--sky) + var(--m) * var(--ppm));height:0;z-index:1;pointer-events:none}
+.abt-zb i{position:absolute;left:0;right:0;top:-1px;height:2px;background:linear-gradient(90deg,transparent,rgb(150 235 255 / .4) 15%,rgb(150 235 255 / .4) 85%,transparent);box-shadow:0 0 14px 2px rgb(110 220 255 / .25)}
+.abt-zb i::after{content:"";position:absolute;left:0;right:0;top:2px;height:calc(40 * var(--ppm));background:linear-gradient(rgb(0 10 30 / .22),transparent)}
+.abt-zb b{position:absolute;left:12px;top:8px;display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:rgb(3 16 36 / .6);border:1px solid rgb(150 235 255 / .25);color:#d9f6ff;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;backdrop-filter:blur(4px);white-space:nowrap}
+.abt-zb small{font-size:10px;opacity:.7;letter-spacing:.02em}
+.abt-bio{position:absolute;left:0;right:0;top:calc(var(--sky) + 380 * var(--ppm));height:calc(640 * var(--ppm));pointer-events:none;background-image:radial-gradient(circle,rgb(120 255 225 / .95) 0 1.4px,transparent 3px),radial-gradient(circle,rgb(185 150 255 / .85) 0 1.2px,transparent 3px),radial-gradient(circle,rgb(255 230 140 / .7) 0 1px,transparent 2.5px);background-size:130px 170px,210px 150px,170px 230px;background-position:10px 20px,70px 90px,40px 10px;-webkit-mask:linear-gradient(transparent,#000 25%,#000);mask:linear-gradient(transparent,#000 25%,#000);animation:sdBio 6s ease-in-out infinite alternate}
+@keyframes sdBio{from{opacity:.45;background-position:10px 20px,70px 90px,40px 10px}to{opacity:1;background-position:22px 4px,58px 70px,52px -8px}}
+.abt-floor{position:absolute;left:0;width:100%;top:calc(var(--sky) + 975 * var(--ppm));height:calc(var(--H) + 40px);pointer-events:none}
+.abt-floor .f2{fill:#0b2034}.abt-floor .f1{fill:#071624}
+.abt-water{box-shadow:inset 0 30px 40px -30px rgb(255 255 255 / .25)}
+@media (prefers-reduced-motion:reduce){.abt-rays,.abt-bio{animation:none!important}}`;
+  document.head.appendChild(st);
+})();

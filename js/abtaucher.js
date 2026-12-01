@@ -162,7 +162,12 @@ function world(d) {
   const fauna = FAUNA.map(([s, m, x, k, fl]) => `<svg class="abt-an an-${s}${fl ? " fl" : ""}" style="--m:${m};left:${x}%;--k:${k}" aria-hidden="true" focusable="false"><use href="#abt-s-${s}"/></svg>`).join("");
   return `${SPRITE}<div class="abt-cam" style="--cd:${d}" aria-hidden="true"><div class="abt-skyl"><i class="abt-sun"></i><i class="abt-cloud c1"></i><i class="abt-cloud c2"></i></div>
     <div class="abt-water"><i class="abt-rays"></i><i class="abt-snow"></i></div><svg class="abt-wave" viewBox="0 0 400 20" preserveAspectRatio="none"><path d="M0 10 q25 -9 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 V20 H0z"/></svg>
-    <span class="abt-boatw">${BOAT}</span>${fauna}<span class="abt-scale">${ticks.join("")}</span></div>`;
+    <span class="abt-boatw">${BOAT}</span>${fauna}${zoneDeco()}<span class="abt-scale">${ticks.join("")}</span></div>`;
+}
+/* 1.12.2026: Tiefenzonen sichtbar (Grenzlinie + Name), leuchtende Tiefsee-Teilchen, Meeresboden */
+function zoneDeco() {
+  return ZONES.slice(1).map(z => `<span class="abt-zb" style="--m:${z[0]}"><i></i><b><span aria-hidden="true">${z[2]}</span> <span>${z[1]}</span> <small data-noi18n>${mU(z[0])}</small></b></span>`).join("")
+    + `<i class="abt-bio"></i><svg class="abt-floor" viewBox="0 0 400 200" preserveAspectRatio="none" focusable="false"><path class="f2" d="M0 22 q40 -20 90 -4 t110 -6 t100 10 t100 -12 V200 H0z"/><path class="f1" d="M0 34 q30 -12 70 -2 t90 4 t80 -10 t90 6 t70 -4 V200 H0z"/></svg>`;
 }
 function diverHtml() {
   return `<span class="abt-dv${AB.react ? " " + AB.react : ""}" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#abt-s-diver"/></svg><i class="abt-bb"></i><i class="abt-bb"></i><i class="abt-bb"></i></span>`;

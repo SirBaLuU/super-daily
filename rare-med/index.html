@@ -107,6 +107,62 @@ body.inf header{box-shadow:inset 0 -2px 0 var(--gold)}
 .hero h1 b{display:inline-block;animation:numpop .8s cubic-bezier(.2,.9,.3,1.4) .2s both}@keyframes numpop{from{transform:scale(.3) rotate(-10deg);opacity:0}}
 .layerName{animation:numpop .7s cubic-bezier(.2,.9,.3,1.4) .9s both}
 @media (max-width:560px){.hero{padding-top:40px}.inp{flex-direction:column}.btn{padding:13px 16px;font-size:.95rem}.tier{grid-template-columns:26px 80px 36px 1fr;gap:8px}.logo{font-size:1.1rem}.ib{width:32px}header{padding:10px 12px;gap:6px}.hico{gap:0}}
+
+
+/* Gewebe-Szene v2 */
+.scene{--sh:calc(var(--sky) + clamp(190px,30vh,290px));box-shadow:inset 0 14px 24px -14px rgb(0 0 0 / .5)}
+.scene::before{content:"";position:absolute;left:0;right:0;top:calc(var(--sky) - 30px);height:30px;background:linear-gradient(transparent,color-mix(in srgb,var(--acc) 12%,transparent));pointer-events:none}
+.scene .hl{transition:opacity .5s}
+.scene[data-hit="0"] .hl[data-l="0"],.scene[data-hit="1"] .hl[data-l="1"],.scene[data-hit="2"] .hl[data-l="2"],.scene[data-hit="3"] .hl[data-l="3"],.scene[data-hit="4"] .hl[data-l="4"]{opacity:.16;animation:hlp 1.6s ease-in-out infinite}
+@keyframes hlp{50%{opacity:.06}}
+.legend{position:absolute;inset:0;pointer-events:none;z-index:2}
+.lg{position:absolute;right:10px;display:flex;align-items:center;gap:6px;padding:3px 8px 3px 5px;border-radius:999px;background:rgb(5 18 20 / .55);backdrop-filter:blur(4px);color:#fff;font:700 .68rem var(--mono);text-transform:uppercase;letter-spacing:.06em;transition:transform .4s,opacity .4s,background .4s;border:1px solid rgb(255 255 255 / .14)}
+.lg i{width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 2px rgb(255 255 255 / .35)}
+.lg b{color:#FFE7A3;margin-left:2px}
+.scene[data-hit] .lg{opacity:.45}
+.scene[data-hit="0"] .lg[data-l="0"],.scene[data-hit="1"] .lg[data-l="1"],.scene[data-hit="2"] .lg[data-l="2"],.scene[data-hit="3"] .lg[data-l="3"],.scene[data-hit="4"] .lg[data-l="4"]{opacity:1;transform:scale(1.18) translateX(-6px);background:rgb(5 18 20 / .85);box-shadow:0 0 18px rgb(255 255 255 / .35)}
+.depthTag{border-radius:8px;box-shadow:0 6px 16px -6px rgb(0 0 0 / .6)}
+.needle{filter:drop-shadow(0 4px 6px rgba(0,0,0,.4)) drop-shadow(0 0 8px color-mix(in srgb,var(--acc) 50%,transparent))}
+@media (max-width:560px){.lg{font-size:.6rem;padding:2px 7px 2px 4px}.lg i{width:8px;height:8px}}
+/* 1.12.2026 Aufwertung: eigene Schriften (lokal), Tageskarte, Rang je Spiel, Ergebnis-Karte mit Seltenheits-Leiste, Fallliste am Ende */
+@font-face{font-family:"SD Figtree";src:url(../fonts/figtree-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"SD Figtree";src:url(../fonts/figtree-latin-600-normal.woff2) format("woff2");font-weight:500 600;font-display:swap}
+@font-face{font-family:"SD Figtree";src:url(../fonts/figtree-latin-700-normal.woff2) format("woff2");font-weight:700 900;font-display:swap}
+@font-face{font-family:"SD Mono";src:url(../fonts/jetbrains-mono-latin-500-normal.woff2) format("woff2");font-weight:400 800;font-display:swap}
+:root{--disp:"SD Figtree","Space Grotesk",-apple-system,"Segoe UI",system-ui,sans-serif;--mono:"SD Mono","Space Mono",ui-monospace,Consolas,monospace;--sdui-acc:var(--acc);--sdui-on:#05201B;--sdui-bg:var(--panel);--sdui-line:var(--line);--sdui-ink:var(--ink)}
+body{background:radial-gradient(1200px 520px at 50% -140px,color-mix(in srgb,var(--acc) 18%,transparent),transparent 70%),var(--bg)}
+header{backdrop-filter:blur(10px);background:color-mix(in srgb,var(--bg) 78%,transparent)}
+.hero h1{letter-spacing:-.01em;font-weight:900}
+.hero h1 b{background:linear-gradient(135deg,var(--acc),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{border-radius:12px}
+.btn.out{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--ink) 70%,transparent)}
+.chart{border-radius:16px;box-shadow:0 18px 40px -26px rgb(0 0 0 / .7)}
+.inp input{border-radius:12px}
+.q{font-weight:800}
+.dcard{width:min(560px,100%);display:grid;grid-template-columns:1fr auto;gap:12px 16px;align-items:center;text-align:left;padding:14px 16px;border-radius:16px;background:color-mix(in srgb,var(--panel) 88%,transparent);border:1px solid var(--line);box-shadow:0 18px 40px -24px rgb(0 0 0 / .6)}
+.dcard .dk{font:700 .68rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.dcard .dpips{grid-column:1/-1;display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.dcard .dpips i{height:10px;border-radius:5px;background:var(--line)}
+.rank{display:grid;gap:4px}.rank b{font-size:1.05rem}.rank small{color:var(--muted);font-size:.78rem}
+.rank .rb{height:6px;border-radius:3px;background:var(--line);overflow:hidden;width:100%}.rank .rb u{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--gold));border-radius:3px}
+.rcard{width:min(520px,100%);display:grid;gap:8px;justify-items:center;padding:20px 18px;border-radius:18px;background:color-mix(in srgb,var(--panel) 92%,transparent);border:1px solid var(--line);box-shadow:0 24px 50px -28px rgb(0 0 0 / .7);position:relative;overflow:hidden}
+.rcard::before{content:"";position:absolute;inset:0;background:radial-gradient(400px 160px at 50% 0,color-mix(in srgb,var(--tc,var(--acc)) 30%,transparent),transparent 70%);pointer-events:none}
+.rcard>*{position:relative}
+.praise{font:800 .78rem var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--tc,var(--acc)) 24%,transparent);color:var(--ink)}
+.meter{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;width:100%;max-width:340px;margin:4px 0}
+.meter i{height:12px;border-radius:4px;background:var(--line);transform-origin:left}
+.meter i.on{animation:mfill .35s cubic-bezier(.2,.8,.2,1.4) both}@keyframes mfill{from{transform:scaleX(.2);opacity:.3}}
+.meter-l{display:flex;justify-content:space-between;width:100%;max-width:340px;font:700 .62rem var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.lat{font:600 .85rem var(--mono);color:var(--acc);font-style:italic}
+.pts{font-size:1.6rem;color:var(--tc,var(--acc))}
+.cases{display:grid;gap:6px;text-align:left;margin-top:30px;padding:0}
+.cases li{list-style:none;display:grid;grid-template-columns:12px 1fr auto;gap:10px;align-items:center;padding:9px 12px;border-radius:10px;background:var(--panel);border:1px solid var(--line);animation:enter .4s both}
+.cases li i{width:12px;height:12px;border-radius:3px}.cases li span{font-size:.85rem;color:var(--muted);line-height:1.3}.cases li span b{color:var(--ink);display:block;font-size:.95rem}.cases li em{font:700 .9rem var(--mono);font-style:normal}
+.resgrade{font:800 1rem var(--disp);text-transform:uppercase;letter-spacing:.06em;color:var(--gold)}:root[data-theme="light"] .resgrade,:root[data-theme="light"] .bestline b{color:#9A6400}
+.lvrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+.bars{border-radius:14px}
+@media (max-width:420px){header{gap:6px;padding-left:10px;padding-right:10px}.hico{gap:0}.ib{width:30px}}
+@media (max-width:560px){.dcard{grid-template-columns:1fr}.lvrow{justify-content:flex-start}.sdui-home{width:34px;height:34px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head><body>
@@ -123,7 +179,7 @@ body.inf header{box-shadow:inset 0 -2px 0 var(--gold)}
 </header>
 <main id="main"></main>
 <div class="toast" id="toast"></div>
-<script src="med-data.js"></script>
+<script src="med-data.js"></script><script src="med-latin.js"></script><script src="../js/sd-game-ui.js"></script>
 <script>
 // Rare Med – eigenes Super-Daily-Spiel nach dem Prinzip "seltenste richtige Antwort = tiefste Schicht".
 // Eigene Fälle, eigene Grafik, DE/EN. Seltenheit: echte Antworten der Spieler dieses Spiels (Datenbank), sonst Schätzung.
@@ -133,9 +189,9 @@ let L = store.get('lang', (() => { try { const l = (JSON.parse(localStorage.getI
 const OPT = Object.assign({ ext:false, sound:true, theme:'dark' }, store.get('opt', {}));
 const T = {
  de:{rounds:'Visite', streak:'Serie', players:'Spieler heute', next:'Neu in', start:'Visite starten', how:'Anleitung', ext:'Mehr Zeit', archive:'Archiv', today:'Heute', patient:'Patient/in', ph:'Deine Antwort …', check:'Prüfen', pass:'Esc 2× = passen', nextP:'Nächster Fall', results:'Ergebnis', miss:'Daneben', timeout:'Zeit abgelaufen', passed:'Gepasst', rarer:'Seltenere Antworten', est:'Seltenheit geschätzt', live:'der Spieler', share:'Teilen', again:'Archiv', copied:'Kopiert!', noshare:'Teilen nicht möglich', tomorrow:'Um Mitternacht kommen 7 neue Fälle.', unrated:'Archiv-Runden zählen nicht für die Serie.', of:'von 700', played:'Gespielt', best:'Bestwert', avg:'Schnitt', sick:'Krankenstand', close:'Schließen',
-   h1:'So wird gespielt', p1:'Nenne etwas, das passt. Je weniger Spieler dieselbe Antwort geben, desto tiefer sticht die Nadel. Bis genug Spieler geantwortet haben, wird die Seltenheit geschätzt.', p2:'30 Sekunden pro Fall (45 mit „Mehr Zeit“). Falsche Versuche kosten nur Zeit. Antworten auf Deutsch oder Englisch, ein Tippfehler ist erlaubt.', p3:'7 Tage am Stück bringen einen Krankenstand (höchstens 2): Verpasst du einen Tag, wird er statt deiner Serie verbraucht. Vergangene Visiten bleiben im Archiv – ohne Wertung.', keys:'Enter: Start, Prüfen, Weiter · Esc zweimal: passen', foot1:'Lernspiel, keine medizinische Beratung', endless:'Endlos', endlessT:'Endlose Visite', lives:'Leben', best:'Rekord', newBest:'Neuer Rekord!', cases:'Fälle', again2:'Nochmal', menu:'Start', endlessInfo:'Fälle ohne Ende. 3 Leben – jeder Fehlversuch bis Zeitablauf, jedes Passen kostet eines.', over:'Visite beendet', foot2:'Ein Spiel von Super Daily'},
+   h1:'So wird gespielt', p1:'Nenne etwas, das passt. Je weniger Spieler dieselbe Antwort geben, desto tiefer sticht die Nadel. Antworten gelten auf Deutsch, Englisch oder Latein. Bis genug Spieler geantwortet haben, wird die Seltenheit geschätzt.', p2:'30 Sekunden pro Fall (45 mit „Mehr Zeit“). Falsche Versuche kosten nur Zeit. Antworten auf Deutsch oder Englisch, ein Tippfehler ist erlaubt.', p3:'7 Tage am Stück bringen einen Krankenstand (höchstens 2): Verpasst du einen Tag, wird er statt deiner Serie verbraucht. Vergangene Visiten bleiben im Archiv – ohne Wertung.', keys:'Enter: Start, Prüfen, Weiter · Esc zweimal: passen', foot1:'Lernspiel, keine medizinische Beratung', endless:'Endlos', endlessT:'Endlose Visite', lives:'Leben', best:'Rekord', newBest:'Neuer Rekord!', cases:'Fälle', again2:'Nochmal', menu:'Start', endlessInfo:'Fälle ohne Ende. 3 Leben – jeder Fehlversuch bis Zeitablauf, jedes Passen kostet eines.', over:'Visite beendet', foot2:'Ein Spiel von Super Daily'},
  en:{rounds:'Rounds', streak:'Streak', players:'Players today', next:'Next in', start:'Start rounds', how:'How to play', ext:'Extended time', archive:'Archive', today:'Today', patient:'Patient', ph:'Your answer …', check:'Check', pass:'Esc twice = pass', nextP:'Next patient', results:'Results', miss:'Missed', timeout:'Time’s up', passed:'Passed', rarer:'Rarer answers', est:'rarity estimated', live:'of players', share:'Share', again:'Archive', copied:'Copied!', noshare:'Sharing not available', tomorrow:'7 new patients at midnight.', unrated:'Archive rounds don’t count for your streak.', of:'of 700', played:'Played', best:'Best', avg:'Average', sick:'Sick days', close:'Close',
-   h1:'How to play', p1:'Name something that fits. The fewer players give the same answer, the deeper the needle goes. Until enough players have answered, rarity is estimated.', p2:'30 seconds per patient (45 with “Extended time”). Wrong guesses only cost time. Answer in English or German, one typo is allowed.', p3:'Seven days in a row earn a sick day (two at most): miss a day and it is used instead of your streak. Past rounds stay in the archive, unscored.', keys:'Enter: start, check, next · Esc twice: pass', foot1:'Learning game, not medical advice', endless:'Endless', endlessT:'Endless rounds', lives:'Lives', best:'Best', newBest:'New best!', cases:'Patients', again2:'Play again', menu:'Home', endlessInfo:'Patients without end. 3 lives – every timeout or pass costs one.', over:'Rounds over', foot2:'A Super Daily game'}
+   h1:'How to play', p1:'Name something that fits. The fewer players give the same answer, the deeper the needle goes. Answers count in English, German or Latin. Until enough players have answered, rarity is estimated.', p2:'30 seconds per patient (45 with “Extended time”). Wrong guesses only cost time. Answer in English or German, one typo is allowed.', p3:'Seven days in a row earn a sick day (two at most): miss a day and it is used instead of your streak. Past rounds stay in the archive, unscored.', keys:'Enter: start, check, next · Esc twice: pass', foot1:'Learning game, not medical advice', endless:'Endless', endlessT:'Endless rounds', lives:'Lives', best:'Best', newBest:'New best!', cases:'Patients', again2:'Play again', menu:'Home', endlessInfo:'Patients without end. 3 lives – every timeout or pass costs one.', over:'Rounds over', foot2:'A Super Daily game'}
 };
 const t = k => T[L][k];
 const LAY = [ {n:{de:'Haut',en:'Skin'},p:10,c:'var(--skin)'}, {n:{de:'Muskel',en:'Muscle'},p:25,c:'var(--muscle)'}, {n:{de:'Organ',en:'Organ'},p:50,c:'var(--organ)'}, {n:{de:'Zelle',en:'Cell'},p:75,c:'var(--cell)'}, {n:{de:'DNA',en:'DNA'},p:100,c:'var(--dna)'} ];
@@ -217,17 +273,71 @@ function sceneSVG(){
   s += `<g class="drift">${Array.from({length:Math.ceil(W/118)}, (_,i) => { const x = 60 + i*118, y = 172 + (i%3)*7, R = 15 + (i%2)*4; return `<ellipse cx="${x}" cy="${y}" rx="${R*1.25}" ry="${R}" fill="url(#gCe)" stroke="#4E5BD8" stroke-width="2"/><ellipse cx="${x+3}" cy="${y-1}" rx="${R*.48}" ry="${R*.42}" fill="url(#gN)"/><circle cx="${x+6}" cy="${y-3}" r="2.2" fill="#C7B8FF"/><path d="M${x-R*.95},${y+4} q4,-4 8,0 t8,0" stroke="#F08A86" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M${x+R*.55},${y+R*.55} q3,-3 6,0" stroke="#F08A86" stroke-width="2" fill="none" stroke-linecap="round"/>`; }).join('')}</g>`;
   // DNA: Doppelhelix mit farbigen Basenpaaren
   s += band(204, 4, 4, 'url(#gD)');
-  s += `<g class="drift2">${Array.from({length:Math.ceil(W/200)}, (_,i) => { const x = 40 + i*200; let rungs = ''; for (let k = 1; k < 10; k++){ const xx = x + k*10, a = Math.sin(k/10*Math.PI*2), y1 = 225 - a*10, y2 = 225 + a*10, col = ['#F5C25B','#FF8A8A','#8FD3FF','#C3F07A'][k%4]; rungs += `<path d="M${xx},${y1.toFixed(1)} V${y2.toFixed(1)}" stroke="${col}" stroke-width="2.4" opacity=".9"/>`; } return rungs + `<path d="M${x},215 C${x+25},205 ${x+25},245 ${x+50},235 S${x+75},205 ${x+100},215" stroke="#E8FFF9" stroke-width="3.2" fill="none"/><path d="M${x},235 C${x+25},245 ${x+25},205 ${x+50},215 S${x+75},245 ${x+100},235" stroke="#0B4A40" stroke-width="3.2" fill="none"/>`; }).join('')}</g></svg>`;
-  return s + `<svg class="needle bob" id="nd" viewBox="0 0 26 120" aria-hidden="true"><rect x="3" y="0" width="20" height="12" rx="2" fill="var(--acc)"/><rect x="9" y="12" width="8" height="10" fill="#C9D6D4"/><path d="M11 22h4v86l-2 10-2-10z" fill="#DCE6E4"/><path d="M13 22v94" stroke="#93A5A2" stroke-width="1"/></svg><span class="depthTag" id="dt" style="opacity:0"></span>`;
+  s += `<g class="drift2">${Array.from({length:Math.ceil(W/200)}, (_,i) => { const x = 40 + i*200; let rungs = ''; for (let k = 1; k < 10; k++){ const xx = x + k*10, a = Math.sin(k/10*Math.PI*2), y1 = 225 - a*10, y2 = 225 + a*10, col = ['#F5C25B','#FF8A8A','#8FD3FF','#C3F07A'][k%4]; rungs += `<path d="M${xx},${y1.toFixed(1)} V${y2.toFixed(1)}" stroke="${col}" stroke-width="2.4" opacity=".9"/>`; } return rungs + `<path d="M${x},215 C${x+25},205 ${x+25},245 ${x+50},235 S${x+75},205 ${x+100},215" stroke="#E8FFF9" stroke-width="3.2" fill="none"/><path d="M${x},235 C${x+25},245 ${x+25},205 ${x+50},215 S${x+75},245 ${x+100},235" stroke="#0B4A40" stroke-width="3.2" fill="none"/>`; }).join('')}</g>${sceneFX(W, wave)}</svg>`;
+  return s + `<svg class="needle bob" id="nd" viewBox="0 0 26 120" aria-hidden="true"><rect x="3" y="0" width="20" height="12" rx="2" fill="var(--acc)"/><rect x="9" y="12" width="8" height="10" fill="#C9D6D4"/><path d="M11 22h4v86l-2 10-2-10z" fill="#DCE6E4"/><path d="M13 22v94" stroke="#93A5A2" stroke-width="1"/></svg><span class="depthTag" id="dt" style="opacity:0"></span>` + legendHTML();
 }
 const BAND_Y = [24, 72, 124, 175, 230];
+/* 1.12.2026: lebendigere Gewebe-Grafik – Tiefen-Schatten, leuchtende Schichtgrenzen, fließende Blutkörperchen,
+   schwebende Teilchen, Lichtkegel von oben, hervorgehobene Treffer-Schicht und Legende rechts */
+function sceneFX(W, wave){
+  const RMo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const art = `M0,112 C${W/6},100 ${W/3},126 ${W/2},111 S${W*5/6},100 ${W},115`, vein = `M0,142 C${W*.18},154 ${W*.35},130 ${W*.53},143 S${W*5/6},154 ${W},139`;
+  let r = 3, rnd = () => (r = (r * 9301 + 49297) % 233280) / 233280;
+  let o = `<defs><linearGradient id="gSh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".45" stop-color="#000" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></linearGradient>
+<radialGradient id="gBeam" cx=".5" cy="0" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<filter id="fGlow" x="-10%" y="-200%" width="120%" height="500%"><feGaussianBlur stdDeviation="2.2"/></filter></defs>`;
+  // Tiefen-Schatten und Lichtkegel
+  o += `<rect width="${W}" height="260" fill="url(#gSh)"/><ellipse cx="${W/2}" cy="0" rx="${W*.32}" ry="230" fill="url(#gBeam)"/>`;
+  // leuchtende Schichtgrenzen
+  [[52,5,1,'#FFE3D6'],[102,5,2,'#FF9AB0'],[152,4,3,'#B9C3FF'],[204,4,4,'#9BFFE8']].forEach(([y,a,ph,c]) => { o += `<path d="M0,${y} L${wave(y, a, ph)}" stroke="${c}" stroke-width="3" fill="none" opacity=".55" filter="url(#fGlow)"/>`; });
+  // Treffer-Hervorhebung je Schicht
+  [[0,6,52],[1,52,102],[2,102,152],[3,152,204],[4,204,260]].forEach(([i,y0,y1]) => { o += `<rect class="hl" data-l="${i}" x="0" y="${y0}" width="${W}" height="${y1-y0}" fill="#fff" opacity="0"/>`; });
+  if (!RMo){
+    // rote Blutkörperchen in der Arterie, blaue in der Vene
+    for (let k = 0; k < Math.ceil(W/160); k++){ const d = (6 + rnd()*3).toFixed(1), b = (-rnd()*9).toFixed(1);
+      o += `<ellipse rx="4.2" ry="2.6" fill="#FF5C6C" stroke="#9E1B2E" stroke-width=".8"><animateMotion dur="${d}s" begin="${b}s" repeatCount="indefinite" path="${art}" rotate="auto"/></ellipse>`;
+      o += `<ellipse rx="3.6" ry="2.3" fill="#5C6CFF" stroke="#232A8A" stroke-width=".8" opacity=".9"><animateMotion dur="${(+d*1.6).toFixed(1)}s" begin="${b}s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear" path="${vein}" rotate="auto"/></ellipse>`; }
+    // schwebende Teilchen (Zellplasma und DNA-Funken)
+    for (let k = 0; k < Math.ceil(W/45); k++){ const x = (rnd()*W).toFixed(0), y = (160 + rnd()*95).toFixed(0), d = (4 + rnd()*5).toFixed(1);
+      o += `<circle cx="${x}" cy="${y}" r="${(1 + rnd()*1.6).toFixed(1)}" fill="${y > 205 ? '#DFFFF6' : '#E3E7FF'}" opacity="0"><animate attributeName="opacity" values="0;.85;0" dur="${d}s" begin="${(-rnd()*8).toFixed(1)}s" repeatCount="indefinite"/><animate attributeName="cy" values="${y};${y-10}" dur="${d}s" begin="${(-rnd()*8).toFixed(1)}s" repeatCount="indefinite"/></circle>`; }
+  }
+  return o;
+}
+function legendHTML(){ return `<div class="legend" aria-hidden="true">${LAY.map((l,i) => `<span class="lg" data-l="${i}" style="top:calc(var(--sky) * ${(1 - BAND_Y[i]/260).toFixed(3)} + ${(BAND_Y[i]/260*100).toFixed(1)}% - 11px)"><i style="background:${l.c}"></i>${l.n[L]}<b>${l.p}</b></span>`).join('')}</div>`; }
+
 function plunge(tr){
   const sc = $('.scene'), nd = $('#nd'), dt = $('#dt'); if (!sc || !nd) return;
   const SKY = 96, H = sc.clientHeight - SKY; nd.classList.remove('bob');
+  setTimeout(() => { sc.dataset.hit = tr; }, tr < 0 ? 0 : 1150);
   if (tr < 0){ nd.style.top = '-130px'; return; }
   const yTip = SKY + BAND_Y[tr] / 260 * H;
   nd.style.top = (yTip - nd.clientHeight * .97) + 'px';
   dt.style.opacity = 1; dt.style.top = Math.max(4, yTip - 16) + 'px'; dt.textContent = `${LAY[tr].n[L]} ${LAY[tr].p}`;
+}
+
+
+/* 1.12.2026: Rang je Spiel (Summe aller Tagespunkte), Lob-Worte, Latein-Anzeige, XP ins Super-Daily-Profil */
+const RANKS = [[0,'Praktikant/in','Intern'],[300,'Famulus/a','Clerk'],[1200,'Assistenzarzt/-ärztin','Resident'],[3000,'Facharzt/-ärztin','Specialist'],[6000,'Oberarzt/-ärztin','Senior physician'],[10000,'Chefarzt/-ärztin','Chief physician'],[16000,'Koryphäe','Luminary']];
+const careerPts = () => Object.values(store.get('hist', {})).reduce((a,b) => a + (+b||0), 0);
+function rankOf(p){ let i = 0; while (i + 1 < RANKS.length && p >= RANKS[i+1][0]) i++; const nx = RANKS[i+1]; return { i, name: RANKS[i][L==='de'?1:2], next: nx ? nx[L==='de'?1:2] : null, prog: nx ? (p - RANKS[i][0]) / (nx[0] - RANKS[i][0]) : 1, left: nx ? nx[0] - p : 0 }; }
+const PRAISE = { de:['Treffer','Gut gestochen','Selten!','Sehr selten!','Ultra selten!'], en:['Hit','Nice one','Rare!','Very rare!','Ultra rare!'] };
+const LAYHEX = ['#F1C9A8','#D9605F','#B4365A','#7C8CF5','#4FD1B8'];
+const latOf = a => a && a[2] ? a[2].split('|')[0] : '';
+function dayCardHTML(){
+  const st = store.get('day:'+TODAY, null), cs = dayCases(TODAY), rk = rankOf(careerPts());
+  const pip = i => { const r = st && st.res && st.res[i]; if (!r) return ''; const x = score(TODAY, cs[i], r.a); return x.t < 0 ? 'background:var(--bad);opacity:.55' : 'background:' + LAY[x.t].c; };
+  return `<div class="dcard"><div class="rank"><span class="dk">${L==='de'?'Dein Rang in Rare Med':'Your Rare Med rank'}</span><b>${rk.name}</b><div class="rb"><u style="width:${Math.round(rk.prog*100)}%"></u></div><small>${rk.next ? (L==='de' ? `noch ${rk.left} Punkte bis ${rk.next}` : `${rk.left} points to ${rk.next}`) : (L==='de'?'Höchster Rang erreicht':'Top rank reached')}</small></div>
+    <div class="lvrow">${window.SDUI ? SDUI.levelChip() : ''}</div>
+    <div class="dpips" title="${L==='de'?'Heutige Fälle':'Today’s patients'}">${cs.map((_,i) => `<i style="${pip(i)}"></i>`).join('')}</div></div>`;
+}
+function meterHTML(tr){ return `<div class="meter">${LAY.map((l,i) => `<i class="${i<=tr?'on':''}" style="${i<=tr?`background:${l.c};animation-delay:${.9+i*.12}s`:''}"></i>`).join('')}</div><div class="meter-l"><span>${L==='de'?'häufig':'common'}</span><span>${L==='de'?'selten':'rare'}</span></div>`; }
+function cheerFor(tr){ if (!window.SDUI || tr < 0) return; setTimeout(() => SDUI.cheer(PRAISE[L][tr], LAYHEX[tr], $('#pts')), tr >= 2 ? 1000 : 450); }
+function awardDay(total){
+  if (!window.SDUI || !G || !G.ranked) return;
+  const r = SDUI.award('raremed', G.date, 30 + Math.round(total / 700 * 60)); if (!r) return;
+  setTimeout(() => SDUI.xpPop(`+${r.xp} XP`), 1500);
+  setTimeout(() => { M.querySelectorAll('.lvrow').forEach(e => e.innerHTML = SDUI.levelChip()); }, 1600);
+  if (r.up) setTimeout(() => { toast(L==='de' ? `Level ${r.after} erreicht!` : `Level ${r.after} reached!`); confetti(); }, 2600);
 }
 
 /* Bildschirme */
@@ -242,6 +352,7 @@ function home(){
     <div class="meta"><span>${new Date().toLocaleDateString(L==='de'?'de-AT':'en-GB',{weekday:'short',day:'numeric',month:'short'})}</span><span>${t('streak')} <b>${s.n}</b></span>${pt != null ? `<span>${t('players')} <b>${pt}</b></span>` : ''}<span>${t('next')} <b id="cd">--:--:--</b></span></div>
     <div class="cta"><button class="btn" id="go">${st && st.done ? t('results') : t('start')} <span class="kbd">ENTER</span></button><button class="btn gold" id="inf">${t('endless')} <span class="kbd">∞</span></button><button class="btn out" id="how">${t('how')}</button></div>
     <p class="bestline">${t('endlessT')} · ${t('best')} <b>${store.get('endless:best',0)}</b></p>
+    ${dayCardHTML()}
     <button class="tgl ${OPT.ext?'on':''}" id="ext"><i></i>${t('ext')}</button>
   </section>
   <section class="scene">${sceneSVG()}</section>
@@ -289,15 +400,20 @@ function done(ai, why){
   else { G.res[G.i] = { a: ai == null ? -1 : ai }; G.i++; saveG(); submit(G.date, ci, ai == null ? -1 : ai); s = score(G.date, ci, ai); }
   const _u = 0, rare = c.a.slice(-3).map(nameOf).reverse();
   M.innerHTML = `<section class="round screen"><div class="rtop"><span>${G.endless ? '∞ · ' + G.n : '#' + numOf(G.date) + ' · ' + G.i + '/7'}</span>${pips()}</div>
-    <div class="reveal st">
+    <div class="reveal st"><div class="rcard" style="--tc:${s.t<0?'var(--bad)':LAY[s.t].c}">
+      ${s.t<0 ? '' : `<span class="praise">${PRAISE[L][s.t]}</span>`}
       <span class="layerName" style="color:${s.t<0?'var(--bad)':LAY[s.t].c}">${s.t<0 ? (why==='pass'?t('passed'):why==='timeout'?t('timeout'):t('miss')) : LAY[s.t].n[L]}</span>
       <span class="pts" id="pts">+0</span>
+      ${meterHTML(s.t)}
       <span class="ans">${ai == null ? '' : esc(nameOf(c.a[ai]))}</span>
+      ${ai != null && latOf(c.a[ai]) ? `<span class="lat">lat. ${esc(latOf(c.a[ai]))}</span>` : ''}
       <span class="src">${s.src}</span>
       <span class="more">${t('rarer')}: ${rare.map(esc).join(' · ')}</span>
       <button class="btn" id="nx" style="margin-top:8px">${G.endless ? (G.lives > 0 ? t('nextP') : t('results')) : G.i < 7 ? t('nextP') : t('results')} <span class="kbd">ENTER</span></button>
+    </div>
     </div></section><section class="scene">${sceneSVG()}</section>`;
   requestAnimationFrame(() => requestAnimationFrame(() => plunge(s.t)));
+  cheerFor(s.t);
   if (s.t >= 0){ sfx.ok(); setTimeout(() => sfx.deep(s.t), 350); if (s.t >= 3) setTimeout(() => flash(LAY[s.t].c), 1100); if (s.t === 4) setTimeout(confetti, 1250); if (navigator.vibrate) navigator.vibrate([20,40,20]); } else sfx.bad();
   countUp($('#pts'), s.pts, '+');
   if (G.endless && s.t < 0){ const h = M.querySelector('.hearts i.off'); h && h.classList.add('lost'); }
@@ -326,12 +442,16 @@ function results(){
   M.innerHTML = `<section class="res st screen">
     <p class="chip">${t('results')} · #${numOf(G.date)}${G.ranked?'':' · '+t('archive')}</p>
     <div class="total" id="tot">0</div><p style="color:var(--muted);font-family:var(--mono)">${t('of')}</p>
+    <p class="resgrade">${total>=550?(L==='de'?'Diagnose-Genie':'Diagnostic genius'):total>=400?(L==='de'?'Starke Visite':'Strong round'):total>=200?(L==='de'?'Solide Arbeit':'Solid work'):(L==='de'?'Morgen geht mehr':'More tomorrow')}</p>
+    <div class="lvrow" style="justify-content:center">${window.SDUI ? SDUI.levelChip() : ''}</div>
     <div class="bars">${sc.map(s => `<div><i data-h="${s.t<0?2:(s.t+1)*19}"></i><b>${s.pts}</b></div>`).join('')}</div>
+    <ul class="cases">${G.cases.map((ci,i) => { const r = G.res[i], a = r && r.a >= 0 ? CASES[ci].a[r.a] : null, x = sc[i]; return `<li style="animation-delay:${.8+i*.07}s"><i style="background:${x.t<0?'var(--bad)':LAY[x.t].c}"></i><span><b>${a ? esc(nameOf(a)) : '—'}${a && latOf(a) ? ` <small class="lat">${esc(latOf(a))}</small>` : ''}</b>${esc(CASES[ci].q[L])}</span><em>${x.pts}</em></li>`; }).join('')}</ul>
     <div class="row"><button class="btn" id="sh">${t('share')}</button><button class="btn out" id="ar">${t('again')}</button></div>
     <p style="color:var(--muted);font-size:.85rem">${G.ranked ? t('tomorrow') : t('unrated')}</p></section>`;
   countUp($('#tot'), total);
   setTimeout(() => M.querySelectorAll('.bars i').forEach((e,i) => setTimeout(() => { e.style.height = e.dataset.h + '%'; beep(400 + i*40, .05, 'triangle', .04); }, i*120)), 300);
   if (total >= 450) setTimeout(confetti, 1200);
+  awardDay(total);
   $('#sh').onclick = async () => { const sq = ['🟫','🟥','🟪','🟦','🟩']; const txt = `Rare Med #${numOf(G.date)} · ${total}/700\n${sc.map(s => s.t<0?'⬛':sq[s.t]).join('')}`; try { if (navigator.share) await navigator.share({text:txt}); else { await navigator.clipboard.writeText(txt); toast(t('copied')); } } catch(e){ toast(t('noshare')); } };
   $('#ar').onclick = archiveAll;
 }
@@ -362,5 +482,5 @@ document.addEventListener('keydown', e => {
 document.documentElement.dataset.theme = OPT.theme; soundIcon(); paintLang(); home();
 </script>
 
-<a href="../" style="position:fixed;left:12px;bottom:12px;z-index:60;font:600 13px system-ui,sans-serif;color:#9AA3C7;text-decoration:none;background:rgba(0,0,0,.35);padding:6px 10px;border-radius:999px">← Super Daily</a>
+<script>window.SDUI && SDUI.mountHome(document.querySelector("header"));</script>
 </body></html>

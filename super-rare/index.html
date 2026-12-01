@@ -149,6 +149,33 @@ body[data-mode="blitz"] .flashY{position:fixed;inset:0;background:#FACC15;opacit
 .logo{white-space:nowrap}
 .opt .kb{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:var(--line);color:var(--muted);font-size:.75rem;margin-right:8px}
 
+
+/* 1.12.2026 Aufwertung: lokale Schrift, Rang-Karte je Spiel, Level, Jubel, Ergebnis mit Bewertung */
+@font-face{font-family:"SD Figtree";src:url(../fonts/figtree-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"SD Figtree";src:url(../fonts/figtree-latin-600-normal.woff2) format("woff2");font-weight:500 650;font-display:swap}
+@font-face{font-family:"SD Figtree";src:url(../fonts/figtree-latin-700-normal.woff2) format("woff2");font-weight:700 950;font-display:swap}
+:root{--sys:"SD Figtree",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;--sdui-acc:#8B5CF6;--sdui-on:#fff;--sdui-bg:var(--panel);--sdui-line:var(--line);--sdui-ink:var(--ink)}
+header{position:sticky;top:0;z-index:8;padding:10px 0;margin-bottom:14px;backdrop-filter:blur(10px)}
+header .logo{margin-right:auto}
+.hdr-l{display:flex;align-items:center;gap:10px;min-width:0}
+.sdui-home{border-radius:14px}
+.rk{display:grid;grid-template-columns:auto 1fr auto;gap:6px 14px;align-items:center;margin:18px 0 4px;padding:14px 16px;border-radius:18px;background:linear-gradient(135deg,color-mix(in srgb,var(--c4) 14%,var(--panel2)),var(--panel2));border:1px solid var(--line)}
+.rk .gem{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:1.3rem;color:#fff;background:conic-gradient(from 210deg,var(--c2),var(--c3),var(--c4),var(--c5),var(--c2));box-shadow:0 8px 22px -8px var(--c4);grid-row:span 2}
+.rk small{color:var(--muted);font-weight:700;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
+.rk b{font-size:1.15rem;letter-spacing:-.01em}
+.rk .bar{grid-column:2/-1;height:7px;border-radius:4px;background:var(--line);overflow:hidden}.rk .bar u{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--c3),var(--c4),var(--c5))}
+.rk .nx{grid-column:1/-1;color:var(--muted);font-size:.82rem}
+.rk .sdui-lv{grid-row:1;grid-column:3}
+.grade{text-align:center;font-weight:900;letter-spacing:.06em;text-transform:uppercase;font-size:1.05rem;background:linear-gradient(90deg,var(--c3),var(--c4),var(--c5));-webkit-background-clip:text;background-clip:text;color:transparent;margin-top:4px}
+.lvc{display:flex;justify-content:center;margin:12px 0 0}
+.loot{position:relative}
+.loot::after{content:"";position:absolute;inset:-14px;border-radius:30px;border:2px dashed currentColor;opacity:.25;animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tierbar{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;max-width:300px;margin:0 auto 14px}
+.tierbar i{height:8px;border-radius:4px;background:var(--line)}
+.tierbar i.on{animation:pop .4s both}
+.grid{grid-template-columns:repeat(auto-fit,minmax(34px,1fr))}
+@media (max-width:480px){.rk .bar{grid-column:1/-1}.rk{grid-template-columns:auto 1fr}.rk .sdui-lv{grid-column:1/-1;grid-row:auto;justify-self:start}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head><body>
@@ -159,7 +186,7 @@ body[data-mode="blitz"] .flashY{position:fixed;inset:0;background:#FACC15;opacit
   <p class="small" id="foot"></p>
 </div>
 <div class="toast" id="toast"></div>
-<script src="data.js"></script>
+<script src="data.js"></script><script src="../js/sd-game-ui.js"></script>
 <script>
 // Super Rare v6 – Modi nach Vorbild: Rare (medrare.io), Signal und Reise (Krillion), Blitz, Endlos (neu), Archiv. Deutsch und Englisch.
 const TOP = window.SR_TOPICS, RARE = window.SR_RARE, DED = window.SR_DED, EN = window.SR_EN || {};
@@ -170,9 +197,9 @@ const TODAY = dk(new Date());
 let L = store.get('lang', (() => { try { const l = (JSON.parse(localStorage.getItem('dle-arena:v3') || '{}').lang) || navigator.language || 'de'; return String(l).startsWith('de') ? 'de' : 'en'; } catch(e){ return 'de'; } })());
 const T = {
  de:{ tag:'Super Daily · täglich neu', lead:'Wähle ein Thema und einen Modus. Rare und Signal sind für alle gleich und wechseln um Mitternacht.', topic:'Thema', mode:'Modus', streak:'Serie', today:'✓ heute',
-  rareTag:'Täglich · wie MedRare', rareD:'Nenne die seltenste richtige Antwort. Je unbekannter, desto mehr Punkte.',
-  sigTag:'Täglich · wie Krillion', sigD:'Errate das Gesuchte mit möglichst wenigen Hinweisen – 3 Versuche.',
-  reiTag:'Endlos · wie Krillion', reiD:'Jede richtige Antwort bringt dein Schiff weiter. Fehler kosten Hülle.', stations:'Stationen',
+  rareTag:'Täglich · seltenste Antwort', rareD:'Nenne die seltenste richtige Antwort. Je unbekannter, desto mehr Punkte.',
+  sigTag:'Täglich · Funk-Rätsel', sigD:'Errate das Gesuchte mit möglichst wenigen Hinweisen – 3 Versuche.',
+  reiTag:'Endlos · Weltraum-Reise', reiD:'Jede richtige Antwort bringt dein Schiff weiter. Fehler kosten Hülle.', stations:'Stationen',
   blzTag:'60 Sekunden', blzD:'So viele richtige Antworten wie möglich. Serien geben Kombo-Bonus.',
   endTag:'Neu · Endlos', endD:'Rare ohne Ende: 20 Sekunden pro Frage, 3 Leben, sammle Seltenheitspunkte.',
   arcTag:'Ohne Wertung', arcD:'Rare und Signal der letzten 14 Tage nachspielen.', record:'Rekord',
@@ -190,9 +217,9 @@ const T = {
   past:'Vergangene <span>Tage</span>', pastL:'Nachspielen ohne Wertung – zählt nicht für die Serie.', archive:'Archiv',
   mcQ:x=>`Was davon ist: ${x}?`, foot:'Ein Spiel von Super Daily. Seltenheit = geschätzt aus der Bekanntheit der Antwort, nicht aus Spielerdaten. Ein Tippfehler wird toleriert; Antworten auf Deutsch oder Englisch.' },
  en:{ tag:'Super Daily · new every day', lead:'Pick a topic and a mode. Rare and Signal are the same for everyone and change at midnight.', topic:'Topic', mode:'Mode', streak:'Streak', today:'✓ today',
-  rareTag:'Daily · like MedRare', rareD:'Name the rarest correct answer. The more obscure, the more points.',
-  sigTag:'Daily · like Krillion', sigD:'Guess the answer with as few clues as possible – 3 attempts.',
-  reiTag:'Endless · like Krillion', reiD:'Every correct answer moves your ship forward. Mistakes damage the hull.', stations:'stations',
+  rareTag:'Daily · rarest answer', rareD:'Name the rarest correct answer. The more obscure, the more points.',
+  sigTag:'Daily · radio riddle', sigD:'Guess the answer with as few clues as possible – 3 attempts.',
+  reiTag:'Endless · space journey', reiD:'Every correct answer moves your ship forward. Mistakes damage the hull.', stations:'stations',
   blzTag:'60 seconds', blzD:'As many correct answers as you can. Streaks give a combo bonus.',
   endTag:'New · Endless', endD:'Rare without end: 20 seconds per question, 3 lives, collect rarity points.',
   arcTag:'Unscored', arcD:'Replay Rare and Signal from the last 14 days.', record:'Best',
@@ -252,6 +279,19 @@ document.querySelectorAll('.lang button').forEach(b => b.onclick = () => { L = b
 $('#snd').onclick = () => { SND = !SND; store.set('sound', SND); chrome(); beep(800,.05); };
 $('#home').onclick = () => { clearInterval(timer); menu(); };
 
+
+/* ---------- 1.12.2026: Rang je Spiel, Level, Jubel ---------- */
+const SR_RANKS = [[0,'Sammler/in','Collector'],[300,'Spürnase','Sleuth'],[1000,'Kenner/in','Connoisseur'],[2500,'Rarität','Rarity'],[5000,'Juwel','Gem'],[9000,'Super Rare','Super Rare']];
+function srCareer(){ let p = 0; try { for (let i = 0; i < localStorage.length; i++){ const k = localStorage.key(i); if (!/^superrare2:(rare|signal):/.test(k)) continue; const v = JSON.parse(localStorage.getItem(k)) || {}; (v.res || []).forEach(r => p += (r && r.p) || 0); } } catch(e){} return p; }
+function srRankHTML(){
+  const p = srCareer(); let i = 0; while (i + 1 < SR_RANKS.length && p >= SR_RANKS[i+1][0]) i++;
+  const nx = SR_RANKS[i+1], prog = nx ? (p - SR_RANKS[i][0]) / (nx[0] - SR_RANKS[i][0]) : 1, de = L === 'de';
+  return `<div class="rk"><span class="gem">◆</span><small>${de ? 'Dein Rang · ' + p + ' Punkte' : 'Your rank · ' + p + ' points'}</small><b>${SR_RANKS[i][de?1:2]}</b>${window.SDUI ? SDUI.levelChip() : ''}<div class="bar"><u style="width:${Math.round(prog*100)}%"></u></div><span class="nx">${nx ? (de ? `Noch ${nx[0]-p} Punkte bis „${nx[1]}“ – spiel Rare und Signal.` : `${nx[0]-p} points to “${nx[2]}” – play Rare and Signal.`) : (de ? 'Höchster Rang erreicht!' : 'Top rank reached!')}</span></div>`;
+}
+const SR_COL = ['#FB7185','#9AA3B5','#4ADE80','#38BDF8','#C084FC','#FBBF24'];
+function srCheer(tier){ if (!window.SDUI || !tier) return; setTimeout(() => SDUI.cheer(t('tiers')[tier] + '!', SR_COL[tier], app.querySelector('.loot')), 350); }
+const tierBar = tier => `<div class="tierbar">${[1,2,3,4,5].map(k => `<i class="${k<=tier?'on':''}" style="${k<=tier?`background:${SR_COL[k]};animation-delay:${.4+k*.08}s`:''}"></i>`).join('')}</div>`;
+
 /* ---------- Menü ---------- */
 function menu(){
   setMode('menu');
@@ -260,6 +300,7 @@ function menu(){
   const card = (m, ic, tag, cls, name, d, extra = '') => `<button class="mode" data-m="${m}"><span class="ic">${ic}</span><span class="tag ${cls}">${tag}</span><b>${name}</b><small>${d}${extra}</small>${done(m)?`<span class="st">${t('today')}</span>`:''}</button>`;
   app.innerHTML = `<p class="cat">${t('tag')}</p><h1>Super <span>Rare</span></h1>
   <p class="lead">${t('lead')}</p>
+  ${srRankHTML()}
   <h2>${t('topic')}</h2><div class="topics">${tops.map(([k,n]) => `<button class="top-c ${k===TOPIC?'on':''}" data-t="${k}">${n}</button>`).join('')}</div>
   <h2>${t('mode')}</h2><div class="modes">
    ${card('rare','◆',t('rareTag'),'t5','Rare',t('rareD'))}
@@ -312,13 +353,13 @@ function rareRound(c){
     tried.push(v); $('#tried').innerHTML = tried.map(x=>`<span>${esc(x)}</span>`).join(''); typeIn('#f', '#in'); };
 }
 function lootHTML(tier, label, pts, answer, more, btn){
-  return `<div class="reveal"><div class="loot t${tier}"><small>${label}</small><b>+${pts}</b></div><p class="answer">${answer}</p><p class="more">${more}</p><button class="btn" id="next">${btn}</button></div>`;
+  return `<div class="reveal"><div class="loot t${tier}"><small>${label}</small><b>+${pts}</b></div>${tierBar(tier)}<p class="answer">${answer}</p><p class="more">${more}</p><button class="btn" id="next">${btn}</button></div>`;
 }
 function rareDone(c, idx){
   clearInterval(timer); const tier = idx == null ? 0 : tierOf(idx, c.a.length), pts = TP[tier];
   G.st.res[G.st.i] = { t: tier, p: pts }; G.st.i++; saveG();
   app.innerHTML = `<div class="top">${dots()}</div>` + lootHTML(tier, t('tiers')[tier], pts, idx == null ? t('timeup') : esc(show(c.a[idx])), `${t('rarest')}: ${c.a.slice(-3).map(show).reverse().map(esc).join(' · ')}`, G.st.i < G.rounds.length ? t('nextR') : t('result'));
-  tier ? (sOK(), setTimeout(() => sUp(Math.min(tier, 4)), 250)) : sBad();
+  tier ? (sOK(), setTimeout(() => sUp(Math.min(tier, 4)), 250)) : sBad(); srCheer(tier);
   $('#next').onclick = nextDaily; $('#next').focus();
 }
 function signalRound(c){
@@ -343,17 +384,20 @@ function signalDone(c, n){
   clearInterval(timer); const tier = n == null ? 0 : [5,3,1][n], pts = n == null ? 0 : [100,60,30][n];
   G.st.res[G.st.i] = { t: tier, p: pts }; G.st.i++; saveG();
   app.innerHTML = `<div class="top">${dots()}</div>` + lootHTML(tier, n == null ? t('lost') : `${t('hint')} ${n+1}`, pts, esc(show(c.a)), hOf(c).map(esc).join(' · '), G.st.i < G.rounds.length ? t('nextS') : t('result'));
-  tier ? sOK() : sBad();
+  tier ? sOK() : sBad(); srCheer(tier);
   $('#next').onclick = nextDaily; $('#next').focus();
 }
 function dailyResult(){
   const total = G.st.res.reduce((s,r)=>s+r.p,0), max = G.rounds.length*100;
   if (!G.st.done){ G.st.done = true; saveG(); if (G.ranked) bumpStreak(); }
   app.innerHTML = `<p class="cat" style="text-align:center">${G.mode === 'rare' ? 'Rare' : 'Signal'} · ${topicName()}${G.ranked ? '' : ' · ' + t('archive')}</p><p class="big">${total}</p><p class="lead" style="text-align:center">${t('of')} ${max} ${t('points')}</p>
+  <p class="grade">${total >= max*.8 ? (L==='de'?'Legendäre Runde':'Legendary run') : total >= max*.55 ? (L==='de'?'Starke Runde':'Strong run') : total >= max*.3 ? (L==='de'?'Solide':'Solid') : (L==='de'?'Morgen geht mehr':'More tomorrow')}</p>
+  <div class="lvc">${window.SDUI ? SDUI.levelChip() : ''}</div>
   <div class="grid">${G.st.res.map((r,i)=>`<div class="g${r.t}" style="animation:pop .5s ${.3+i*.08}s both">${r.p}</div>`).join('')}</div>
   <div class="row"><button class="btn" id="share">${t('share')}</button><button class="btn ghost" id="back">${t('menu')}</button></div>
   <p class="small">${G.ranked ? t('tomorrow') : t('unrated')}</p>`;
   if (total >= max * .6) setTimeout(() => window.srConfetti && srConfetti(120), 600);
+  if (G.ranked && window.SDUI){ const r = SDUI.award('superrare', G.date + ':' + G.mode, 25 + Math.round(total / max * 50)); if (r){ setTimeout(() => SDUI.xpPop(`+${r.xp} XP`), 1100); setTimeout(() => { const c = app.querySelector('.lvc'); if (c) c.innerHTML = SDUI.levelChip(); }, 1200); if (r.up) setTimeout(() => { toast(L==='de' ? `Level ${r.after} erreicht!` : `Level ${r.after} reached!`); window.srConfetti && srConfetti(160); }, 2200); } }
   $('#share').onclick = async () => { const sq = ['⬛','⬜','🟩','🟦','🟪','🟨']; const txt = `Super Rare · ${G.mode === 'rare' ? 'Rare' : 'Signal'} · ${topicName()} · ${G.date}\n${G.st.res.map(r=>sq[r.t]).join('')} ${total}/${max}`;
     try { if (navigator.share) await navigator.share({text:txt}); else { await navigator.clipboard.writeText(txt); toast(t('copied')); } } catch(e){ toast(t('noshare')); } };
   $('#back').onclick = menu;
@@ -443,7 +487,7 @@ function endlos(){
     clearInterval(timer); const tier = idx == null ? 0 : tierOf(idx, c.a.length), pts = TP[tier];
     if (idx == null){ lives--; lost = true; } else { score += pts; solved++; }
     app.innerHTML = `<div class="top">${hearts()}<span class="pill" style="margin-left:auto">${score} ${t('pts')}</span></div>` + lootHTML(tier, t('tiers')[tier], pts, idx == null ? t('timeup') : esc(show(c.a[idx])), `${t('rarest')}: ${c.a.slice(-3).map(show).reverse().map(esc).join(' · ')}`, lives > 0 ? t('nextR') : t('result'));
-    tier ? (sOK(), setTimeout(() => sUp(Math.min(tier, 4)), 250)) : sBad();
+    tier ? (sOK(), setTimeout(() => sUp(Math.min(tier, 4)), 250)) : sBad(); srCheer(tier);
     $('#next').onclick = () => lives > 0 ? round() : end(); $('#next').focus();
   };
   const end = () => { const old = store.get(key, 0), rec = Math.max(old, score); store.set(key, rec);
@@ -490,5 +534,5 @@ chrome(); menu();
 })();
 </script>
 
-<a href="../" style="position:fixed;left:12px;bottom:12px;z-index:60;font:600 13px system-ui,sans-serif;color:#9AA3C7;text-decoration:none;background:rgba(0,0,0,.35);padding:6px 10px;border-radius:999px">← Super Daily</a>
+<script>window.SDUI && SDUI.mountHome(document.querySelector("header"));</script>
 </body></html>
