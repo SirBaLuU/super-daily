@@ -484,3 +484,90 @@ html[data-ui="hell"] .hb-rc:focus-visible b{outline-color:var(--a-ember,#ff6b2c)
 @media (prefers-reduced-motion:reduce){.abt-rays,.abt-bio{animation:none!important}}`;
   document.head.appendChild(st);
 })();
+
+/* Gemeinsames Layout der Rate-Dailys (Kicker-dle, Pokémon, Bleach, Naruto …): größere Hierarchie, breite Eingabe,
+   ruhigere Hinweise, Fortschritts-Chips (Versuche, Level) und Jubel bei richtiger Antwort. Nur Darstellung – keine Spiellogik. */
+(() => {
+  const RM = () => matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('rm');
+  const css = `
+#board:has(#guess){--sdr:22px;padding:clamp(16px,2.6vw,34px);gap:clamp(12px,1.6vw,20px);border-radius:var(--sdr);border:1px solid color-mix(in srgb,var(--c) 28%,var(--line));
+ background:radial-gradient(120% 60% at 12% -10%,color-mix(in srgb,var(--c) 16%,transparent),transparent 60%),var(--board-bg,var(--panel));
+ box-shadow:0 1px 0 color-mix(in srgb,#fff 8%,transparent) inset,0 30px 60px -44px color-mix(in srgb,var(--c) 70%,#000)}
+#board:has(#guess) .head{gap:8px 16px;align-items:center}
+#board:has(#guess) .head h2{font-size:clamp(34px,5.4vw,60px);line-height:1;letter-spacing:.01em;text-shadow:0 0 28px color-mix(in srgb,var(--c) 45%,transparent)}
+#board:has(#guess) .head .meta{padding:5px 12px;border-radius:999px;background:color-mix(in srgb,var(--c) 12%,transparent);border:1px solid color-mix(in srgb,var(--c) 25%,transparent);font-weight:600}
+#board:has(#guess) .seg{padding:4px;gap:4px;border-radius:16px;background:var(--panel-2);border:1px solid var(--line);align-self:stretch;width:100%;max-width:520px}
+#board:has(#guess) .seg button{flex:1;border:0;border-radius:12px;padding:11px 10px;font-size:15px;font-weight:700;color:var(--muted);transition:background .2s,color .2s,transform .12s}
+#board:has(#guess) .seg button:hover{color:var(--fg)}
+#board:has(#guess) .seg button:active{transform:scale(.97)}
+#board:has(#guess) .seg button[aria-pressed="true"]{background:var(--c);color:#0e1116;box-shadow:0 8px 18px -10px var(--c)}
+#board:has(#guess) .kind{border-radius:14px;padding:10px 16px;flex-direction:row;gap:10px;min-width:0}
+#board:has(#guess) .q{font-size:clamp(20px,2.6vw,28px);line-height:1.2;font-weight:700}
+#board:has(#guess) .legend{gap:8px}
+#board:has(#guess) .legend span{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;background:var(--panel-2);border:1px solid var(--line);font-size:12.5px}
+#board:has(#guess) .legend span.plain{background:none;border-color:transparent}
+.sdd-stat{display:flex!important;flex-wrap:wrap;gap:8px;align-items:center;color:var(--muted)}
+.sdd-chip{display:inline-flex;align-items:baseline;gap:7px;padding:7px 13px;border-radius:12px;background:var(--panel-2);border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--muted)}
+.sdd-chip b{font-size:20px;line-height:1;color:var(--fg);font-variant-numeric:tabular-nums}
+.sdd-chip.att b{color:var(--c)}
+.sdd-chip.bump b{animation:sddBump .5s cubic-bezier(.2,1.6,.3,1)}
+@keyframes sddBump{0%{transform:scale(1)}40%{transform:scale(1.5)}100%{transform:scale(1)}}
+.sdd-lv{margin-left:auto}
+#board:has(#guess) .search{max-width:none;width:100%}
+#board:has(#guess) .search input{height:clamp(54px,6.4vw,68px);font-size:clamp(17px,2vw,21px);padding:0 20px 0 54px;border-radius:18px;border:2px solid color-mix(in srgb,var(--c) 45%,var(--line));
+ background-color:var(--panel-2);color:var(--fg);transition:border-color .2s,box-shadow .2s}
+#board:has(#guess) .search input:focus{outline:0;border-color:var(--c);box-shadow:0 0 0 5px color-mix(in srgb,var(--c) 22%,transparent),0 14px 34px -18px var(--c)}
+footer,.foot,.legal{color:var(--muted)}
+footer a,.foot a{color:var(--fg)}
+#board:has(#guess) .sugg{border-radius:16px;overflow:hidden}
+#board:has(#guess) .w1tip{border:0;border-left:3px solid color-mix(in srgb,var(--c) 70%,transparent);border-radius:4px 12px 12px 4px;background:color-mix(in srgb,var(--c) 7%,transparent);color:var(--muted)}
+#board:has(#guess) .hints{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+#board:has(#guess) .hint{border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:10px}
+#board:has(#guess) .hint.locked{background:repeating-linear-gradient(135deg,transparent 0 9px,color-mix(in srgb,var(--fg) 4%,transparent) 9px 18px),var(--panel-2);border-style:dashed;color:var(--muted);font-size:13px;cursor:default}
+#board:has(#guess) .hint.locked::before{content:"🔒";font-size:14px;opacity:.7}
+#board:has(#guess) > .note:last-child{font-size:13px;padding-top:6px;border-top:1px solid var(--line)}
+@media (max-width:520px){.sdd-lv{margin-left:0}#board:has(#guess) .hints{grid-template-columns:1fr}}
+.sdd-win{position:fixed;inset:0;z-index:66;pointer-events:none;overflow:hidden}
+.sdd-win i{position:absolute;left:50%;top:44%;width:10px;height:10px;border-radius:3px;background:var(--c,#7aa2ff);animation:sddBurst 1.1s cubic-bezier(.1,.8,.3,1) forwards}
+@keyframes sddBurst{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+#board.sdd-flash{animation:sddFlash .9s ease-out}
+@keyframes sddFlash{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--c) 70%,transparent)}100%{box-shadow:0 0 0 38px transparent}}
+@media (prefers-reduced-motion:reduce){.sdd-chip.bump b,#board.sdd-flash,.sdd-win i{animation:none!important}}
+html.rm .sdd-chip.bump b,html.rm #board.sdd-flash,html.rm .sdd-win i{animation:none!important}
+`;
+  const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+
+  // gemeinsame Leiste laden (Profil-Level, Jubel-Banner)
+  const me = document.currentScript && document.currentScript.src;
+  if (!window.SDUI) { const s = document.createElement('script'); s.src = me ? me.replace(/sd-plus\.js.*$/, 'sd-game-ui.js') : 'js/sd-game-ui.js'; s.async = true; s.onload = () => { document.querySelectorAll('[data-sdd]').forEach(n => delete n.dataset.sdd); decorate(); }; document.head.appendChild(s); }
+
+  let lastAtt = null;
+  function decorate() {
+    const b = document.getElementById('board'); if (!b || !b.querySelector('#guess')) return;
+    const n = [...b.querySelectorAll(':scope > .note')].find(x => /Versuche|attempts|tries/i.test(x.textContent) && !x.dataset.sdd);
+    if (!n) return;
+    const bs = n.querySelectorAll('b'), day = bs[0] ? bs[0].textContent : '', att = bs[1] ? bs[1].textContent : '0';
+    const de = (document.documentElement.lang || 'de').startsWith('de');
+    n.dataset.sdd = '1'; n.classList.add('sdd-stat');
+    n.innerHTML = '<span class="sdd-chip">' + (de ? 'Tagesrätsel' : 'Daily') + ' <b>' + day + '</b></span><span class="sdd-chip att' + (lastAtt !== null && lastAtt !== att ? ' bump' : '') + '">' + (de ? 'Versuche' : 'Attempts') + ' <b>' + att + '</b></span>' + '<span class="sdd-lv"></span>';
+    lastAtt = att;
+    const slot = n.querySelector('.sdd-lv');
+    if (slot && window.SDUI && SDUI.levelChip) { try { slot.innerHTML = SDUI.levelChip().replace('href="../#profil"','href="./#profil"'); } catch (e) { slot.remove(); } }
+  }
+  function win() {
+    if (RM()) return;
+    const b = document.getElementById('board'); if (b) { b.classList.remove('sdd-flash'); void b.offsetWidth; b.classList.add('sdd-flash'); }
+    const h = document.createElement('div'); h.className = 'sdd-win';
+    const cols = ['var(--c)', '#ffd54a', '#34d399', '#f472b6', '#38bdf8'];
+    for (let i = 0; i < 28; i++) { const e = document.createElement('i'), a = Math.random() * 6.283, d = 120 + Math.random() * 260; e.style.cssText = '--x:' + Math.cos(a) * d + 'px;--y:' + (Math.sin(a) * d - 40) + 'px;--r:' + (Math.random() * 540 - 270) + 'deg;background:' + cols[i % 5]; h.appendChild(e); }
+    document.body.appendChild(h); setTimeout(() => h.remove(), 1300);
+    if (window.SDUI && SDUI.cheer) { try { SDUI.cheer((document.documentElement.lang || 'de').startsWith('de') ? 'Richtig!' : 'Correct!'); } catch (e) {} }
+  }
+  let seenConf = false;
+  new MutationObserver(() => {
+    decorate();
+    const c = document.getElementById('confetti'), on = !!(c && !c.hidden);
+    if (on && !seenConf) win(); seenConf = on;
+  }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
+  decorate();
+})();
