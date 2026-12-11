@@ -148,7 +148,7 @@ body.inf header{box-shadow:inset 0 -2px 0 var(--gold)}
 .tipfx.go::before{animation:tip 1.1s ease-out both}.tipfx.go::after{animation:tip 1.1s ease-out .2s both}
 @keyframes tip{0%{transform:scale(.2);opacity:1}100%{transform:scale(3.4);opacity:0;border-width:1px}}
 /* Gewebe-Szene v2 */
-.scene{--sh:calc(var(--sky) + clamp(190px,30vh,290px));box-shadow:inset 0 14px 24px -14px rgb(0 0 0 / .5)}
+.scene{--sh:calc(var(--sky) + clamp(190px,30vh,290px))}
 .scene::before{content:"";position:absolute;left:0;right:0;top:calc(var(--sky) - 40px);height:64px;background:linear-gradient(transparent,color-mix(in srgb,var(--acc) 12%,transparent) 62%);pointer-events:none}
 .scene .hl{transition:opacity .5s}
 .scene[data-hit="0"] .hl[data-l="0"],.scene[data-hit="1"] .hl[data-l="1"],.scene[data-hit="2"] .hl[data-l="2"],.scene[data-hit="3"] .hl[data-l="3"],.scene[data-hit="4"] .hl[data-l="4"]{opacity:.16;animation:hlp 1.6s ease-in-out infinite}
